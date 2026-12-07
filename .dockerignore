@@ -1,0 +1,8 @@
+# Allow-list: the build needs four things, and nothing else is sent to the daemon.
+# Never .env, tests, schema/ or the virtualenv.
+*
+!pyproject.toml
+!uv.lock
+!.python-version
+!src/
+**/__pycache__

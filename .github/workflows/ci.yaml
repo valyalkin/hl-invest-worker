@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      # --locked: fail if pyproject.toml and uv.lock disagree, instead of silently re-resolving.
+      - run: uv sync --locked
+      # Docker is on the runner; testcontainers starts Postgres and the Flyway container itself.
+      - run: make check
+
+  # The tests build their database from schema/migrations, a copy of the backend's Flyway
+  # migrations. Fail when the copy drifts from the backend's main (research R-016).
+  schema-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: valyalkin/hl-invest-backend
+          ref: main
+          path: backend
+      - name: schema/migrations matches hl-invest-backend main
+        run: diff -r backend/src/main/resources/db/migration schema/migrations
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

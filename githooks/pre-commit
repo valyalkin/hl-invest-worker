@@ -1,0 +1,9 @@
+#!/bin/sh
+# Installed with `make hooks`. The fast half of `make check`: everything except the integration
+# tests, so a commit costs a few seconds, not a container start. CI runs the rest.
+set -e
+export PYTHONPATH=src
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy
+uv run pytest -m "not integration" --no-cov -q

@@ -1,0 +1,132 @@
+[project]
+name = "hl-invest-worker"
+version = "0.1.0"
+description = "HL Invest scheduled job runner: a CLI run by a Kubernetes CronJob, no HTTP interface"
+readme = "README.md"
+requires-python = ">=3.15"
+# Runtime dependencies only. No fastapi/uvicorn (no HTTP interface, Constitution IV), no alembic
+# (the backend's Flyway owns the schema), no httpx/pyjwt until a job calls a provider.
+dependencies = [
+    "asyncpg>=0.32.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy[asyncio]>=2.1.9",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+    "testcontainers[postgres]>=4.15.0",
+]
+
+[tool.uv]
+required-version = ">=0.13"
+# An application, not a library: nothing is built or installed. src/ is the import root; pytest
+# `pythonpath`, mypy `mypy_path`, the Makefile's PYTHONPATH and the image's WORKDIR point at it.
+package = false
+
+# ------------------------------------------------------------------------------------------ ruff
+
+[tool.ruff]
+line-length = 100
+target-version = "py315"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "N", "UP", "B", "A", "C4", "SIM", "RET", "PT", "ASYNC", "S", "ANN",
+    "BLE", "FBT", "DTZ", "T20", "ERA", "PL", "RUF", "TRY", "PERF",
+]
+ignore = [
+    "PLR0913",  # a composition root legitimately has many arguments
+    "TRY003",   # exceptions here *are* messages - that is the contract (see error/exceptions.py)
+    "PLR2004",  # exit codes read better as numbers
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+    "S101",     # assert is how pytest asserts
+    "PLR2004",  # literal expected values are the point of a test
+    "S105",     # fixture passwords for throwaway containers
+    "S106",
+    "S603",     # the interruption tests start the worker as a subprocess, on purpose
+    "S608",     # test SQL built from constants
+]
+"src/runner/cli.py" = [
+    "TRY400",   # failures are logged without a traceback on purpose: a driver message names hosts
+]
+"scripts/**" = ["T20"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["config", "error", "model", "repository", "runner", "service", "main", "tests", "scripts"]
+
+# ------------------------------------------------------------------------------------------ mypy
+
+[tool.mypy]
+strict = true
+python_version = "3.15"
+files = ["src", "tests", "scripts"]
+mypy_path = "src"
+explicit_package_bases = true
+plugins = ["pydantic.mypy"]
+warn_unreachable = true
+disallow_any_unimported = true
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
+
+[[tool.mypy.overrides]]
+module = ["testcontainers.*", "docker.*"]
+ignore_missing_imports = true
+disallow_any_unimported = false
+
+# ---------------------------------------------------------------------------------------- pytest
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+markers = [
+    "integration: needs Docker (Postgres + Flyway via testcontainers)",
+]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "-ra",
+    "--cov=src",
+    "--cov-branch",
+    "--cov-report=term-missing:skip-covered",
+    "--cov-report=json:build/coverage.json",
+]
+filterwarnings = [
+    "error",
+    "ignore::DeprecationWarning:testcontainers.*",
+    "ignore::DeprecationWarning:docker.*",
+]
+
+# -------------------------------------------------------------------------------------- coverage
+
+[tool.coverage.run]
+branch = true
+source = ["src"]
+# SQLAlchemy's asyncio layer runs on greenlets; without this coverage loses track after an await.
+concurrency = ["greenlet", "thread"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = true
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+    "@overload",
+    "\\.\\.\\.",
+]
