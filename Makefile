@@ -1,0 +1,45 @@
+# Every target goes through `uv run`: the project's .venv and the locked versions, never the PATH's.
+.PHONY: install check lint format typecheck test test-unit run sync-schema hooks image
+
+# src/ is the import root: config, error, model, repository, runner and service are top-level packages.
+export PYTHONPATH := src
+
+# The backend owns the schema; tests build their database from a copy of its Flyway migrations.
+BACKEND_DIR ?= ../hl-invest-backend
+
+install:            ## create .venv and install exactly what uv.lock says
+	uv sync --locked
+
+check: lint typecheck test   ## the gate: run before reporting any change finished
+
+lint:
+	uv run ruff check .
+	uv run ruff format --check .
+
+format:
+	uv run ruff check --fix .
+	uv run ruff format .
+
+typecheck:
+	uv run mypy
+
+test:               ## unit + integration (needs Docker), then the per-package coverage floor
+	uv run pytest
+	uv run python -m scripts.coverage_gate
+
+test-unit:          ## no Docker, no network
+	uv run pytest -m "not integration" --no-cov
+
+run:                ## run one job against the database in .env: make run JOB=heartbeat
+	cd src && set -a && { [ ! -f ../.env ] || . ../.env; } && set +a && uv run python -m main run $(JOB)
+
+sync-schema:        ## copy the backend's Flyway migrations into schema/migrations
+	rm -f schema/migrations/*.sql
+	cp $(BACKEND_DIR)/src/main/resources/db/migration/*.sql schema/migrations/
+
+hooks:
+	git config core.hooksPath githooks
+
+IMAGE ?= hl-invest-worker:local
+image:
+	docker build $(if $(UV_IMAGE),--build-arg UV_IMAGE=$(UV_IMAGE)) -t $(IMAGE) .

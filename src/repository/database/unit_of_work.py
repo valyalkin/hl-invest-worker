@@ -1,0 +1,22 @@
+"""One transaction's worth of database work, with the service deciding when it commits."""
+
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from repository.job.job_repository import JobRepository
+from repository.job_run.job_run_repository import JobRunRepository
+
+
+class UnitOfWork:
+    """Repositories that share one session, and the commit that makes their writes durable.
+
+    The service calls [commit]. Each lifecycle step of a run (sweep, start, finish) is its own unit
+    of work, so a `RUNNING` row is visible to the backend while the job executes.
+    """
+
+    def __init__(self, session: AsyncSession) -> None:
+        self._session = session
+        self.jobs = JobRepository(session)
+        self.job_runs = JobRunRepository(session)
+
+    async def commit(self) -> None:
+        await self._session.commit()

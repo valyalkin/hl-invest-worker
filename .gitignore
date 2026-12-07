@@ -1,0 +1,11 @@
+.venv/
+build/
+.coverage
+.coverage.*
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+__pycache__/
+.env*
+!.env.example
+.DS_Store
