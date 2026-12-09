@@ -9,14 +9,25 @@ feature `001-platform-foundation` (contract: `contracts/worker-cli.md`).
 
 ## Run it
 
+The schema belongs to the backend, so start it first: in `../hl-invest-backend`, run
+`./gradlew bootRun --args='--spring.profiles.active=local'`. That starts its compose Postgres,
+and Flyway creates `jobs` and `job_runs`. Then:
+
 ```sh
 make install                      # uv sync --locked
-cp .env.example .env              # point DATABASE_* at the backend's compose Postgres
+cp .env.example .env
+# Compose publishes Postgres on a random host port. Find it, then set DATABASE_PORT to it and
+# DATABASE_USERNAME / DATABASE_PASSWORD to hl_invest (the compose dev credentials):
+docker compose --project-directory ../hl-invest-backend port postgres 5432
 make run JOB=heartbeat            # = cd src && uv run python -m main run heartbeat
 ```
 
-The schema belongs to the backend. Start the backend once (`./gradlew bootRun` in
-hl-invest-backend) so its Flyway migrations create `jobs` and `job_runs`.
+The compose database is disposable: its data lives in tmpfs, and it gets a new port when it
+restarts. After `docker compose stop/start postgres`, restart the backend (it re-runs the
+migrations) and update `DATABASE_PORT`.
+
+`make run` and `uv run` start Python as a child process. To simulate a crash, `kill -9` the
+`python -m main` process itself; killing the wrapper leaves the worker running.
 
 | Exit code | Meaning |
 |---|---|
