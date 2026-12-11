@@ -1,0 +1,36 @@
+{
+ "cik": "9000012",
+ "name": "Abroad Co",
+ "entityType": "other",
+ "sic": "3571",
+ "sicDescription": "Synthetic",
+ "fiscalYearEnd": "1231",
+ "tickers": [
+  "ABRD"
+ ],
+ "exchanges": [
+  "NYSE"
+ ],
+ "formerNames": [],
+ "filings": {
+  "recent": {
+   "accessionNumber": [
+    "0009000012-25-000001",
+    "0009000012-23-000001"
+   ],
+   "form": [
+    "20-F",
+    "10-K"
+   ],
+   "filingDate": [
+    "2025-04-20",
+    "2023-03-01"
+   ],
+   "reportDate": [
+    "2024-12-31",
+    "2022-12-31"
+   ]
+  },
+  "files": []
+ }
+}

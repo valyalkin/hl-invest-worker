@@ -3,13 +3,19 @@
 import json
 import logging
 import socket
+from datetime import date
 from pathlib import Path
 
 import httpx
 import pytest
 from pydantic import SecretStr
 
-from client.edgar.edgar_client import EdgarClient, build_edgar_client, cik10
+from client.edgar.edgar_client import (
+    EdgarClient,
+    build_edgar_client,
+    cik10,
+    recent_frame_quarters,
+)
 from client.edgar.errors import EdgarUnavailable, SecRateLimited
 from client.edgar.rate_limiter import RateLimiter
 from config.edgar import EdgarSettings
@@ -46,6 +52,20 @@ def live(handler: Recorder) -> EdgarClient:
 
 def test_cik_is_padded_to_ten_digits() -> None:
     assert cik10(320193) == "CIK0000320193"
+
+
+def test_the_frames_read_are_the_quarters_ended_before_today() -> None:
+    assert recent_frame_quarters(date(2026, 12, 11), 8) == [
+        (2026, 3),
+        (2026, 2),
+        (2026, 1),
+        (2025, 4),
+        (2025, 3),
+        (2025, 2),
+        (2025, 1),
+        (2024, 4),
+    ]
+    assert recent_frame_quarters(date(2026, 1, 1), 1) == [(2025, 4)]
 
 
 async def test_live_requests_carry_the_contact_and_gzip_and_hit_the_sec_urls() -> None:

@@ -1,0 +1,32 @@
+{
+ "cik": "9000011",
+ "name": "Floatless Co",
+ "entityType": "operating",
+ "sic": "3571",
+ "sicDescription": "Synthetic",
+ "fiscalYearEnd": "1231",
+ "tickers": [
+  "FLTL"
+ ],
+ "exchanges": [
+  "NYSE"
+ ],
+ "formerNames": [],
+ "filings": {
+  "recent": {
+   "accessionNumber": [
+    "0009000011-25-000001"
+   ],
+   "form": [
+    "10-K"
+   ],
+   "filingDate": [
+    "2025-02-15"
+   ],
+   "reportDate": [
+    "2024-12-31"
+   ]
+  },
+  "files": []
+ }
+}

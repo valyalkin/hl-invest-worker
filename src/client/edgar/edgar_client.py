@@ -4,6 +4,7 @@ retries, and one 10-minute pause on the SEC's 403 block before a second one ends
 import asyncio
 import logging
 from collections.abc import Awaitable, Callable
+from datetime import date
 
 import httpx
 from pydantic import BaseModel, ValidationError
@@ -27,6 +28,31 @@ type Sleep = Callable[[float], Awaitable[None]]
 
 def cik10(cik: int) -> str:
     return f"CIK{cik:010d}"
+
+
+def recent_frame_quarters(today: date, count: int) -> list[tuple[int, int]]:
+    """The `count` calendar quarters that ended before `today`, newest first: the public-float
+    frames to read (each company appears only in the frame of its own fiscal Q2 end, R-102)."""
+    year, quarter = today.year, (today.month - 1) // 3 + 1
+    quarters = []
+    for _ in range(count):
+        quarter -= 1
+        if quarter == 0:
+            year, quarter = year - 1, 4
+        quarters.append((year, quarter))
+    return quarters
+
+
+def frame_url(year: int, quarter: int) -> str:
+    return f"{DATA_URL}/api/xbrl/frames/dei/EntityPublicFloat/USD/CY{year}Q{quarter}I.json"
+
+
+def submissions_url(cik: int) -> str:
+    return f"{DATA_URL}/submissions/{cik10(cik)}.json"
+
+
+def companyfacts_url(cik: int) -> str:
+    return f"{DATA_URL}/api/xbrl/companyfacts/{cik10(cik)}.json"
 
 
 class EdgarClient:
@@ -54,21 +80,18 @@ class EdgarClient:
         return parsed
 
     async def public_float_frame(self, year: int, quarter: int) -> Frame | None:
-        url = f"{DATA_URL}/api/xbrl/frames/dei/EntityPublicFloat/USD/CY{year}Q{quarter}I.json"
-        return await self._get(url, Frame, endpoint="frames")
+        return await self._get(frame_url(year, quarter), Frame, endpoint="frames")
 
     async def submissions(self, cik: int) -> Submissions | None:
-        url = f"{DATA_URL}/submissions/{cik10(cik)}.json"
-        return await self._get(url, Submissions, endpoint="submissions", cik=cik)
+        return await self._get(submissions_url(cik), Submissions, endpoint="submissions", cik=cik)
 
     async def companyfacts(self, cik: int) -> CompanyFacts | None:
-        url = f"{DATA_URL}/api/xbrl/companyfacts/{cik10(cik)}.json"
-        return await self._get(url, CompanyFacts, endpoint="companyfacts", cik=cik)
+        return await self._get(
+            companyfacts_url(cik), CompanyFacts, endpoint="companyfacts", cik=cik
+        )
 
-    async def _get[T: BaseModel](
-        self, url: str, model: type[T], *, endpoint: str, cik: int | None = None
-    ) -> T | None:
-        """The parsed body, or None for a 404 (no data for this company or quarter)."""
+    async def fetch_raw(self, url: str, *, endpoint: str, cik: int | None = None) -> bytes | None:
+        """The response body, or None for a 404 (no data for this company or quarter)."""
 
         async def send() -> httpx.Response:
             # Every attempt, retries included, takes a place in the shared rate window.
@@ -81,14 +104,18 @@ class EdgarClient:
             except SecRateLimited:
                 await self._pause_or_give_up()
                 continue
-            if response.status_code == httpx.codes.NOT_FOUND:
-                return None
-            try:
-                return model.model_validate(loads(response.content))
-            except (ValueError, ValidationError) as exc:
-                raise EdgarUnavailable(
-                    endpoint, response.status_code, "returned an unexpected body"
-                ) from exc
+            return None if response.status_code == httpx.codes.NOT_FOUND else response.content
+
+    async def _get[T: BaseModel](
+        self, url: str, model: type[T], *, endpoint: str, cik: int | None = None
+    ) -> T | None:
+        body = await self.fetch_raw(url, endpoint=endpoint, cik=cik)
+        if body is None:
+            return None
+        try:
+            return model.model_validate(loads(body))
+        except (ValueError, ValidationError) as exc:
+            raise EdgarUnavailable(endpoint, 200, "returned an unexpected body") from exc
 
     async def _pause_or_give_up(self) -> None:
         """The first 403 pauses every task for the SEC's ~10-minute block; a second one fails."""

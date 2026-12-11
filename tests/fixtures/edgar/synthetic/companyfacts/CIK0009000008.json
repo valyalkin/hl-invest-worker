@@ -1,0 +1,41 @@
+{
+ "cik": 9000008,
+ "entityName": "Reverse Split Co",
+ "facts": {
+  "us-gaap": {
+   "WeightedAverageNumberOfDilutedSharesOutstanding": {
+    "units": {
+     "shares": [
+      {
+       "end": "2023-12-31",
+       "val": 1000000000,
+       "accn": "0009000008-24-000001",
+       "form": "10-K",
+       "filed": "2024-02-15",
+       "fp": "FY",
+       "start": "2023-01-01"
+      },
+      {
+       "end": "2023-12-31",
+       "val": 100000000,
+       "accn": "0009000008-25-000001",
+       "form": "10-K",
+       "filed": "2025-02-14",
+       "fp": "FY",
+       "start": "2023-01-01"
+      },
+      {
+       "end": "2024-12-31",
+       "val": 101000000,
+       "accn": "0009000008-25-000001",
+       "form": "10-K",
+       "filed": "2025-02-14",
+       "fp": "FY",
+       "start": "2024-01-01"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

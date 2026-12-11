@@ -1,0 +1,36 @@
+{
+ "cik": 9000009,
+ "entityName": "Debt Co",
+ "facts": {
+  "us-gaap": {
+   "LongTermDebt": {
+    "units": {
+     "USD": [
+      {
+       "end": "2024-12-31",
+       "val": 5000,
+       "accn": "0009000009-25-000001",
+       "form": "10-K",
+       "filed": "2025-02-15",
+       "fp": "FY"
+      }
+     ]
+    }
+   },
+   "LongTermDebtCurrent": {
+    "units": {
+     "USD": [
+      {
+       "end": "2024-12-31",
+       "val": 800,
+       "accn": "0009000009-25-000001",
+       "form": "10-K",
+       "filed": "2025-02-15",
+       "fp": "FY"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

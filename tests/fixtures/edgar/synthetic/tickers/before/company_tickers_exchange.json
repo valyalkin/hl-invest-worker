@@ -1,0 +1,16 @@
+{
+ "fields": [
+  "cik",
+  "name",
+  "ticker",
+  "exchange"
+ ],
+ "data": [
+  [
+   9000010,
+   "Renamed Ticker Co",
+   "OLDT",
+   "NYSE"
+  ]
+ ]
+}
