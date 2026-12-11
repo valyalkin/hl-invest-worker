@@ -89,6 +89,34 @@ async def test_a_success_records_counts_and_logs_the_summary(
     }
     assert finished["durationMs"] == 250
     assert "failureReason" not in finished
+    assert started["ruleSetVersion"] is None
+    assert finished["ruleSetVersion"] is None
+    assert recorder.last.rule_set_version is None
+
+
+class VersionedJob:
+    """A job driven by rule files, as universe-refresh and fundamentals-refresh are (002)."""
+
+    rule_set_version = "universe-rules@1.0.0"
+
+    async def __call__(self) -> RunCounts:
+        return RunCounts(fetched=3, rejected=1, written=2)
+
+
+async def test_a_versioned_job_records_and_logs_its_rule_set_version(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    recorder = FakeRecorder()
+    caplog.set_level(logging.INFO)
+
+    outcome = await service(recorder).run(HEARTBEAT, VersionedJob())
+
+    assert outcome is RunOutcome.SUCCEEDED
+    assert recorder.last.rule_set_version == "universe-rules@1.0.0"
+    assert recorder.last.counts == RunCounts(fetched=3, rejected=1, written=2)
+    started, finished = (e for e in events(caplog) if str(e["event"]).startswith("job_run_"))
+    assert started["ruleSetVersion"] == "universe-rules@1.0.0"
+    assert finished["ruleSetVersion"] == "universe-rules@1.0.0"
 
 
 async def test_a_system_exception_fails_with_its_safe_message_and_no_traceback(

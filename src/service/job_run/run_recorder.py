@@ -14,9 +14,11 @@ class DatabaseRunRecorder:
             await uow.commit()
             return count
 
-    async def start(self, job_name: str, worker_version: str) -> JobRun:
+    async def start(
+        self, job_name: str, worker_version: str, rule_set_version: str | None = None
+    ) -> JobRun:
         async with self._database.unit_of_work() as uow:
-            run = await uow.job_runs.start(job_name, worker_version)
+            run = await uow.job_runs.start(job_name, worker_version, rule_set_version)
             await uow.commit()
             return run
 

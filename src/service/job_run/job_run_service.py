@@ -8,7 +8,7 @@ import asyncio
 import logging
 from collections.abc import Awaitable, Callable
 from contextlib import AbstractAsyncContextManager
-from typing import Protocol
+from typing import Protocol, runtime_checkable
 
 from error import codes
 from error.exceptions import WorkerException
@@ -25,11 +25,21 @@ type JobCallable = Callable[[], Awaitable[RunCounts]]
 STOP_RECORD_BUDGET_SECONDS = 20.0
 
 
+@runtime_checkable
+class VersionedJob(Protocol):
+    """A job driven by rule files exposes their version; it is stored on the run (002)."""
+
+    @property
+    def rule_set_version(self) -> str: ...
+
+
 class RunRecorder(Protocol):
     """The writes a run needs, each in its own committed transaction."""
 
     async def fail_orphans(self, job_name: str, reason: str) -> int: ...
-    async def start(self, job_name: str, worker_version: str) -> JobRun: ...
+    async def start(
+        self, job_name: str, worker_version: str, rule_set_version: str | None = None
+    ) -> JobRun: ...
     async def succeed(self, run: JobRun, counts: RunCounts) -> JobRun: ...
     async def fail(self, run: JobRun, reason: str) -> JobRun: ...
 
@@ -67,7 +77,10 @@ class JobRunService:
                     "orphan_runs_failed", extra={"fields": {"job": job.name, "count": orphans}}
                 )
 
-            run = await self._recorder.start(job.name, self._worker_version)
+            rule_set_version = (
+                execute.rule_set_version if isinstance(execute, VersionedJob) else None
+            )
+            run = await self._recorder.start(job.name, self._worker_version, rule_set_version)
             started = self._clock.monotonic()
             log.info(
                 "job_run_started",
@@ -76,6 +89,7 @@ class JobRunService:
                         "job": job.name,
                         "runId": str(run.id),
                         "workerVersion": self._worker_version,
+                        "ruleSetVersion": rule_set_version,
                     }
                 },
             )
@@ -143,6 +157,7 @@ class JobRunService:
             "rejected": counts.rejected,
             "written": counts.written,
             "durationMs": round((self._clock.monotonic() - started) * 1000),
+            "ruleSetVersion": run.rule_set_version,
         }
         if reason is not None:
             fields["failureReason"] = reason

@@ -43,3 +43,5 @@ class JobRun(BaseModel):
     counts: RunCounts = RunCounts()
     failure_reason: str | None = None
     worker_version: str
+    # Rule file version(s) the run used, e.g. `universe-rules@1.0.0` (002); None for the heartbeat.
+    rule_set_version: str | None = None
