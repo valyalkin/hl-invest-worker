@@ -5,11 +5,14 @@ description = "HL Invest scheduled job runner: a CLI run by a Kubernetes CronJob
 readme = "README.md"
 requires-python = ">=3.15"
 # Runtime dependencies only. No fastapi/uvicorn (no HTTP interface, Constitution IV), no alembic
-# (the backend's Flyway owns the schema), no httpx/pyjwt until a job calls a provider.
+# (the backend's Flyway owns the schema), no pyjwt. httpx calls SEC EDGAR (002); pyyaml loads the
+# versioned rule files in rules/.
 dependencies = [
     "asyncpg>=0.32.0",
+    "httpx>=0.29.0",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
+    "pyyaml>=6.0.4",
     "sqlalchemy[asyncio]>=2.1.9",
 ]
 
@@ -21,6 +24,7 @@ dev = [
     "pytest-cov>=7.1.0",
     "ruff>=0.17.6",
     "testcontainers[postgres]>=4.15.0",
+    "types-pyyaml>=6.0.12.20261206",
 ]
 
 [tool.uv]
