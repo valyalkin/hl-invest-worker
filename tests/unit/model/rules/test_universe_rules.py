@@ -134,7 +134,7 @@ def test_a_file_that_is_not_yaml_is_a_rule_file_error(tmp_path: Path) -> None:
 def test_the_committed_file_loads() -> None:
     loaded = load_universe_rules(PROJECT_ROOT / "rules")
 
-    assert loaded.version == "1.0.0"
+    assert loaded.version == "1.0.1"
     assert loaded.size_threshold_usd == Decimal(2_000_000_000)
     assert loaded.retain_threshold_usd == Decimal(1_000_000_000)
     assert loaded.scorecard_for(895421, 6211) is Scorecard.BANK

@@ -100,7 +100,9 @@ class EdgarClient:
 
         while True:
             try:
-                response = await send_with_retries(send, endpoint=endpoint, cik=cik)
+                response = await send_with_retries(
+                    send, endpoint=endpoint, cik=cik, sleep=self._sleep
+                )
             except SecRateLimited:
                 await self._pause_or_give_up()
                 continue

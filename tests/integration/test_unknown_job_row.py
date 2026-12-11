@@ -12,7 +12,9 @@ from service.heartbeat.heartbeat_job import HeartbeatJob
 async def test_a_registered_job_without_a_row_exits_2(
     settings: Settings, engine: AsyncEngine, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setitem(registry.JOBS, "not-migrated", lambda _settings: HeartbeatJob())
+    monkeypatch.setitem(
+        registry.JOBS, "not-migrated", lambda _settings, _dependencies: HeartbeatJob()
+    )
 
     assert await cli.main(["run", "not-migrated"], load_settings=lambda: settings) == 2
 

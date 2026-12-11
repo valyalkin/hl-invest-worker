@@ -1,14 +1,35 @@
 """The jobs this worker can run, by name. A new job is an entry here plus a `jobs` row inserted by
-a backend migration; the CLI refuses a name that lacks either."""
+a backend migration; the CLI refuses a name that lacks either.
+
+A factory gets the settings and the run's shared dependencies. One that reads rule files raises
+`RuleFileError` (a `ConfigurationError`) for a bad file; the CLI exits 2 before the run starts.
+"""
 
 from collections.abc import Callable
 
+from client.edgar.edgar_client import build_edgar_client
 from config.settings import Settings
+from model.rules.fact_rules import load_fact_rules
+from model.rules.universe_rules import load_universe_rules
+from runner.dependencies import Dependencies
 from service.heartbeat.heartbeat_job import HeartbeatJob
 from service.job_run.job_run_service import JobCallable
+from service.universe.universe_job import UniverseJob
 
-type JobFactory = Callable[[Settings], JobCallable]
+type JobFactory = Callable[[Settings, Dependencies], JobCallable]
+
+
+def universe_refresh(settings: Settings, dependencies: Dependencies) -> JobCallable:
+    rules_dir = settings.edgar.rules_dir
+    return UniverseJob(
+        rules=load_universe_rules(rules_dir),
+        edgar=build_edgar_client(settings.edgar),
+        unit_of_work=dependencies.database.unit_of_work,
+        fetch_failure_share=load_fact_rules(rules_dir).fetch_failure_share,
+    )
+
 
 JOBS: dict[str, JobFactory] = {
-    "heartbeat": lambda settings: HeartbeatJob(settings.app.heartbeat_delay_seconds),
+    "heartbeat": lambda settings, _: HeartbeatJob(settings.app.heartbeat_delay_seconds),
+    "universe-refresh": universe_refresh,
 }
