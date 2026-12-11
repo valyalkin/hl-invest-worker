@@ -18,7 +18,7 @@ import asyncio
 import json
 import sys
 from collections import Counter
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
 
@@ -90,15 +90,54 @@ async def raw_json(client: EdgarClient, url: str, endpoint: str, cik: int | None
     return None if body is None else json.loads(body)
 
 
-def trim_companyfacts(raw: dict[str, object], concepts: set[str]) -> dict[str, object]:
+RECENT_ROWS_KEPT = 50
+ANNUAL_FORMS = {"10-K", "10-K/A", "10-KT", "10-KT/A", "20-F", "20-F/A", "40-F", "40-F/A"}
+FILING_COLUMNS = ("accessionNumber", "form", "filingDate", "reportDate")
+
+
+def trim_submissions(raw: dict[str, object]) -> dict[str, object]:
+    """The columns the worker reads; the newest rows plus every annual report (JPMorgan files
+    26,000 documents a year)."""
+    filings = raw.get("filings")
+    recent = filings.get("recent") if isinstance(filings, dict) else None
+    if not isinstance(recent, dict):
+        return raw
+    forms = recent.get("form", [])
+    keep = [
+        i
+        for i, form in enumerate(forms if isinstance(forms, list) else [])
+        if i < RECENT_ROWS_KEPT or form in ANNUAL_FORMS
+    ]
+    trimmed = {
+        column: [recent[column][i] for i in keep] for column in FILING_COLUMNS if column in recent
+    }
+    return raw | {"filings": {"recent": trimmed, "files": []}}
+
+
+QUARTERLY_DAYS_KEPT = 400
+
+
+def trim_companyfacts(raw: dict[str, object], concepts: set[str], today: date) -> dict[str, object]:
+    """The rule-file concepts; every annual-form row, and 10-Q rows of the last ~13 months only
+    (enough to prove the jobs ignore them)."""
+    since = (today - timedelta(days=QUARTERLY_DAYS_KEPT)).isoformat()
     facts = raw.get("facts")
     kept: dict[str, dict[str, object]] = {}
     if isinstance(facts, dict):
         for name in sorted(concepts):
             taxonomy, _, concept = name.partition(":")
             found = facts.get(taxonomy, {}).get(concept)
-            if found is not None:
-                kept.setdefault(taxonomy, {})[concept] = found
+            if not isinstance(found, dict):
+                continue
+            units = {
+                unit: [
+                    row
+                    for row in rows
+                    if row.get("form") in ANNUAL_FORMS or str(row.get("filed", "")) >= since
+                ]
+                for unit, rows in found.get("units", {}).items()
+            }
+            kept.setdefault(taxonomy, {})[concept] = {"units": units}
     return {"cik": raw.get("cik"), "entityName": raw.get("entityName"), "facts": kept}
 
 
@@ -151,11 +190,11 @@ async def record(client: EdgarClient, today: date) -> None:
     restated: list[str] = []
     for cik in sorted(keep):
         submissions = await raw_json(client, submissions_url(cik), "submissions", cik)
-        if submissions is not None:
-            write(FIXTURES / "submissions" / f"CIK{cik:010d}.json", submissions)
+        if isinstance(submissions, dict):
+            write(FIXTURES / "submissions" / f"CIK{cik:010d}.json", trim_submissions(submissions))
         facts = await raw_json(client, companyfacts_url(cik), "companyfacts", cik)
         if isinstance(facts, dict):
-            trimmed = trim_companyfacts(facts, concepts)
+            trimmed = trim_companyfacts(facts, concepts, today)
             write(FIXTURES / "companyfacts" / f"CIK{cik:010d}.json", trimmed)
             if has_restatement(trimmed):
                 restated.append(str(trimmed.get("entityName")))
