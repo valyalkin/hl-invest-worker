@@ -3,6 +3,7 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from repository.company.company_repository import CompanyRepository
+from repository.coverage.coverage_repository import CoverageRepository
 from repository.fact.fact_repository import FactRepository
 from repository.job.job_repository import JobRepository
 from repository.job_run.job_run_repository import JobRunRepository
@@ -23,6 +24,7 @@ class UnitOfWork:
         self.companies = CompanyRepository(session)
         self.listings = ListingRepository(session)
         self.facts = FactRepository(session)
+        self.coverage = CoverageRepository(session)
 
     async def commit(self) -> None:
         await self._session.commit()

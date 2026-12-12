@@ -12,7 +12,8 @@ from runner.dependencies import Dependencies, build
 from tests.support.fundamentals import fundamentals_job, run_fundamentals
 from tests.support.universe import run_job, universe_job
 
-TABLE = re.compile(r"\b(?:FROM|JOIN|INTO|UPDATE)\s+([a-z_][a-z0-9_.]*)", re.IGNORECASE)
+# `ON CONFLICT ... DO UPDATE SET` names no table.
+TABLE = re.compile(r"\b(?:FROM|JOIN|INTO|UPDATE)\s+(?!SET\b)([a-z_][a-z0-9_.]*)", re.IGNORECASE)
 WRITE = re.compile(r"^\s*(INSERT|UPDATE|DELETE|TRUNCATE|CREATE|ALTER|DROP)\b", re.IGNORECASE)
 
 

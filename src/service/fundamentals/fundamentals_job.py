@@ -2,7 +2,8 @@
 
 Active companies whose latest 10-K, or the rules, changed since their last load -> `companyfacts`
 per company, a few at a time through the rate-limited client -> map, check and find gaps in
-memory -> one transaction per company: filings, new fact rows, the gap set, `facts_loaded_*`.
+memory -> one transaction per company: filings, new fact rows, the gap set, coverage,
+`facts_loaded_*`.
 A company whose fetch fails is skipped and counted; the run fails when more than
 `fetch_failure_share` of the candidates fail, or on the SEC's second rate-limit block.
 """
@@ -25,6 +26,7 @@ from model.domain.gap import Gap, GapReason
 from model.domain.job_run import RunCounts
 from model.rules.fact_rules import FactRules
 from repository.database.unit_of_work import UnitOfWork
+from service.fundamentals.coverage import compute_coverage
 from service.fundamentals.fact_mapper import map_company
 from service.fundamentals.gaps import find_gaps
 from service.fundamentals.history import new_rows
@@ -130,6 +132,7 @@ class FundamentalsJob:
         """Maps in memory, then writes the company in one transaction."""
         mapping = map_company(facts, self._rules)
         gaps = find_gaps(mapping, self._rules, target.scorecard)
+        coverage = compute_coverage(mapping, gaps, self._rules, target.scorecard)
         observations = [o for series in mapping.series.values() for o in series]
         async with self._unit_of_work() as uow:
             stored = await uow.facts.stored_values(target.company_id)
@@ -137,6 +140,7 @@ class FundamentalsJob:
             await uow.facts.insert_filings(target.company_id, mapping.filings.values())
             inserted = await uow.facts.insert_facts(target.company_id, rows, self.rule_set_version)
             await uow.facts.replace_gaps(target.company_id, gaps, self.rule_set_version)
+            await uow.coverage.upsert(target.company_id, coverage, self.rule_set_version)
             await uow.companies.mark_facts_loaded(
                 target.company_id, target.latest_annual_accession, self.rule_set_version
             )

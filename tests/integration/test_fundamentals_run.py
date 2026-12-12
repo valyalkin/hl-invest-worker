@@ -133,3 +133,51 @@ async def test_gaps_are_rows_never_zero_values(
         " AND f.fiscal_year = g.fiscal_year AND f.period_kind = 'ANNUAL'",
     )
     assert overlap["n"] == 0
+
+
+async def test_one_coverage_row_per_loaded_company(
+    dependencies: Dependencies, engine: AsyncEngine
+) -> None:
+    await load(dependencies)
+
+    coverage = await rows(
+        engine,
+        "SELECT c.cik, c.scorecard_model, v.* FROM company_coverage v"
+        " JOIN companies c ON c.id = v.company_id",
+    )
+    assert len(coverage) == ADMITTED
+    by_cik = {row["cik"]: row for row in coverage}
+    apple = by_cik[APPLE]
+    assert apple["rules_version"] == "fact-rules@1.0.1"
+    assert apple["core_years"]["revenue"] >= 10
+    assert apple["min_core_years"] == min(apple["core_years"].values())
+    assert apple["last_fiscal_year_end"].month == 9
+    assert apple["last_annual_filed_on"] > apple["last_fiscal_year_end"]
+    assert apple["fundamentals_stale_after"].month == 12  # September + 15 months
+    jpm = by_cik[JPM]
+    assert jpm["scorecard_model"] == "BANK"
+    assert "net_interest_income" in jpm["core_years"]
+    assert "capex" not in jpm["core_years"]
+    [gaps] = await rows(
+        engine,
+        "SELECT count(*) AS n FROM fact_gaps g JOIN companies c ON c.id = g.company_id"
+        f" WHERE c.cik = {KO}",
+    )
+    ko = by_cik[KO]
+    assert (
+        ko["gaps_not_reported"] + ko["gaps_no_mapped_line"] + ko["gaps_failed_check"] == gaps["n"]
+    )
+
+
+async def test_a_company_not_reloaded_keeps_its_coverage_row(
+    dependencies: Dependencies, engine: AsyncEngine
+) -> None:
+    await load(dependencies)
+    before = await rows(engine, "SELECT company_id, computed_at FROM company_coverage")
+
+    assert (
+        await run_fundamentals(dependencies, fundamentals_job(dependencies)) is RunOutcome.SUCCEEDED
+    )
+
+    after = await rows(engine, "SELECT company_id, computed_at FROM company_coverage")
+    assert sorted(map(str, before), key=str) == sorted(map(str, after), key=str)
