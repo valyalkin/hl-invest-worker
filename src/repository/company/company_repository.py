@@ -1,4 +1,5 @@
-"""Reads and writes `companies` for the universe job. Rows are never deleted (FR-006).
+"""Reads and writes `companies` for the universe and fundamentals jobs. Rows are never deleted
+(FR-006).
 
 Times come from the database clock; the service commits.
 """
@@ -6,10 +7,16 @@ Times come from the database clock; the service commits.
 from typing import Any
 from uuid import UUID, uuid4
 
-from sqlalchemy import func, select, update
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from model.domain.company import Company, CompanyStatus, InactiveReason, PublicFloat
+from model.domain.company import (
+    Company,
+    CompanyStatus,
+    FactsTarget,
+    InactiveReason,
+    PublicFloat,
+)
 from model.rules.universe_rules import Scorecard
 from repository.company.company_entity import CompanyEntity
 from repository.database.errors import translate_connection_errors
@@ -103,4 +110,45 @@ class CompanyRepository:
                 update(CompanyEntity)
                 .where(CompanyEntity.id == company_id)
                 .values(last_evaluated_at=func.now(), **_columns(company))
+            )
+
+    async def needing_facts(self, rules_version: str) -> list[FactsTarget]:
+        """Active companies with an unloaded 10-K, loaded under other rules, or never loaded."""
+        c = CompanyEntity
+        query = (
+            select(c.id, c.cik, c.scorecard_model, c.latest_annual_accession)
+            .where(c.status == CompanyStatus.ACTIVE.value)
+            .where(
+                or_(
+                    c.facts_loaded_at.is_(None),
+                    c.facts_loaded_rules_version.is_distinct_from(rules_version),
+                    c.facts_loaded_accession.is_distinct_from(c.latest_annual_accession),
+                )
+            )
+            .order_by(c.cik)
+        )
+        async with translate_connection_errors():
+            rows = (await self._session.execute(query)).all()
+        return [
+            FactsTarget(
+                company_id=row.id,
+                cik=row.cik,
+                scorecard=Scorecard(row.scorecard_model),
+                latest_annual_accession=row.latest_annual_accession,
+            )
+            for row in rows
+        ]
+
+    async def mark_facts_loaded(
+        self, company_id: UUID, accession: str | None, rules_version: str
+    ) -> None:
+        async with translate_connection_errors():
+            await self._session.execute(
+                update(CompanyEntity)
+                .where(CompanyEntity.id == company_id)
+                .values(
+                    facts_loaded_accession=accession,
+                    facts_loaded_rules_version=rules_version,
+                    facts_loaded_at=func.now(),
+                )
             )

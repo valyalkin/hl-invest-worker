@@ -15,6 +15,7 @@ from config.edgar import PROJECT_ROOT
 from model.domain.job_run import RunOutcome
 from model.rules.universe_rules import load_universe_rules
 from runner.dependencies import Dependencies
+from service.job_run.job_run_service import JobCallable
 from service.universe.universe_job import UniverseJob
 
 FIXTURES = PROJECT_ROOT / "tests" / "fixtures" / "edgar"
@@ -43,9 +44,11 @@ def universe_job(
     )
 
 
-async def run_job(dependencies: Dependencies, job: UniverseJob) -> RunOutcome:
+async def run_job(
+    dependencies: Dependencies, job: JobCallable, name: str = "universe-refresh"
+) -> RunOutcome:
     async with dependencies.database.unit_of_work() as uow:
-        row = await uow.jobs.get("universe-refresh")
+        row = await uow.jobs.get(name)
     assert row is not None
     return await dependencies.job_runs.run(row, job)
 
@@ -66,11 +69,14 @@ def add_float(fixtures: Path, cik: int, value: int, end: date, frame: str) -> No
 
 
 class FailingFor(httpx.AsyncBaseTransport):
-    """Replays the fixtures, but answers `status` for the given CIKs' submissions."""
+    """Replays the fixtures, but answers `status` for the given CIKs' `endpoint` requests."""
 
-    def __init__(self, fixtures: Path, ciks: set[int], status: int) -> None:
+    def __init__(
+        self, fixtures: Path, ciks: set[int], status: int, endpoint: str = "submissions"
+    ) -> None:
         self._replay = ReplayTransport(fixtures)
-        self._paths = {f"/submissions/CIK{cik:010d}.json" for cik in ciks}
+        prefix = "/api/xbrl/companyfacts" if endpoint == "companyfacts" else "/submissions"
+        self._paths = {f"{prefix}/CIK{cik:010d}.json" for cik in ciks}
         self._status = status
         self.failed = 0
 

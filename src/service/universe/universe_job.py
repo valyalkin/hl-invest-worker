@@ -10,7 +10,7 @@ SEC's second rate-limit block.
 import asyncio
 import logging
 from collections import Counter, defaultdict
-from collections.abc import Callable, Coroutine, Iterable
+from collections.abc import Callable
 from contextlib import AbstractAsyncContextManager
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
@@ -21,12 +21,13 @@ from typing import Any, Protocol
 from client.edgar.edgar_client import recent_frame_quarters
 from client.edgar.errors import EdgarUnavailable
 from client.edgar.payloads import CompanyFacts, Frame, Submissions, TickerRow, TickersFile
-from error.exceptions import SystemException, WorkerException
+from error.exceptions import SystemException
 from model.domain.company import Company, CompanyStatus, PublicFloat
 from model.domain.job_run import RunCounts
 from model.domain.listing import Listing
 from model.rules.universe_rules import UniverseRules
 from repository.database.unit_of_work import UnitOfWork
+from service.job_run.task_group import run_all
 from service.universe.classification import classify
 from service.universe.listings_reconciler import (
     Create,
@@ -135,7 +136,7 @@ class UniverseJob:
             outcomes[outcome] += 1
             size_unknown += unknown
 
-        await _all(one(cik) for cik in candidates)
+        await run_all(one(cik) for cik in candidates)
 
         if candidates and Decimal(rejected) / len(candidates) > self._fetch_failure_share:
             reason = f"{rejected} of {len(candidates)} companies could not be fetched"
@@ -315,17 +316,3 @@ def _outcome(current: Company | None, company: Company, *, listing_changed: bool
     if listing_changed or company != current:
         return Outcome.CHANGED
     return Outcome.UNCHANGED
-
-
-async def _all(work: Iterable[Coroutine[Any, Any, None]]) -> None:
-    """Runs every coroutine; the first worker exception cancels the rest and is re-raised as is
-    (not wrapped in an ExceptionGroup), so the run records its safe message."""
-    try:
-        async with asyncio.TaskGroup() as group:
-            for coroutine in work:
-                group.create_task(coroutine)
-    except ExceptionGroup as failures:
-        first = next((e for e in failures.exceptions if isinstance(e, WorkerException)), None)
-        if first is None:
-            raise
-        raise first from None

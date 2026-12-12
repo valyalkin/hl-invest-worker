@@ -12,6 +12,7 @@ from config.settings import Settings
 from model.rules.fact_rules import load_fact_rules
 from model.rules.universe_rules import load_universe_rules
 from runner.dependencies import Dependencies
+from service.fundamentals.fundamentals_job import FundamentalsJob
 from service.heartbeat.heartbeat_job import HeartbeatJob
 from service.job_run.job_run_service import JobCallable
 from service.universe.universe_job import UniverseJob
@@ -29,7 +30,17 @@ def universe_refresh(settings: Settings, dependencies: Dependencies) -> JobCalla
     )
 
 
+def fundamentals_refresh(settings: Settings, dependencies: Dependencies) -> JobCallable:
+    return FundamentalsJob(
+        rules=load_fact_rules(settings.edgar.rules_dir),
+        edgar=build_edgar_client(settings.edgar),
+        unit_of_work=dependencies.database.unit_of_work,
+        concurrency=settings.edgar.edgar_max_in_flight,
+    )
+
+
 JOBS: dict[str, JobFactory] = {
     "heartbeat": lambda settings, _: HeartbeatJob(settings.app.heartbeat_delay_seconds),
     "universe-refresh": universe_refresh,
+    "fundamentals-refresh": fundamentals_refresh,
 }

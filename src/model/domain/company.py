@@ -66,3 +66,14 @@ class Company(BaseModel):
         ):
             raise ValueError("inactive_reason and inactive_since are set exactly when INACTIVE")
         return self
+
+
+class FactsTarget(BaseModel):
+    """An active company whose facts need loading (contracts/worker-cli.md fundamentals step 2)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    company_id: UUID
+    cik: int
+    scorecard: Scorecard
+    latest_annual_accession: str | None
