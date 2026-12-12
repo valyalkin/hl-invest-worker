@@ -3,7 +3,7 @@
 # Keys and meanings: docs/metrics.md; every key here has a fact_definitions row (R__fact_definitions).
 # Concepts are tried in order per company series (R-109 "one line per series"). Any change needs a
 # version bump and a new rules/VERSIONS.lock line.
-version: 1.0.0
+version: 1.0.1
 
 annual_forms: ["10-K", "10-K/A", "10-KT", "10-KT/A"]
 annual_duration_days: [350, 380]     # 52/53-week years included; shorter periods are quarters
@@ -311,8 +311,8 @@ core_facts:
 
 not_applicable:                   # facts that produce no gaps for this scorecard (R-114)
   BANK:      [cost_of_revenue, gross_profit, current_assets, current_liabilities, capex, ppe_net,
-              total_debt, operating_lease_liabilities, real_estate_depreciation,
-              gain_on_property_sales]
+              long_term_debt, current_debt, total_debt, operating_lease_liabilities,
+              real_estate_depreciation, gain_on_property_sales]   # unclassified balance sheet
   INSURANCE: [cost_of_revenue, gross_profit, current_assets, current_liabilities, capex, ppe_net,
               net_interest_income, credit_loss_provision, noninterest_expense,
               real_estate_depreciation, gain_on_property_sales]
