@@ -27,13 +27,16 @@ class FakeRecorder:
         self.events.append(f"fail_orphans:{job_name}:{reason}")
         return self.orphans
 
-    async def start(self, job_name: str, worker_version: str) -> JobRun:
+    async def start(
+        self, job_name: str, worker_version: str, rule_set_version: str | None = None
+    ) -> JobRun:
         run = JobRun(
             id=uuid4(),
             job_name=job_name,
             status=JobRunStatus.RUNNING,
             started_at=datetime.now(UTC),
             worker_version=worker_version,
+            rule_set_version=rule_set_version,
         )
         self.events.append("start")
         self.runs[str(run.id)] = run

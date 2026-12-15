@@ -7,6 +7,7 @@ from pydantic_settings import BaseSettings
 
 from config.app import AppSettings
 from config.database import DatabaseSettings
+from config.edgar import EdgarSettings
 from config.logging import LoggingSettings
 
 
@@ -26,6 +27,7 @@ class Settings(BaseModel):
     app: AppSettings
     database: DatabaseSettings
     logging: LoggingSettings
+    edgar: EdgarSettings
 
     @classmethod
     def load(cls) -> Self:
@@ -34,9 +36,10 @@ class Settings(BaseModel):
         app = _read(AppSettings, problems)
         database = _read(DatabaseSettings, problems)
         logging = _read(LoggingSettings, problems)
-        if app is None or database is None or logging is None:
+        edgar = _read(EdgarSettings, problems)
+        if app is None or database is None or logging is None or edgar is None:
             raise ConfigurationError("Invalid configuration: " + "; ".join(problems))
-        return cls(app=app, database=database, logging=logging)
+        return cls(app=app, database=database, logging=logging, edgar=edgar)
 
 
 def _read[T: BaseSettings](settings_class: type[T], problems: list[str]) -> T | None:

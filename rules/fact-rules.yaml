@@ -1,0 +1,326 @@
+# Which XBRL concepts become which fact, and the checks a value must pass.
+# Contract: specs/002-us-universe-fundamentals/contracts/rule-files.md (research R-109..R-114).
+# Keys and meanings: docs/metrics.md; every key here has a fact_definitions row (R__fact_definitions).
+# Concepts are tried in order per company series (R-109 "one line per series"). Any change needs a
+# version bump and a new rules/VERSIONS.lock line.
+version: 1.0.1
+
+annual_forms: ["10-K", "10-K/A", "10-KT", "10-KT/A"]
+annual_duration_days: [350, 380]     # 52/53-week years included; shorter periods are quarters
+instant_fye_tolerance_days: 3
+stale_after_months: 15
+fetch_failure_share: "0.05"          # a run fails when more companies than this fail to fetch
+split_ratios: ["2", "3", "4", "5", "7", "8", "10", "15", "20", "3/2",
+               "1/2", "1/3", "1/4", "1/5", "1/10", "1/20"]   # forward and reverse splits
+split_ratio_tolerance: "0.005"
+
+facts:
+  # ------------------------------------------------------------------- income statement
+  revenue:
+    period: duration
+    unit: MONEY
+    concepts:
+      - us-gaap:Revenues
+      - us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax
+      - us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax
+      - us-gaap:SalesRevenueNet
+      - us-gaap:SalesRevenueGoodsNet
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
+  cost_of_revenue:
+    period: duration
+    unit: MONEY
+    concepts:
+      - us-gaap:CostOfRevenue
+      - us-gaap:CostOfGoodsAndServicesSold
+      - us-gaap:CostOfGoodsSold
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
+  gross_profit:
+    period: duration
+    unit: MONEY
+    concepts: [us-gaap:GrossProfit]
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, MAGNITUDE]
+  sga:
+    period: duration
+    unit: MONEY
+    concepts:
+      - us-gaap:SellingGeneralAndAdministrativeExpense
+      - us-gaap:GeneralAndAdministrativeExpense
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
+  depreciation_amortization:
+    period: duration
+    unit: MONEY
+    concepts:
+      - us-gaap:DepreciationDepletionAndAmortization
+      - us-gaap:DepreciationAmortizationAndAccretionNet
+      - us-gaap:DepreciationAndAmortization
+      - us-gaap:Depreciation
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
+  operating_income:
+    period: duration
+    unit: MONEY
+    concepts: [us-gaap:OperatingIncomeLoss]
+    fallback_fact: pretax_income          # value marked is_fallback = true (e.g. JNJ)
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, MAGNITUDE]
+  interest_expense:
+    period: duration
+    unit: MONEY
+    concepts:
+      - us-gaap:InterestExpense
+      - us-gaap:InterestExpenseNonoperating
+      - us-gaap:InterestExpenseDebt
+      - us-gaap:InterestAndDebtExpense
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
+  pretax_income:
+    period: duration
+    unit: MONEY
+    concepts:
+      - us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest
+      - us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments
+      - us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesDomestic
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, MAGNITUDE]
+  income_tax:
+    period: duration
+    unit: MONEY
+    concepts: [us-gaap:IncomeTaxExpenseBenefit]
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, MAGNITUDE]
+  net_income:
+    period: duration
+    unit: MONEY
+    concepts:
+      - us-gaap:NetIncomeLoss
+      - us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic
+      - us-gaap:ProfitLoss
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, MAGNITUDE]
+  preferred_dividends:
+    period: duration
+    unit: MONEY
+    concepts:
+      - us-gaap:PreferredStockDividendsIncomeStatementImpact
+      - us-gaap:DividendsPreferredStock
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
+  goodwill_impairment:
+    period: duration
+    unit: MONEY
+    concepts: [us-gaap:GoodwillImpairmentLoss]
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
+
+  # ---------------------------------------------------------------------- balance sheet
+  total_assets:
+    period: instant
+    unit: MONEY
+    concepts: [us-gaap:Assets]
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, POSITIVE, MAGNITUDE]
+  current_assets:
+    period: instant
+    unit: MONEY
+    concepts: [us-gaap:AssetsCurrent]
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, NOT_ABOVE_TOTAL_ASSETS, MAGNITUDE]
+  current_liabilities:
+    period: instant
+    unit: MONEY
+    concepts: [us-gaap:LiabilitiesCurrent]
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
+  cash:
+    period: instant
+    unit: MONEY
+    concepts:
+      - us-gaap:CashAndCashEquivalentsAtCarryingValue
+      - us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents
+      - us-gaap:Cash
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, NOT_ABOVE_TOTAL_ASSETS, MAGNITUDE]
+  receivables:
+    period: instant
+    unit: MONEY
+    concepts:
+      - us-gaap:AccountsReceivableNetCurrent
+      - us-gaap:ReceivablesNetCurrent
+      - us-gaap:AccountsNotesAndLoansReceivableNetCurrent
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, NOT_ABOVE_TOTAL_ASSETS, MAGNITUDE]
+  ppe_net:
+    period: instant
+    unit: MONEY
+    concepts:
+      - us-gaap:PropertyPlantAndEquipmentNet
+      - us-gaap:PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, NOT_ABOVE_TOTAL_ASSETS, MAGNITUDE]
+  goodwill:
+    period: instant
+    unit: MONEY
+    concepts: [us-gaap:Goodwill]
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, NOT_ABOVE_TOTAL_ASSETS, MAGNITUDE]
+  intangibles:
+    period: instant
+    unit: MONEY
+    concepts: [us-gaap:IntangibleAssetsNetExcludingGoodwill]
+    derive:
+      sum: {required: [us-gaap:FiniteLivedIntangibleAssetsNet],
+            optional: [us-gaap:IndefiniteLivedIntangibleAssetsExcludingGoodwill]}
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, NOT_ABOVE_TOTAL_ASSETS, MAGNITUDE]
+  total_liabilities:
+    period: instant
+    unit: MONEY
+    concepts: [us-gaap:Liabilities]
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
+  long_term_debt:                       # non-current only (R-109)
+    period: instant
+    unit: MONEY
+    concepts: [us-gaap:LongTermDebtNoncurrent, us-gaap:LongTermDebtAndCapitalLeaseObligations]
+    derive: {minus: [us-gaap:LongTermDebt, us-gaap:LongTermDebtCurrent]}   # only when no concept above
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
+  current_debt:                         # current portion of long-term debt
+    period: instant
+    unit: MONEY
+    concepts:
+      - us-gaap:LongTermDebtCurrent
+      - us-gaap:LongTermDebtAndCapitalLeaseObligationsCurrent
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
+  short_term_borrowings:
+    period: instant
+    unit: MONEY
+    concepts: [us-gaap:ShortTermBorrowings, us-gaap:CommercialPaper]
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
+  total_debt:                           # derive-only; excludes operating leases
+    period: instant
+    unit: MONEY
+    derive:
+      sum: {required: [long_term_debt], optional: [current_debt, short_term_borrowings]}
+      prefer: {sum: [us-gaap:DebtCurrent, long_term_debt]}   # when DebtCurrent is reported
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
+  operating_lease_liabilities:          # kept separate from total_debt (R-109)
+    period: instant
+    unit: MONEY
+    concepts: [us-gaap:OperatingLeaseLiability]
+    derive:
+      sum: {required: [us-gaap:OperatingLeaseLiabilityNoncurrent],
+            optional: [us-gaap:OperatingLeaseLiabilityCurrent]}
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, NOT_ABOVE_TOTAL_ASSETS, MAGNITUDE]
+  equity:
+    period: instant
+    unit: MONEY
+    concepts:
+      - us-gaap:StockholdersEquity
+      - us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, MAGNITUDE]
+  preferred_equity:
+    period: instant
+    unit: MONEY
+    concepts: [us-gaap:PreferredStockValue, us-gaap:PreferredStockValueOutstanding]
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, NOT_ABOVE_TOTAL_ASSETS, MAGNITUDE]
+  retained_earnings:
+    period: instant
+    unit: MONEY
+    concepts: [us-gaap:RetainedEarningsAccumulatedDeficit]
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, MAGNITUDE]
+
+  # ------------------------------------------------------------------------- cash flow
+  operating_cash_flow:
+    period: duration
+    unit: MONEY
+    concepts:
+      - us-gaap:NetCashProvidedByUsedInOperatingActivities
+      - us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, MAGNITUDE]
+  capex:
+    period: duration
+    unit: MONEY
+    concepts:
+      - us-gaap:PaymentsToAcquirePropertyPlantAndEquipment
+      - us-gaap:PaymentsToAcquireProductiveAssets
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
+  share_repurchases:
+    period: duration
+    unit: MONEY
+    concepts: [us-gaap:PaymentsForRepurchaseOfCommonStock]
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
+  dividends_paid:
+    period: duration
+    unit: MONEY
+    concepts:                           # PaymentsOfDividends first: far better coverage (live check)
+      - us-gaap:PaymentsOfDividends
+      - us-gaap:PaymentsOfDividendsCommonStock
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
+  stock_based_compensation:
+    period: duration
+    unit: MONEY
+    concepts: [us-gaap:ShareBasedCompensation, us-gaap:AllocatedShareBasedCompensationExpense]
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
+
+  # ---------------------------------------------------------------- shares and cover page
+  diluted_shares:
+    period: duration
+    unit: SHARES
+    concepts:
+      - us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      - us-gaap:WeightedAverageNumberOfShareOutstandingBasicAndDiluted
+    checks: [UNIT_MATCHES, POSITIVE, MAGNITUDE]
+  shares_outstanding:
+    period: cover                       # dated near the filing date; attached to its 10-K's year
+    unit: SHARES
+    concepts: [dei:EntityCommonStockSharesOutstanding]
+    checks: [UNIT_MATCHES, POSITIVE, MAGNITUDE]
+  public_float:
+    period: cover                       # dated at fiscal Q2 end; attached to its 10-K's year
+    unit: MONEY
+    concepts: [dei:EntityPublicFloat]
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, POSITIVE]
+
+  # ------------------------------------------------------------------ bank and REIT extras
+  net_interest_income:
+    period: duration
+    unit: MONEY
+    concepts: [us-gaap:InterestIncomeExpenseNet, us-gaap:InterestIncomeExpenseAfterProvisionForLoanLoss]
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, MAGNITUDE]
+  credit_loss_provision:
+    period: duration
+    unit: MONEY
+    concepts:
+      - us-gaap:ProvisionForLoanLeaseAndOtherLosses
+      - us-gaap:ProvisionForLoanAndLeaseLosses
+      - us-gaap:ProvisionForCreditLossesNet
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, MAGNITUDE]
+  noninterest_expense:
+    period: duration
+    unit: MONEY
+    concepts: [us-gaap:NoninterestExpense]
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
+  real_estate_depreciation:
+    period: duration
+    unit: MONEY
+    concepts:
+      - us-gaap:DepreciationAndAmortizationOfRealEstate
+      - us-gaap:RealEstateAccumulatedDepreciationDepreciationExpense
+      - us-gaap:DepreciationDepletionAndAmortization   # total D&A: overstates FFO slightly (metrics.md)
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
+  gain_on_property_sales:
+    period: duration
+    unit: MONEY
+    concepts:
+      - us-gaap:GainLossOnSaleOfRealEstateInvestmentProperty
+      - us-gaap:GainsLossesOnSalesOfInvestmentRealEstate
+      - us-gaap:GainLossOnSaleOfProperties
+    checks: [UNIT_MATCHES, SINGLE_CURRENCY, MAGNITUDE]
+
+core_facts:
+  GENERAL:   [revenue, operating_income, pretax_income, net_income, operating_cash_flow, capex,
+              total_assets, equity, long_term_debt, cash, diluted_shares]
+  BANK:      [revenue, net_income, total_assets, equity, diluted_shares, net_interest_income,
+              credit_loss_provision]
+  INSURANCE: [revenue, net_income, total_assets, equity, diluted_shares]
+  REIT:      [revenue, operating_income, pretax_income, net_income, operating_cash_flow,
+              total_assets, equity, long_term_debt, cash, diluted_shares, real_estate_depreciation]
+
+not_applicable:                   # facts that produce no gaps for this scorecard (R-114)
+  BANK:      [cost_of_revenue, gross_profit, current_assets, current_liabilities, capex, ppe_net,
+              long_term_debt, current_debt, total_debt, operating_lease_liabilities,
+              real_estate_depreciation, gain_on_property_sales]   # unclassified balance sheet
+  INSURANCE: [cost_of_revenue, gross_profit, current_assets, current_liabilities, capex, ppe_net,
+              net_interest_income, credit_loss_provision, noninterest_expense,
+              real_estate_depreciation, gain_on_property_sales]
+  GENERAL:   [net_interest_income, credit_loss_provision, noninterest_expense,
+              real_estate_depreciation, gain_on_property_sales]
+  REIT:      [cost_of_revenue, gross_profit, ppe_net, retained_earnings, net_interest_income,
+              credit_loss_provision, noninterest_expense]
+
+optional_facts: [stock_based_compensation, short_term_borrowings, goodwill, intangibles,
+                 goodwill_impairment, operating_lease_liabilities, preferred_dividends,
+                 preferred_equity]   # never produce NO_MAPPED_LINE / NOT_REPORTED gaps

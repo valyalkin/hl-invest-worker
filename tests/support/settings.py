@@ -4,6 +4,7 @@ from pydantic import SecretStr
 
 from config.app import AppSettings
 from config.database import DatabaseSettings
+from config.edgar import EdgarSettings
 from config.logging import LoggingSettings
 from config.settings import Settings
 
@@ -30,4 +31,5 @@ def make_settings(  # noqa: PLR0917
             connect_timeout=2.0,
         ),
         logging=LoggingSettings(level="INFO"),
+        edgar=EdgarSettings(edgar_mode="replay"),
     )

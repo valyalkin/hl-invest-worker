@@ -1,5 +1,6 @@
 """One Postgres for the whole integration suite, its schema built by Flyway from the backend's
-migrations. Each test starts with an empty `job_runs`; `jobs` is seed data and never truncated."""
+migrations. Each test starts with empty `job_runs` and universe tables; `jobs` and
+`fact_definitions` are seed data and never truncated."""
 
 from collections.abc import AsyncIterator, Iterator
 from pathlib import Path
@@ -51,7 +52,7 @@ def engine(database: Database) -> AsyncEngine:
 @pytest.fixture(autouse=True)
 async def clean_runs(engine: AsyncEngine) -> None:
     async with engine.begin() as connection:
-        await connection.execute(text("TRUNCATE job_runs"))
+        await connection.execute(text("TRUNCATE job_runs, companies CASCADE"))
 
 
 @pytest.fixture

@@ -85,7 +85,11 @@ async def _run(job_name: str, settings: Settings, dependencies: Dependencies) ->
         )
         return exit_codes.CONFIGURATION
 
-    execute = JOBS[job_name](settings)
+    try:
+        execute = JOBS[job_name](settings, dependencies)
+    except ConfigurationError as exc:
+        log.error("job_run_not_started", extra={"fields": {"job": job_name, "reason": str(exc)}})
+        return exit_codes.CONFIGURATION
     task = asyncio.ensure_future(dependencies.job_runs.run(job, execute))
     with cancel_on_stop_signal(task):
         try:

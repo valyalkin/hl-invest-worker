@@ -37,7 +37,9 @@ class JobRunRepository:
             )
             return len(result.all())
 
-    async def start(self, job_name: str, worker_version: str) -> JobRun:
+    async def start(
+        self, job_name: str, worker_version: str, rule_set_version: str | None = None
+    ) -> JobRun:
         entity = JobRunEntity(
             id=uuid4(),
             job_name=job_name,
@@ -47,6 +49,7 @@ class JobRunRepository:
             records_rejected=0,
             records_written=0,
             worker_version=worker_version,
+            rule_set_version=rule_set_version,
         )
         async with translate_connection_errors():
             self._session.add(entity)
@@ -111,4 +114,5 @@ def _to_model(entity: JobRunEntity) -> JobRun:
         ),
         failure_reason=entity.failure_reason,
         worker_version=entity.worker_version,
+        rule_set_version=entity.rule_set_version,
     )

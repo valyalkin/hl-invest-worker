@@ -1,0 +1,23 @@
+{
+ "cik": 9000011,
+ "entityName": "Floatless Co",
+ "facts": {
+  "us-gaap": {
+   "Revenues": {
+    "units": {
+     "USD": [
+      {
+       "end": "2024-12-31",
+       "val": 3000,
+       "accn": "0009000011-25-000001",
+       "form": "10-K",
+       "filed": "2025-02-15",
+       "fp": "FY",
+       "start": "2024-01-01"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

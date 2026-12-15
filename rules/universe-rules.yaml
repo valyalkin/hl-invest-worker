@@ -1,0 +1,50 @@
+# Who is in the US universe and how each company is classified.
+# Contract: specs/002-us-universe-fundamentals/contracts/rule-files.md (research R-101..R-107).
+# Any change needs a version bump and a new rules/VERSIONS.lock line.
+version: 1.0.1
+
+size_threshold_usd: "2000000000"     # admission: latest public float >= US$2B
+retain_threshold_usd: "1000000000"   # an admitted company stays while at or above this...
+retain_consecutive_reports: 2        # ...or until this many consecutive annual floats below it
+public_float_lookback_quarters: 8    # each company appears only in its own fiscal-Q2 frame
+max_annual_report_age_months: 18
+
+exchanges:                           # SEC tickers-file name -> ISO 10383 MIC
+  NYSE: XNYS
+  Nasdaq: XNAS
+
+annual_report_forms: ["10-K", "10-K/A", "10-KT", "10-KT/A"]
+
+# Blank checks (SPACs), funds and trusts, commodity pools.
+excluded_sic_codes: [6770, 6722, 6726, 6221]
+# BDCs have no SIC and entityType "operating". Decided 2026-12-11 (research R-105): all 9 size
+# candidates without a SIC were BDCs (scripts/record_edgar.py --report-exclusions).
+exclude_missing_sic: true
+allowed_entity_types: [operating]
+
+# Warrants, units, rights and preferred shares that share the company's CIK.
+excluded_ticker_patterns: ['-WT$', '-WS$', '-U$', '-UN$', '-R$', '-RT$', '-P[A-Z]*$']
+
+# The first NYSE/Nasdaq ticker the SEC lists for the company (research R-106); 003 adds volume.
+primary_listing_rule: SEC_FIRST_LISTED
+
+classification:                     # first match wins; default GENERAL
+  - { scorecard: REIT,      sic: [[6798, 6798]] }
+  - { scorecard: BANK,      sic: [[6000, 6199]] }
+  - { scorecard: INSURANCE, sic: [[6300, 6411]] }   # 6200-6299 (brokers, exchanges) fall to GENERAL
+
+classification_exceptions:           # applied before the SIC table; CIKs verified 2026-12-11
+  - { cik: 886982, scorecard: BANK, name: Goldman Sachs,  reason: bank holding company filed as SIC 6211 }
+  - { cik: 895421, scorecard: BANK, name: Morgan Stanley, reason: bank holding company filed as SIC 6211 }
+  - { cik: 316709, scorecard: BANK, name: Charles Schwab, reason: savings and loan holding company filed as SIC 6211 }
+
+cyclical_sic_ranges:
+  - [1000, 1499]   # mining, coal, oil and gas, minerals
+  - [1520, 1531]   # homebuilders
+  - [2600, 2631]   # paper and pulp
+  - [2810, 2821]   # basic chemicals
+  - [2900, 2999]   # refining
+  - [3310, 3399]   # primary metals
+  - [3711, 3716]   # motor vehicles
+  - [4400, 4499]   # shipping
+  - [4512, 4512]   # airlines

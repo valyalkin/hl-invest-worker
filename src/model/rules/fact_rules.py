@@ -1,0 +1,219 @@
+"""`rules/fact-rules.yaml`: which XBRL concepts become which fact, and the checks a value must
+pass (002 contracts/rule-files.md, research R-109..R-114)."""
+
+import re
+from decimal import Decimal
+from enum import StrEnum
+from fractions import Fraction
+from pathlib import Path
+from typing import Literal, Self
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from model.rules.loading import SEMVER, load_rule_file
+from model.rules.universe_rules import Scorecard
+
+FILE_NAME = "fact-rules.yaml"
+KEY = re.compile(r"^[a-z][a-z0-9_]*$")
+CONCEPT = re.compile(r"^(us-gaap|dei):[A-Za-z0-9]+$")
+RATIO = re.compile(r"^[1-9]\d*(/[1-9]\d*)?$")
+MAX_SPLIT_TOLERANCE = Decimal("0.05")
+
+type Period = Literal["duration", "instant", "cover"]
+
+
+class UnitKind(StrEnum):
+    MONEY = "MONEY"
+    SHARES = "SHARES"
+    PER_SHARE = "PER_SHARE"
+
+
+class CheckName(StrEnum):
+    UNIT_MATCHES = "UNIT_MATCHES"
+    SINGLE_CURRENCY = "SINGLE_CURRENCY"
+    NON_NEGATIVE = "NON_NEGATIVE"
+    POSITIVE = "POSITIVE"
+    NOT_ABOVE_TOTAL_ASSETS = "NOT_ABOVE_TOTAL_ASSETS"
+    MAGNITUDE = "MAGNITUDE"
+
+
+class _Frozen(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+
+class SumInputs(_Frozen):
+    required: list[str] = Field(min_length=1)
+    optional: list[str] = []
+
+
+class PreferSum(_Frozen):
+    sum: list[str] = Field(min_length=2)
+
+
+class DeriveRule(_Frozen):
+    """`minus: [a, b]` (a minus b), or `sum: {required, optional}` with an optional `prefer`
+    sum used when all of its inputs are reported. Inputs are concepts or fact keys (R-109)."""
+
+    minus: tuple[str, str] | None = None
+    sum: SumInputs | None = None
+    prefer: PreferSum | None = None
+
+    @model_validator(mode="after")
+    def _one_form(self) -> Self:
+        if (self.minus is None) == (self.sum is None):
+            raise ValueError("derive needs exactly one of minus or sum")
+        if self.prefer is not None and self.sum is None:
+            raise ValueError("prefer is only allowed with sum")
+        return self
+
+    @property
+    def inputs(self) -> list[str]:
+        if self.minus is not None:
+            return list(self.minus)
+        assert self.sum is not None  # noqa: S101 - guaranteed by _one_form
+        prefer = self.prefer.sum if self.prefer is not None else []
+        return [*self.sum.required, *self.sum.optional, *prefer]
+
+
+class FactRule(_Frozen):
+    period: Period
+    unit: UnitKind
+    concepts: list[str] = []
+    fallback_fact: str | None = None
+    derive: DeriveRule | None = None
+    checks: list[CheckName] = Field(min_length=1)
+
+    @field_validator("concepts")
+    @classmethod
+    def _concepts(cls, value: list[str]) -> list[str]:
+        for concept in value:
+            if not CONCEPT.match(concept):
+                raise ValueError(f"concept {concept!r} must be us-gaap:<Name> or dei:<Name>")
+        if len(value) != len(set(value)):
+            raise ValueError("concepts must not repeat")
+        return value
+
+    @model_validator(mode="after")
+    def _shape(self) -> Self:
+        if not self.concepts and self.derive is None:
+            raise ValueError("a fact needs concepts, a derive rule, or both")
+        if self.unit in {UnitKind.MONEY, UnitKind.PER_SHARE} and (
+            CheckName.SINGLE_CURRENCY not in self.checks
+        ):
+            raise ValueError("MONEY and PER_SHARE facts must carry SINGLE_CURRENCY")
+        if CheckName.UNIT_MATCHES not in self.checks:
+            raise ValueError("every fact must carry UNIT_MATCHES")
+        return self
+
+    @property
+    def derive_only(self) -> bool:
+        return not self.concepts
+
+
+class FactRules(_Frozen):
+    version: str
+    annual_forms: list[str] = Field(min_length=1)
+    annual_duration_days: tuple[int, int]
+    instant_fye_tolerance_days: int = Field(ge=0, le=14)
+    stale_after_months: int = Field(ge=1)
+    fetch_failure_share: Decimal = Field(gt=0, lt=1)
+    split_ratios: list[str] = Field(min_length=1)
+    split_ratio_tolerance: Decimal
+    facts: dict[str, FactRule] = Field(min_length=1)
+    core_facts: dict[Scorecard, list[str]]
+    not_applicable: dict[Scorecard, list[str]]
+    optional_facts: list[str] = []
+
+    @field_validator("version")
+    @classmethod
+    def _semver(cls, value: str) -> str:
+        if not SEMVER.match(value):
+            raise ValueError("must be a semantic version such as 1.0.0")
+        return value
+
+    @field_validator("annual_duration_days")
+    @classmethod
+    def _duration(cls, value: tuple[int, int]) -> tuple[int, int]:
+        if not 0 < value[0] <= value[1]:
+            raise ValueError("annual_duration_days must be an ordered pair of positive days")
+        return value
+
+    @field_validator("split_ratios")
+    @classmethod
+    def _ratios(cls, value: list[str]) -> list[str]:
+        for ratio in value:
+            if not RATIO.match(ratio):
+                raise ValueError(f"split ratio {ratio!r} must be n or n/m with positive integers")
+        if len({Fraction(r) for r in value}) != len(value):
+            raise ValueError("split_ratios must not repeat")
+        return value
+
+    @field_validator("split_ratio_tolerance")
+    @classmethod
+    def _tolerance(cls, value: Decimal) -> Decimal:
+        if not 0 < value <= MAX_SPLIT_TOLERANCE:
+            raise ValueError("split_ratio_tolerance must be in (0, 0.05]")
+        return value
+
+    @model_validator(mode="after")
+    def _references(self) -> Self:
+        problems = [f"fact key {k!r} is not snake_case" for k in self.facts if not KEY.match(k)]
+        problems += self._fallback_problems() + self._derive_problems()
+        listed = [
+            *(k for keys in self.core_facts.values() for k in keys),
+            *(k for keys in self.not_applicable.values() for k in keys),
+            *self.optional_facts,
+        ]
+        problems += [
+            f"{k!r} is listed but not defined in facts" for k in listed if k not in self.facts
+        ]
+        problems += [
+            f"core fact {k!r} is not applicable to {card}"
+            for card, keys in self.core_facts.items()
+            for k in keys
+            if k in self.not_applicable.get(card, [])
+        ]
+        if problems:
+            raise ValueError("; ".join(problems))
+        return self
+
+    def _fallback_problems(self) -> list[str]:
+        problems = []
+        for key, rule in self.facts.items():
+            target = rule.fallback_fact
+            if target is None:
+                continue
+            if target not in self.facts:
+                problems.append(f"{key}.fallback_fact {target!r} is not defined")
+            elif self.facts[target].fallback_fact is not None:
+                problems.append(f"{key}.fallback_fact {target!r} has a fallback itself (no chains)")
+        return problems
+
+    def _derive_problems(self) -> list[str]:
+        problems = []
+        for key, rule in self.facts.items():
+            for name in rule.derive.inputs if rule.derive is not None else []:
+                if CONCEPT.match(name):
+                    continue
+                if name not in self.facts:
+                    problems.append(f"{key}.derive input {name!r} is neither a concept nor a fact")
+                elif self.facts[name].derive_only:
+                    problems.append(f"{key}.derive input {name!r} is derived itself (no chains)")
+        return problems
+
+    @property
+    def rule_set_version(self) -> str:
+        return f"fact-rules@{self.version}"
+
+    @property
+    def ratios(self) -> list[Fraction]:
+        return [Fraction(r) for r in self.split_ratios]
+
+    def applicable(self, scorecard: Scorecard) -> list[str]:
+        """Fact keys that produce gaps for this scorecard (R-114), in file order."""
+        excluded = set(self.not_applicable.get(scorecard, []))
+        return [key for key in self.facts if key not in excluded]
+
+
+def load_fact_rules(rules_dir: Path) -> FactRules:
+    return load_rule_file(rules_dir / FILE_NAME, FactRules)

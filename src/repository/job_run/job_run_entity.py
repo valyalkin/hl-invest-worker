@@ -1,4 +1,5 @@
-"""The `job_runs` columns the worker writes. Mirrors the backend's V2; never creates the table."""
+"""The `job_runs` columns the worker writes. Mirrors the backend's V2 and V5; never creates the
+table."""
 
 from datetime import datetime
 from uuid import UUID
@@ -22,3 +23,4 @@ class JobRunEntity(Base):
     records_written: Mapped[int] = mapped_column(Integer, default=0)
     failure_reason: Mapped[str | None] = mapped_column(String(500))
     worker_version: Mapped[str] = mapped_column(String(64))
+    rule_set_version: Mapped[str | None] = mapped_column(String(48))

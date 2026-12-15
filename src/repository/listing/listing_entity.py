@@ -1,0 +1,32 @@
+"""The `listings` and `listing_ticker_history` columns (backend V3). Never creates the tables."""
+
+from datetime import date
+from uuid import UUID
+
+from sqlalchemy import Boolean, Date, SmallInteger, String
+from sqlalchemy.orm import Mapped, mapped_column
+
+from repository.database.base import Base
+
+
+class ListingEntity(Base):
+    __tablename__ = "listings"
+
+    id: Mapped[UUID] = mapped_column(primary_key=True)
+    company_id: Mapped[UUID]
+    exchange_mic: Mapped[str] = mapped_column(String(4))
+    ticker: Mapped[str] = mapped_column(String(16))
+    currency: Mapped[str] = mapped_column(String(3))
+    is_primary: Mapped[bool] = mapped_column(Boolean)
+    sec_order: Mapped[int] = mapped_column(SmallInteger)
+    listed_from: Mapped[date] = mapped_column(Date)
+    delisted_on: Mapped[date | None] = mapped_column(Date)
+
+
+class TickerHistoryEntity(Base):
+    __tablename__ = "listing_ticker_history"
+
+    listing_id: Mapped[UUID] = mapped_column(primary_key=True)
+    ticker: Mapped[str] = mapped_column(String(16))
+    valid_from: Mapped[date] = mapped_column(Date)
+    valid_to: Mapped[date] = mapped_column(Date, primary_key=True)

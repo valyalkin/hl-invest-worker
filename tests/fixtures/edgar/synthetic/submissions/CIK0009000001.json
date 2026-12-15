@@ -1,0 +1,40 @@
+{
+ "cik": "9000001",
+ "name": "Transition Co",
+ "entityType": "operating",
+ "sic": "3571",
+ "sicDescription": "Synthetic",
+ "fiscalYearEnd": "0630",
+ "tickers": [
+  "SYN"
+ ],
+ "exchanges": [
+  "NYSE"
+ ],
+ "formerNames": [],
+ "filings": {
+  "recent": {
+   "accessionNumber": [
+    "0009000001-25-000009",
+    "0009000001-24-000009",
+    "0009000001-24-000001"
+   ],
+   "form": [
+    "10-K",
+    "10-KT",
+    "10-K"
+   ],
+   "filingDate": [
+    "2025-08-28",
+    "2024-09-10",
+    "2024-02-20"
+   ],
+   "reportDate": [
+    "2025-06-30",
+    "2024-06-30",
+    "2023-12-31"
+   ]
+  },
+  "files": []
+ }
+}
