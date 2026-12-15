@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 #
 # Two stages. The first has uv and builds the virtualenv; the second is plain python-slim with only
-# the virtualenv and src/ copied in: no uv, no dev dependencies, no tests, no schema copy.
+# the virtualenv, src/ and rules/ copied in: no uv, no dev dependencies, no tests, no schema copy.
 #
 # The worker is a CLI run by a CronJob: no port, no EXPOSE, no probes. The pod runs it as
 # uid 10001 with a read-only root filesystem; only /tmp is writable (tmpDirs: [/tmp]).
@@ -38,6 +38,8 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-dev
 
 COPY src ./src
+# The versioned rule files the 002 jobs read (RULES_DIR defaults to /app/rules).
+COPY rules ./rules
 # The root filesystem is read-only at runtime, so bytecode is compiled now rather than on every
 # start. unchecked-hash: valid whatever the files' timestamps end up as in the final stage.
 RUN python -m compileall -q -j 0 --invalidation-mode unchecked-hash src
