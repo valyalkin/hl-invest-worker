@@ -35,7 +35,13 @@ class Database:
             pool_size=2,
             max_overflow=1,
             pool_pre_ping=True,
-            connect_args={"timeout": settings.connect_timeout},
+            # No asyncpg statement cache: each fact-insert batch size is its own statement, and
+            # the cached plans of 1,000-row VALUES lists took the homelab Postgres past its
+            # memory limit (OOM-killed on the first live fundamentals-refresh, 2026-12-15).
+            connect_args={
+                "timeout": settings.connect_timeout,
+                "prepared_statement_cache_size": 0,
+            },
         )
         self._sessions = async_sessionmaker(self.engine, expire_on_commit=False)
 
