@@ -199,8 +199,8 @@ def test_derivation_takes_inputs_from_one_filing_only() -> None:
             "us-gaap:LongTermDebtCurrent": [row("2024-12-31", 10, accn="x-2")],
         }
     )
-    mapping = map_company(facts(concepts), RULES)
-    assert "long_term_debt" not in mapping.series
+    debt = current(map_company(facts(concepts), RULES), "long_term_debt", 2024)
+    assert (debt.concept, debt.is_fallback) == ("us-gaap:LongTermDebt", True)  # not derived
 
 
 def test_derivation_needs_one_unit() -> None:
@@ -210,8 +210,8 @@ def test_derivation_needs_one_unit() -> None:
         }
     )
     concepts["us-gaap:LongTermDebtCurrent"] = {"EUR": [row("2024-12-31", 10)]}
-    mapping = map_company(facts(concepts), RULES)
-    assert "long_term_debt" not in mapping.series
+    debt = current(map_company(facts(concepts), RULES), "long_term_debt", 2024)
+    assert (debt.concept, debt.is_fallback) == ("us-gaap:LongTermDebt", True)  # not derived
 
 
 def test_every_filing_of_the_chosen_line_is_its_history() -> None:
@@ -232,3 +232,103 @@ def test_filings_are_collected_with_the_period_they_report() -> None:
         "2024-12-31",
     )
     assert all(o.period.kind is PeriodKind.ANNUAL for o in mapping.series["revenue"])
+
+
+# ---------------------------------------------------------------- fact-rules 1.1.0 additions
+
+
+def test_total_long_term_debt_is_the_fallback_when_no_current_portion_is_reported() -> None:
+    concepts = _debt({"us-gaap:LongTermDebt": [row("2024-12-31", 300)]})
+    mapping = map_company(facts(concepts), RULES)
+    debt = current(mapping, "long_term_debt", 2024)
+    assert (debt.value, debt.concept, debt.is_fallback) == (dec(300), "us-gaap:LongTermDebt", True)
+    assert current(mapping, "total_debt", 2024).value == dec(300)
+
+
+def test_with_a_current_portion_long_term_debt_is_still_derived_not_a_fallback() -> None:
+    concepts = _debt(
+        {
+            "us-gaap:LongTermDebt": [row("2024-12-31", 300)],
+            "us-gaap:LongTermDebtCurrent": [row("2024-12-31", 50)],
+        }
+    )
+    debt = current(map_company(facts(concepts), RULES), "long_term_debt", 2024)
+    assert (debt.value, debt.concept, debt.is_fallback) == (
+        dec(250),
+        "derived:long_term_debt",
+        False,
+    )
+
+
+def test_a_failed_fallback_value_leaves_a_failed_check_not_a_value() -> None:
+    concepts = _debt({"us-gaap:LongTermDebt": [row("2024-12-31", -5)]})
+    mapping = map_company(facts(concepts), RULES)
+    assert "long_term_debt" not in mapping.series
+    assert [f.check.value for f in mapping.failures] == ["NON_NEGATIVE"]
+
+
+def test_basic_shares_stand_in_for_diluted_only_where_no_diluted_line_exists() -> None:
+    duration = {"start": "2024-01-01"}
+    earlier = {"start": "2023-01-01"}
+    concepts = {
+        "us-gaap:Revenues": {"USD": [year_2024()]},
+        "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding": {
+            "shares": [row("2024-12-31", 110, **duration)]
+        },
+        "us-gaap:WeightedAverageNumberOfSharesOutstandingBasic": {
+            "shares": [row("2024-12-31", 100, **duration), row("2023-12-31", 90, **earlier)]
+        },
+    }
+    mapping = map_company(facts(concepts), RULES)
+    assert current(mapping, "diluted_shares", 2024).is_fallback is False
+    fy2023 = current(mapping, "diluted_shares", 2023)
+    assert (fy2023.value, fy2023.is_fallback) == (dec(90), True)
+
+
+def test_partnership_units_and_capital_map_to_shares_and_equity() -> None:
+    concepts = {
+        "us-gaap:Revenues": {"USD": [year_2024()]},
+        "us-gaap:WeightedAverageLimitedPartnershipUnitsOutstandingDiluted": {
+            "shares": [row("2024-12-31", 70, start="2024-01-01")]
+        },
+        "us-gaap:PartnersCapital": {"USD": [row("2024-12-31", 900)]},
+    }
+    mapping = map_company(facts(concepts), RULES)
+    assert current(mapping, "diluted_shares", 2024).value == dec(70)
+    assert current(mapping, "equity", 2024).concept == "us-gaap:PartnersCapital"
+
+
+def test_bank_revenue_is_interest_and_dividend_income_plus_noninterest_income() -> None:
+    year = {"start": "2024-01-01"}
+    concepts = {
+        "us-gaap:InterestAndDividendIncomeOperating": {"USD": [row("2024-12-31", 800, **year)]},
+        "us-gaap:NoninterestIncome": {"USD": [row("2024-12-31", 200, **year)]},
+    }
+    revenue = current(map_company(facts(concepts), RULES), "revenue", 2024)
+    assert (revenue.value, revenue.concept, revenue.is_fallback) == (
+        dec(1000),
+        "derived:revenue",
+        False,
+    )
+    assert revenue.derived_from == (
+        "us-gaap:InterestAndDividendIncomeOperating",
+        "us-gaap:NoninterestIncome",
+    )
+
+
+def test_bank_revenue_needs_both_parts() -> None:
+    concepts = {
+        "us-gaap:InterestAndDividendIncomeOperating": {
+            "USD": [row("2024-12-31", 800, start="2024-01-01")]
+        },
+    }
+    assert "revenue" not in map_company(facts(concepts), RULES).series
+
+
+def test_reit_depreciation_falls_back_to_plain_depreciation_and_amortization() -> None:
+    concepts = {
+        "us-gaap:Revenues": {"USD": [year_2024()]},
+        "us-gaap:DepreciationAndAmortization": {"USD": [row("2024-12-31", 40, start="2024-01-01")]},
+    }
+    found = current(map_company(facts(concepts), RULES), "real_estate_depreciation", 2024)
+    assert (found.value, found.is_fallback) == (dec(40), True)

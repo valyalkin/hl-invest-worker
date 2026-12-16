@@ -3,7 +3,7 @@
 # Keys and meanings: docs/metrics.md; every key here has a fact_definitions row (R__fact_definitions).
 # Concepts are tried in order per company series (R-109 "one line per series"). Any change needs a
 # version bump and a new rules/VERSIONS.lock line.
-version: 1.0.1
+version: 1.1.0
 
 annual_forms: ["10-K", "10-K/A", "10-KT", "10-KT/A"]
 annual_duration_days: [350, 380]     # 52/53-week years included; shorter periods are quarters
@@ -25,6 +25,8 @@ facts:
       - us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax
       - us-gaap:SalesRevenueNet
       - us-gaap:SalesRevenueGoodsNet
+    derive:                             # banks: gross interest and dividend income + fee income
+      sum: {required: [us-gaap:InterestAndDividendIncomeOperating, us-gaap:NoninterestIncome]}
     checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
   cost_of_revenue:
     period: duration
@@ -166,6 +168,7 @@ facts:
     unit: MONEY
     concepts: [us-gaap:LongTermDebtNoncurrent, us-gaap:LongTermDebtAndCapitalLeaseObligations]
     derive: {minus: [us-gaap:LongTermDebt, us-gaap:LongTermDebtCurrent]}   # only when no concept above
+    fallback_concepts: [us-gaap:LongTermDebt]   # no current portion reported: total, marked F
     checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
   current_debt:                         # current portion of long-term debt
     period: instant
@@ -200,6 +203,8 @@ facts:
     concepts:
       - us-gaap:StockholdersEquity
       - us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest
+      - us-gaap:PartnersCapital                       # partnerships (MLPs)
+      - us-gaap:PartnersCapitalIncludingPortionAttributableToNoncontrollingInterest
     checks: [UNIT_MATCHES, SINGLE_CURRENCY, MAGNITUDE]
   preferred_equity:
     period: instant
@@ -226,6 +231,8 @@ facts:
     concepts:
       - us-gaap:PaymentsToAcquirePropertyPlantAndEquipment
       - us-gaap:PaymentsToAcquireProductiveAssets
+      - us-gaap:PaymentsToAcquireOtherPropertyPlantAndEquipment
+      - us-gaap:PaymentsToExploreAndDevelopOilAndGasProperties   # oil and gas producers
     checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
   share_repurchases:
     period: duration
@@ -252,6 +259,10 @@ facts:
     concepts:
       - us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
       - us-gaap:WeightedAverageNumberOfShareOutstandingBasicAndDiluted
+      - us-gaap:WeightedAverageLimitedPartnershipUnitsOutstandingDiluted   # partnerships
+    fallback_concepts:                  # no diluted line: basic count, marked F
+      - us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      - us-gaap:WeightedAverageLimitedPartnershipUnitsOutstanding
     checks: [UNIT_MATCHES, POSITIVE, MAGNITUDE]
   shares_outstanding:
     period: cover                       # dated near the filing date; attached to its 10-K's year
@@ -277,6 +288,7 @@ facts:
       - us-gaap:ProvisionForLoanLeaseAndOtherLosses
       - us-gaap:ProvisionForLoanAndLeaseLosses
       - us-gaap:ProvisionForCreditLossesNet
+      - us-gaap:ProvisionForLoanLossesExpensed
     checks: [UNIT_MATCHES, SINGLE_CURRENCY, MAGNITUDE]
   noninterest_expense:
     period: duration
@@ -290,6 +302,7 @@ facts:
       - us-gaap:DepreciationAndAmortizationOfRealEstate
       - us-gaap:RealEstateAccumulatedDepreciationDepreciationExpense
       - us-gaap:DepreciationDepletionAndAmortization   # total D&A: overstates FFO slightly (metrics.md)
+    fallback_concepts: [us-gaap:DepreciationAndAmortization, us-gaap:Depreciation]
     checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
   gain_on_property_sales:
     period: duration
@@ -301,13 +314,15 @@ facts:
     checks: [UNIT_MATCHES, SINGLE_CURRENCY, MAGNITUDE]
 
 core_facts:
+  # long_term_debt is not core: a debt-free company reports no debt line (1.1.0).
   GENERAL:   [revenue, operating_income, pretax_income, net_income, operating_cash_flow, capex,
-              total_assets, equity, long_term_debt, cash, diluted_shares]
+              total_assets, equity, cash, diluted_shares]
   BANK:      [revenue, net_income, total_assets, equity, diluted_shares, net_interest_income,
               credit_loss_provision]
   INSURANCE: [revenue, net_income, total_assets, equity, diluted_shares]
-  REIT:      [revenue, operating_income, pretax_income, net_income, operating_cash_flow,
-              total_assets, equity, long_term_debt, cash, diluted_shares, real_estate_depreciation]
+  # REITs pay no corporate tax and mostly report no operating or pre-tax income line (1.1.0).
+  REIT:      [revenue, net_income, operating_cash_flow, total_assets, equity, cash, diluted_shares,
+              real_estate_depreciation]
 
 not_applicable:                   # facts that produce no gaps for this scorecard (R-114)
   BANK:      [cost_of_revenue, gross_profit, current_assets, current_liabilities, capex, ppe_net,

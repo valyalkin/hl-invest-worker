@@ -46,7 +46,7 @@ async def test_facts_filings_and_gaps_are_written(
 
     [run] = await rows(engine, "SELECT * FROM job_runs WHERE job_name = 'fundamentals-refresh'")
     assert run["status"] == "SUCCEEDED"
-    assert run["rule_set_version"] == "fact-rules@1.0.1"
+    assert run["rule_set_version"] == "fact-rules@1.1.0"
     [facts] = await rows(engine, "SELECT count(*) AS n FROM financial_facts")
     assert (run["records_fetched"], run["records_rejected"]) == (ADMITTED, 0)
     assert run["records_written"] == facts["n"] > 0
@@ -54,7 +54,7 @@ async def test_facts_filings_and_gaps_are_written(
     line = summary(caplog)
     assert line["companiesLoaded"] == ADMITTED
     assert line["factsInserted"] == facts["n"]
-    assert line["rulesVersion"] == "fact-rules@1.0.1"
+    assert line["rulesVersion"] == "fact-rules@1.1.0"
     [gaps] = await rows(engine, "SELECT count(*) AS n FROM fact_gaps")
     assert line["gapsNotReported"] + line["gapsNoMappedLine"] + line["gapsFailedCheck"] == gaps["n"]
     assert line["gapsNoMappedLine"] > 0
@@ -67,7 +67,7 @@ async def test_facts_filings_and_gaps_are_written(
     assert len(companies) == ADMITTED
     for company in companies:
         assert company["facts_loaded_accession"] == company["latest_annual_accession"]
-        assert company["facts_loaded_rules_version"] == "fact-rules@1.0.1"
+        assert company["facts_loaded_rules_version"] == "fact-rules@1.1.0"
         assert company["facts_loaded_at"] is not None
 
 
@@ -80,7 +80,7 @@ async def test_every_row_carries_its_provenance(
         engine,
         "SELECT count(*) AS n FROM financial_facts f LEFT JOIN filings g USING (accession_number)"
         " WHERE g.accession_number IS NULL OR f.concept = '' OR f.retrieved_at IS NULL"
-        " OR f.rules_version <> 'fact-rules@1.0.1' OR f.source <> 'EDGAR'"
+        " OR f.rules_version <> 'fact-rules@1.1.0' OR f.source <> 'EDGAR'"
         " OR f.filed_on <> g.filed_on",
     )
     assert missing["n"] == 0
@@ -148,7 +148,7 @@ async def test_one_coverage_row_per_loaded_company(
     assert len(coverage) == ADMITTED
     by_cik = {row["cik"]: row for row in coverage}
     apple = by_cik[APPLE]
-    assert apple["rules_version"] == "fact-rules@1.0.1"
+    assert apple["rules_version"] == "fact-rules@1.1.0"
     assert apple["core_years"]["revenue"] >= 10
     assert apple["min_core_years"] == min(apple["core_years"].values())
     assert apple["last_fiscal_year_end"].month == 9

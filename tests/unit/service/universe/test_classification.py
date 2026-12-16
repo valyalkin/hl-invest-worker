@@ -14,7 +14,12 @@ GOLDMAN_SACHS = 886982
     [
         (6798, Scorecard.REIT),
         (6021, Scorecard.BANK),  # JPMorgan
-        (6199, Scorecard.BANK),  # American Express
+        (6022, Scorecard.BANK),  # a state commercial bank
+        (6035, Scorecard.BANK),  # a savings institution
+        (6141, Scorecard.BANK),  # a consumer lender
+        (6199, Scorecard.GENERAL),  # finance services: crypto miners, Coinbase (1.1.0)
+        (6099, Scorecard.GENERAL),  # payments, e.g. Euronet
+        (6162, Scorecard.GENERAL),  # mortgage, e.g. Rocket
         (6311, Scorecard.INSURANCE),
         (6331, Scorecard.INSURANCE),  # Berkshire Hathaway
         (6200, Scorecard.GENERAL),  # CME
@@ -29,6 +34,11 @@ def test_the_sic_table_decides_the_scorecard(sic: int | None, scorecard: Scoreca
 
 def test_an_exception_overrides_the_sic_table() -> None:
     assert classify(RULES, cik=GOLDMAN_SACHS, sic=6211).scorecard is Scorecard.BANK
+
+
+@pytest.mark.parametrize("cik", [4962, 1601712, 1818874])  # AmEx, Synchrony, SoFi
+def test_bank_holding_companies_filed_as_6199_stay_banks(cik: int) -> None:
+    assert classify(RULES, cik=cik, sic=6199).scorecard is Scorecard.BANK
 
 
 @pytest.mark.parametrize("sic", [1311, 2911, 3312, 3711, 4512, 1531])

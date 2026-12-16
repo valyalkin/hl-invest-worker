@@ -106,16 +106,17 @@ class _Mapper:
 
     # ------------------------------------------------------------------ choosing and checking
 
-    def _choose(self, key: str, rule: FactRule) -> ByPeriod:
-        raw = {concept: self._raw(key, concept, rule) for concept in rule.concepts}
+    def _choose(self, key: str, rule: FactRule, concepts: list[str] | None = None) -> ByPeriod:
+        concepts = rule.concepts if concepts is None else concepts
+        raw = {concept: self._raw(key, concept, rule) for concept in concepts}
         annual = {
             concept: {p for p in by_period if p.kind is PeriodKind.ANNUAL}
             for concept, by_period in raw.items()
         }
-        primary = primary_concept(rule.concepts, annual)
+        primary = primary_concept(concepts, annual)
         if primary is None:
             return {}
-        order = [primary, *(c for c in rule.concepts if c != primary)]
+        order = [primary, *(c for c in concepts if c != primary)]
         periods = {p for by_period in raw.values() for p in by_period}
         chosen: ByPeriod = {}
         for period in periods:
@@ -162,6 +163,16 @@ class _Mapper:
             mine[period] = [
                 o.model_copy(update={"fact_key": key, "is_fallback": True}) for o in observations
             ]
+
+    def _fallback_concepts(self, key: str, rule: FactRule) -> None:
+        mine = self._mapped[key]
+        candidates = {
+            period: observations
+            for period, observations in self._choose(key, rule, rule.fallback_concepts).items()
+            if period not in mine and period not in self._failed[key]
+        }
+        for period, observations in self._check(key, rule, candidates).items():
+            mine[period] = [o.model_copy(update={"is_fallback": True}) for o in observations]
 
     def _inputs(self, key: str, rule: FactRule, derive: DeriveRule) -> dict[str, ByPeriod]:
         resolved: dict[str, ByPeriod] = {}
@@ -250,15 +261,21 @@ class _Mapper:
         for key, rule in facts.items():
             if rule.fallback_fact is not None:
                 self._fallback(key, rule.fallback_fact)
-        ordered = sorted(
-            (k for k, r in facts.items() if r.derive is not None),
-            key=lambda k: facts[k].derive_only,
-        )
-        for key in ordered:
-            rule = facts[key]
-            assert rule.derive is not None  # noqa: S101 - filtered above
-            self._mapped[key].update(self._check(key, rule, self._derive(key, rule, rule.derive)))
+        # Derivations of reported facts, then their fallback lines, then the derive-only facts
+        # (which may take those facts as inputs, e.g. total_debt from long_term_debt).
+        for key, rule in facts.items():
+            if rule.derive is not None and not rule.derive_only:
+                self._apply_derive(key, rule, rule.derive)
+        for key, rule in facts.items():
+            if rule.fallback_concepts:
+                self._fallback_concepts(key, rule)
+        for key, rule in facts.items():
+            if rule.derive is not None and rule.derive_only:
+                self._apply_derive(key, rule, rule.derive)
         return self._result()
+
+    def _apply_derive(self, key: str, rule: FactRule, derive: DeriveRule) -> None:
+        self._mapped[key].update(self._check(key, rule, self._derive(key, rule, derive)))
 
     def _result(self) -> Mapping:
         mapping = Mapping(annual_years=self._calendar.annual_years, failures=self._failures)

@@ -118,19 +118,22 @@ def test_banks_and_general_companies_have_ten_years_on_their_core_facts() -> Non
 
 
 def test_known_mapping_limits_show_as_short_history() -> None:
-    # Live data, fact-rules@1.0.1: Berkshire tags no diluted share count with a mapped
-    # concept, and Realty Income no non-current debt. Coverage must surface both, not hide them.
+    # Live data: Berkshire tags no diluted share count with a mapped concept (still true at
+    # fact-rules@1.1.0). Coverage must surface it, not hide it.
     brk = map_recorded(BRK)
     brk_cov = compute_coverage(
         brk, find_gaps(brk, RULES, Scorecard.INSURANCE), RULES, Scorecard.INSURANCE
     )
     assert brk_cov.core_years["diluted_shares"] == 0
+
+
+def test_long_term_debt_is_not_a_core_fact_so_debt_free_companies_are_not_short() -> None:
     realty = map_recorded(REALTY_INCOME)
     realty_cov = compute_coverage(
         realty, find_gaps(realty, RULES, Scorecard.REIT), RULES, Scorecard.REIT
     )
-    assert realty_cov.core_years["long_term_debt"] == 0
-    assert realty_cov.min_core_years < 10
+    assert "long_term_debt" not in realty_cov.core_years
+    assert {"operating_income", "pretax_income"}.isdisjoint(realty_cov.core_years)
 
 
 def test_an_insurer_is_never_measured_on_bank_lines() -> None:
