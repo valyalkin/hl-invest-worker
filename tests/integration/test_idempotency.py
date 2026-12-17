@@ -79,7 +79,7 @@ async def test_new_rules_reload_every_company_but_add_no_rows(
     rules = tmp_path / "rules"
     shutil.copytree(PROJECT_ROOT / "rules", rules)
     path = rules / "fact-rules.yaml"
-    path.write_text(path.read_text().replace("version: 1.0.1", "version: 1.0.2", 1))
+    path.write_text(path.read_text().replace("version: 1.1.0", "version: 1.1.1", 1))
 
     job = fundamentals_job(dependencies, rules_dir=rules)
     assert await run_fundamentals(dependencies, job) is RunOutcome.SUCCEEDED

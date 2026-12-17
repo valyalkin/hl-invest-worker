@@ -19,7 +19,7 @@ async def test_the_cli_runs_universe_refresh_on_the_fixtures(
     async with engine.connect() as connection:
         version = await connection.scalar(text("SELECT rule_set_version FROM job_runs"))
         companies = await connection.scalar(text("SELECT count(*) FROM companies"))
-    assert version == "universe-rules@1.0.1"
+    assert version == "universe-rules@1.1.0"
     assert companies
 
 

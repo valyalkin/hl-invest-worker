@@ -68,7 +68,7 @@ async def seed_company(
                 " first_seen_at, last_evaluated_at, universe_rules_version,"
                 " latest_annual_accession)"
                 " VALUES (:id, :cik, :name, '{}', 'US', 'US_GAAP', :scorecard, false, 'ACTIVE',"
-                " false, 0, now(), now(), 'universe-rules@1.0.1', :accession)"
+                " false, 0, now(), now(), 'universe-rules@1.1.0', :accession)"
             ),
             {
                 "id": company_id,

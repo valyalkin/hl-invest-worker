@@ -80,10 +80,13 @@ class FactRule(_Frozen):
     unit: UnitKind
     concepts: list[str] = []
     fallback_fact: str | None = None
+    # Lines with a nearby meaning, used per period only when neither `concepts` nor `derive`
+    # gave a value; their values are marked is_fallback (fact-rules 1.1.0).
+    fallback_concepts: list[str] = []
     derive: DeriveRule | None = None
     checks: list[CheckName] = Field(min_length=1)
 
-    @field_validator("concepts")
+    @field_validator("concepts", "fallback_concepts")
     @classmethod
     def _concepts(cls, value: list[str]) -> list[str]:
         for concept in value:
@@ -97,6 +100,10 @@ class FactRule(_Frozen):
     def _shape(self) -> Self:
         if not self.concepts and self.derive is None:
             raise ValueError("a fact needs concepts, a derive rule, or both")
+        if self.fallback_concepts and not self.concepts:
+            raise ValueError("fallback_concepts need concepts (a derive-only fact has none)")
+        if set(self.fallback_concepts) & set(self.concepts):
+            raise ValueError("fallback_concepts must not repeat a concept")
         if self.unit in {UnitKind.MONEY, UnitKind.PER_SHARE} and (
             CheckName.SINGLE_CURRENCY not in self.checks
         ):
