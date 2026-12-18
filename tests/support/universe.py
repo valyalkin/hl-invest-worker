@@ -13,7 +13,7 @@ from client.edgar.rate_limiter import RateLimiter
 from client.edgar.replay_transport import ReplayTransport
 from config.edgar import PROJECT_ROOT
 from model.domain.job_run import RunOutcome
-from model.rules.universe_rules import load_universe_rules
+from model.rules.universe_rules import UniverseRules, load_universe_rules
 from runner.dependencies import Dependencies
 from service.job_run.job_run_service import JobCallable
 from service.universe.universe_job import UniverseJob
@@ -33,10 +33,11 @@ def universe_job(
     today: date = RECORDED_ON,
     share: str = "0.05",
     transport: httpx.AsyncBaseTransport | None = None,
+    rules: UniverseRules | None = None,
 ) -> UniverseJob:
     http = httpx.AsyncClient(transport=transport or ReplayTransport(fixtures))
     return UniverseJob(
-        rules=load_universe_rules(PROJECT_ROOT / "rules"),
+        rules=rules or load_universe_rules(PROJECT_ROOT / "rules"),
         edgar=EdgarClient(http, RateLimiter(10, 4), sleep=no_wait),
         unit_of_work=dependencies.database.unit_of_work,
         fetch_failure_share=Decimal(share),

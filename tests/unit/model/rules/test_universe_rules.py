@@ -108,6 +108,23 @@ def test_cyclical_ranges_and_ticker_patterns(tmp_path: Path) -> None:
             },
             "more than once",
         ),
+        (
+            {
+                "listing_overrides": [
+                    {"cik": 1, "ticker": "A", "exchange": "LSE", "name": "A", "reason": "x"}
+                ]
+            },
+            "exchange 'LSE' is not listed",
+        ),
+        (
+            {
+                "listing_overrides": [
+                    {"cik": 1, "ticker": "A", "exchange": "NYSE", "name": "A", "reason": "x"},
+                    {"cik": 1, "ticker": "B", "exchange": "NYSE", "name": "B", "reason": "y"},
+                ]
+            },
+            "listing_overrides lists a CIK more than once",
+        ),
     ],
 )
 def test_invalid_content_names_the_file_and_the_problem(
@@ -134,7 +151,7 @@ def test_a_file_that_is_not_yaml_is_a_rule_file_error(tmp_path: Path) -> None:
 def test_the_committed_file_loads() -> None:
     loaded = load_universe_rules(PROJECT_ROOT / "rules")
 
-    assert loaded.version == "1.1.0"
+    assert loaded.version == "1.2.0"
     assert loaded.size_threshold_usd == Decimal(2_000_000_000)
     assert loaded.retain_threshold_usd == Decimal(1_000_000_000)
     assert loaded.scorecard_for(895421, 6211) is Scorecard.BANK

@@ -44,6 +44,26 @@ class _Frozen(BaseModel):
 class SumInputs(_Frozen):
     required: list[str] = Field(min_length=1)
     optional: list[str] = []
+    # Optional parts left out when a required part is a fallback value: a fallback
+    # long_term_debt is already a total, so its current portion must not be added again (1.2.0).
+    not_with_fallback: list[str] = []
+
+    @model_validator(mode="after")
+    def _not_with_fallback(self) -> Self:
+        if not set(self.not_with_fallback) <= set(self.optional):
+            raise ValueError("not_with_fallback must name optional parts")
+        return self
+
+
+class DivideInputs(_Frozen):
+    """`numerator / denominator`, where the denominator's unit is `<numerator unit>/<result>`
+    (USD / USD-per-share = shares). The first numerator reported in the same filing is used.
+    A denominator closer to zero than `min_abs_denominator` is skipped: a per-share figure is
+    rounded to cents, so a small one would give a large error (fact-rules 1.2.0)."""
+
+    numerator: list[str] = Field(min_length=1)
+    denominator: str
+    min_abs_denominator: Decimal = Field(gt=0)
 
 
 class PreferSum(_Frozen):
@@ -51,17 +71,20 @@ class PreferSum(_Frozen):
 
 
 class DeriveRule(_Frozen):
-    """`minus: [a, b]` (a minus b), or `sum: {required, optional}` with an optional `prefer`
-    sum used when all of its inputs are reported. Inputs are concepts or fact keys (R-109)."""
+    """`minus: [a, b]` (a minus b), `sum: {required, optional}` with an optional `prefer` sum
+    used when all of its inputs are reported, or `divide` (an estimate, marked as a fallback).
+    Inputs are concepts or fact keys (R-109)."""
 
     minus: tuple[str, str] | None = None
     sum: SumInputs | None = None
     prefer: PreferSum | None = None
+    divide: DivideInputs | None = None
 
     @model_validator(mode="after")
     def _one_form(self) -> Self:
-        if (self.minus is None) == (self.sum is None):
-            raise ValueError("derive needs exactly one of minus or sum")
+        forms = [self.minus, self.sum, self.divide]
+        if sum(form is not None for form in forms) != 1:
+            raise ValueError("derive needs exactly one of minus, sum or divide")
         if self.prefer is not None and self.sum is None:
             raise ValueError("prefer is only allowed with sum")
         return self
@@ -70,6 +93,8 @@ class DeriveRule(_Frozen):
     def inputs(self) -> list[str]:
         if self.minus is not None:
             return list(self.minus)
+        if self.divide is not None:  # the denominator first: its periods drive the derivation
+            return [self.divide.denominator, *self.divide.numerator]
         assert self.sum is not None  # noqa: S101 - guaranteed by _one_form
         prefer = self.prefer.sum if self.prefer is not None else []
         return [*self.sum.required, *self.sum.optional, *prefer]

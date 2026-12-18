@@ -1,7 +1,7 @@
 # Who is in the US universe and how each company is classified.
 # Contract: specs/002-us-universe-fundamentals/contracts/rule-files.md (research R-101..R-107).
 # Any change needs a version bump and a new rules/VERSIONS.lock line.
-version: 1.1.0
+version: 1.2.0
 
 size_threshold_usd: "2000000000"     # admission: latest public float >= US$2B
 retain_threshold_usd: "1000000000"   # an admitted company stays while at or above this...
@@ -42,6 +42,12 @@ classification_exceptions:           # applied before the SIC table; CIKs verifi
   - { cik: 4962,    scorecard: BANK, name: American Express, reason: bank holding company filed as SIC 6199 }
   - { cik: 1601712, scorecard: BANK, name: Synchrony Financial, reason: savings and loan holding company filed as SIC 6199 }
   - { cik: 1818874, scorecard: BANK, name: SoFi Technologies, reason: bank holding company filed as SIC 6199 }
+
+# Companies the SEC's tickers file leaves out (1.2.0). Used only while the file has no row for
+# the CIK. Checked 2026-12-18: ExxonMobil has no ticker in company_tickers_exchange.json,
+# company_tickers.json or its own submissions file, but files 10-Ks with a US$460B float.
+listing_overrides:
+  - { cik: 34088, ticker: XOM, exchange: NYSE, name: Exxon Mobil, reason: missing from the SEC tickers files since at least 2026-12 }
 
 cyclical_sic_ranges:
   - [1000, 1499]   # mining, coal, oil and gas, minerals

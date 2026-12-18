@@ -64,6 +64,17 @@ class ClassificationException(_Frozen):
     reason: str = Field(min_length=1)
 
 
+class ListingOverride(_Frozen):
+    """A listing for a company the SEC's tickers file leaves out. Used only while the file has
+    no row for the CIK, so the SEC's own data wins again once it lists the company (1.2.0)."""
+
+    cik: int = Field(gt=0)
+    ticker: str = Field(min_length=1)
+    exchange: str = Field(min_length=1)  # the tickers file's name, e.g. NYSE
+    name: str = Field(min_length=1)
+    reason: str = Field(min_length=1)
+
+
 class UniverseRules(_Frozen):
     version: str
     size_threshold_usd: Decimal = Field(gt=0)
@@ -80,6 +91,7 @@ class UniverseRules(_Frozen):
     primary_listing_rule: PrimaryListingRule
     classification: list[ClassificationRule]
     classification_exceptions: list[ClassificationException] = []
+    listing_overrides: list[ListingOverride] = []
     cyclical_sic_ranges: list[SicRange]
 
     @field_validator("version")
@@ -101,6 +113,12 @@ class UniverseRules(_Frozen):
         ciks = [e.cik for e in self.classification_exceptions]
         if len(ciks) != len(set(ciks)):
             raise ValueError("classification_exceptions lists a CIK more than once")
+        overrides = [o.cik for o in self.listing_overrides]
+        if len(overrides) != len(set(overrides)):
+            raise ValueError("listing_overrides lists a CIK more than once")
+        for override in self.listing_overrides:
+            if override.exchange not in self.exchanges:
+                raise ValueError(f"listing_overrides: exchange {override.exchange!r} is not listed")
         return self
 
     @property
