@@ -332,3 +332,84 @@ def test_reit_depreciation_falls_back_to_plain_depreciation_and_amortization() -
     }
     found = current(map_company(facts(concepts), RULES), "real_estate_depreciation", 2024)
     assert (found.value, found.is_fallback) == (dec(40), True)
+
+
+# ---------------------------------------------------------------- fact-rules 1.2.0 additions
+
+
+def _eps(
+    eps: str, income: int, **extra: dict[str, list[dict[str, object]]]
+) -> dict[str, dict[str, list[dict[str, object]]]]:
+    year = {"start": "2024-01-01"}
+    return {
+        "us-gaap:Revenues": {"USD": [year_2024()]},
+        "us-gaap:NetIncomeLoss": {"USD": [row("2024-12-31", income, **year)]},
+        "us-gaap:EarningsPerShareDiluted": {"USD/shares": [row("2024-12-31", eps, **year)]},
+        **extra,
+    }
+
+
+def test_without_a_diluted_line_shares_are_net_income_over_diluted_eps() -> None:
+    mapping = map_company(facts(_eps("10.81", 132_170_000_000)), RULES)
+    shares = current(mapping, "diluted_shares", 2024)
+    assert (shares.value, shares.unit, shares.is_fallback) == (dec(12_226_641_998), "shares", True)
+    assert shares.derived_from == ("us-gaap:NetIncomeLoss", "us-gaap:EarningsPerShareDiluted")
+
+
+def test_income_available_to_common_holders_is_preferred_over_net_income() -> None:
+    available = {
+        "us-gaap:NetIncomeLossAvailableToCommonStockholdersDiluted": {
+            "USD": [row("2024-12-31", 900, start="2024-01-01")]
+        }
+    }
+    concepts = _eps("2.00", 1000, **available)
+    shares = current(map_company(facts(concepts), RULES), "diluted_shares", 2024)
+    assert shares.value == dec(450)
+
+
+def test_a_reported_diluted_line_wins_over_the_eps_estimate() -> None:
+    reported = {
+        "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding": {
+            "shares": [row("2024-12-31", 123, start="2024-01-01")]
+        }
+    }
+    concepts = _eps("10.00", 1000, **reported)
+    shares = current(map_company(facts(concepts), RULES), "diluted_shares", 2024)
+    assert (shares.value, shares.is_fallback) == (dec(123), False)
+
+
+def test_a_small_eps_gives_no_estimate() -> None:
+    mapping = map_company(facts(_eps("0.10", 1000)), RULES)
+    assert "diluted_shares" not in mapping.series
+
+
+def test_a_loss_gives_a_positive_share_count() -> None:
+    shares = current(map_company(facts(_eps("-2.00", -1000)), RULES), "diluted_shares", 2024)
+    assert shares.value == dec(500)
+
+
+def test_total_debt_including_current_maturities_is_a_long_term_debt_fallback() -> None:
+    concepts = _debt(
+        {
+            "us-gaap:LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities": [
+                row("2024-12-31", 435)
+            ]
+        }
+    )
+    debt = current(map_company(facts(concepts), RULES), "long_term_debt", 2024)
+    assert (debt.value, debt.is_fallback) == (dec(435), True)
+
+
+def test_total_debt_does_not_add_the_current_portion_to_a_fallback_total() -> None:
+    concepts = _debt(
+        {
+            "us-gaap:LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities": [
+                row("2024-12-31", 435)
+            ],
+            "us-gaap:LongTermDebtAndCapitalLeaseObligationsCurrent": [row("2024-12-31", 35)],
+            "us-gaap:ShortTermBorrowings": [row("2024-12-31", 20)],
+        }
+    )
+    mapping = map_company(facts(concepts), RULES)
+    assert current(mapping, "current_debt", 2024).value == dec(35)
+    assert current(mapping, "total_debt", 2024).value == dec(455)  # 435 + 20, not + 35

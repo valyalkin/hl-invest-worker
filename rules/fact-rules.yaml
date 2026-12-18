@@ -3,7 +3,7 @@
 # Keys and meanings: docs/metrics.md; every key here has a fact_definitions row (R__fact_definitions).
 # Concepts are tried in order per company series (R-109 "one line per series"). Any change needs a
 # version bump and a new rules/VERSIONS.lock line.
-version: 1.1.0
+version: 1.2.0
 
 annual_forms: ["10-K", "10-K/A", "10-KT", "10-KT/A"]
 annual_duration_days: [350, 380]     # 52/53-week years included; shorter periods are quarters
@@ -168,7 +168,9 @@ facts:
     unit: MONEY
     concepts: [us-gaap:LongTermDebtNoncurrent, us-gaap:LongTermDebtAndCapitalLeaseObligations]
     derive: {minus: [us-gaap:LongTermDebt, us-gaap:LongTermDebtCurrent]}   # only when no concept above
-    fallback_concepts: [us-gaap:LongTermDebt]   # no current portion reported: total, marked F
+    fallback_concepts:                  # cannot be split: the total, marked F
+      - us-gaap:LongTermDebt
+      - us-gaap:LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities   # 1.2.0, e.g. JPMorgan from 2013
     checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
   current_debt:                         # current portion of long-term debt
     period: instant
@@ -186,7 +188,10 @@ facts:
     period: instant
     unit: MONEY
     derive:
-      sum: {required: [long_term_debt], optional: [current_debt, short_term_borrowings]}
+      sum:
+        required: [long_term_debt]
+        optional: [current_debt, short_term_borrowings]
+        not_with_fallback: [current_debt]   # a fallback long_term_debt already includes it
       prefer: {sum: [us-gaap:DebtCurrent, long_term_debt]}   # when DebtCurrent is reported
     checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
   operating_lease_liabilities:          # kept separate from total_debt (R-109)
@@ -263,6 +268,14 @@ facts:
     fallback_concepts:                  # no diluted line: basic count, marked F
       - us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
       - us-gaap:WeightedAverageLimitedPartnershipUnitsOutstanding
+    # No diluted line (companies with several share classes report counts per class, which the
+    # SEC's company facts leave out): net income / diluted EPS, an estimate marked F (1.2.0).
+    # Gives shares in the class the EPS is for (Visa and Berkshire: class A equivalents).
+    derive:
+      divide:
+        numerator: [us-gaap:NetIncomeLossAvailableToCommonStockholdersDiluted, us-gaap:NetIncomeLoss]
+        denominator: us-gaap:EarningsPerShareDiluted
+        min_abs_denominator: "0.50"
     checks: [UNIT_MATCHES, POSITIVE, MAGNITUDE]
   shares_outstanding:
     period: cover                       # dated near the filing date; attached to its 10-K's year

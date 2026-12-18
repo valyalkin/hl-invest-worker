@@ -160,8 +160,18 @@ class UniverseJob:
 
     async def _snapshot(self, today: date) -> _Snapshot:
         rows_by_cik: dict[int, CompanyRows] = defaultdict(list)
-        for position, row in enumerate((await self._edgar.tickers()).rows()):
+        rows = (await self._edgar.tickers()).rows()
+        for position, row in enumerate(rows):
             rows_by_cik[row.cik].append((position, row))
+        for offset, override in enumerate(self._rules.listing_overrides):
+            if override.cik not in rows_by_cik:  # the SEC's own row wins once it is back
+                row = TickerRow(
+                    cik=override.cik,
+                    name=override.name,
+                    ticker=override.ticker,
+                    exchange=override.exchange,
+                )
+                rows_by_cik[override.cik].append((len(rows) + offset, row))
         listed = {
             cik
             for cik, rows in rows_by_cik.items()

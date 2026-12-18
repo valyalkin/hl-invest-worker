@@ -127,7 +127,23 @@ def test_a_valid_file_loads(tmp_path: Path) -> None:
         ("facts.operating_income.fallback_fact", "ebit", "'ebit' is not defined"),
         ("facts.pretax_income.fallback_fact", "revenue", "has a fallback itself"),
         ("facts.long_term_debt.derive", {"minus": ["us-gaap:A"]}, "derive"),
-        ("facts.long_term_debt.derive", {}, "exactly one of minus or sum"),
+        ("facts.long_term_debt.derive", {}, "exactly one of minus, sum or divide"),
+        (
+            "facts.total_debt.derive",
+            {"sum": {"required": ["long_term_debt"], "not_with_fallback": ["current_debt"]}},
+            "not_with_fallback must name optional parts",
+        ),
+        (
+            "facts.diluted_shares.derive",
+            {
+                "divide": {
+                    "numerator": ["us-gaap:NetIncomeLoss"],
+                    "denominator": "us-gaap:EarningsPerShareDiluted",
+                    "min_abs_denominator": "0",
+                }
+            },
+            "min_abs_denominator",
+        ),
         ("facts.total_debt.fallback_concepts", ["us-gaap:Debt"], "need concepts"),
         ("facts.revenue.fallback_concepts", ["us-gaap:Revenues"], "must not repeat a concept"),
         ("facts.revenue.fallback_concepts", ["Revenues"], "us-gaap:<Name> or dei:<Name>"),
@@ -180,7 +196,7 @@ def test_a_derive_input_that_is_derived_itself_is_a_chain(tmp_path: Path) -> Non
 def test_the_committed_file_loads_with_every_metrics_fact() -> None:
     rules = load_fact_rules(PROJECT_ROOT / "rules")
 
-    assert rules.version == "1.1.0"
+    assert rules.version == "1.2.0"
     assert len(rules.facts) == 42
     assert rules.facts["operating_income"].fallback_fact == "pretax_income"
     assert rules.facts["total_debt"].derive_only

@@ -11,7 +11,9 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
+from config.edgar import PROJECT_ROOT
 from model.domain.job_run import RunOutcome
+from model.rules.universe_rules import ListingOverride, UniverseRules, load_universe_rules
 from runner.dependencies import Dependencies
 from runner.logging_setup import JsonFormatter
 from tests.support.universe import add_float, copy_fixtures, run_job, universe_job
@@ -48,7 +50,7 @@ async def test_the_recorded_universe(
 
     run = (await rows(engine, "SELECT * FROM job_runs"))[0]
     assert run["status"] == "SUCCEEDED"
-    assert run["rule_set_version"] == "universe-rules@1.1.0"
+    assert run["rule_set_version"] == "universe-rules@1.2.0"
     assert (run["records_fetched"], run["records_rejected"], run["records_written"]) == (16, 0, 13)
 
     companies = await rows(
@@ -68,7 +70,7 @@ async def test_the_recorded_universe(
         assert c["currency"] == "USD"
         assert c["public_float_source"] == "EDGAR"
         assert c["public_float"] > Decimal(2_000_000_000)
-        assert c["universe_rules_version"] == "universe-rules@1.1.0"
+        assert c["universe_rules_version"] == "universe-rules@1.2.0"
         assert c["latest_annual_accession"]
         assert (c["country"], c["reporting_standard"]) == ("US", "US_GAAP")
     listings = await rows(engine, "SELECT count(*) AS n FROM listings")
@@ -89,7 +91,7 @@ async def test_the_recorded_universe(
         "reactivated": 0,
         "unchanged": 0,
         "sizeUnknown": 0,
-        "rulesVersion": "universe-rules@1.1.0",
+        "rulesVersion": "universe-rules@1.2.0",
         "timestamp": None,
         "level": None,
         "logger": None,
@@ -198,3 +200,45 @@ async def test_a_company_gone_from_the_exchanges_is_delisted_and_kept(
         "inactive_reason": "NOT_LISTED",
         "delisted_on": date(2026, 12, 20),
     }
+
+
+def _with_override(ticker: str) -> UniverseRules:
+    rules = load_universe_rules(PROJECT_ROOT / "rules")
+    override = ListingOverride(
+        cik=KO, ticker=ticker, exchange="NYSE", name="Coca-Cola", reason="test"
+    )
+    return rules.model_copy(update={"listing_overrides": [override]})
+
+
+async def test_a_listing_override_admits_a_company_the_tickers_file_leaves_out(
+    dependencies: Dependencies, engine: AsyncEngine, tmp_path: Path
+) -> None:
+    fixtures = copy_fixtures(tmp_path / "edgar")
+    path = fixtures / "tickers" / "company_tickers_exchange.json"
+    tickers = json.loads(path.read_text())
+    tickers["data"] = [r for r in tickers["data"] if r[0] != KO]
+    path.write_text(json.dumps(tickers))
+
+    job = universe_job(dependencies, fixtures=fixtures, rules=_with_override("KO"))
+    await run_job(dependencies, job)
+
+    (ko,) = await rows(
+        engine,
+        "SELECT c.status, l.ticker, l.exchange_mic FROM companies c "
+        f"JOIN listings l ON l.company_id = c.id WHERE c.cik = {KO}",
+    )
+    assert ko == {"status": "ACTIVE", "ticker": "KO", "exchange_mic": "XNYS"}
+
+
+async def test_the_tickers_file_wins_over_a_listing_override(
+    dependencies: Dependencies, engine: AsyncEngine, tmp_path: Path
+) -> None:
+    job = universe_job(dependencies, rules=_with_override("KOX"))
+    await run_job(dependencies, job)
+
+    (ko,) = await rows(
+        engine,
+        "SELECT l.ticker FROM companies c JOIN listings l ON l.company_id = c.id "
+        f"WHERE c.cik = {KO}",
+    )
+    assert ko == {"ticker": "KO"}

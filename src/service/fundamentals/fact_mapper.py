@@ -5,6 +5,7 @@ For each fact the result holds every filing's value of the chosen line for every
 """
 
 from collections import defaultdict
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
@@ -12,7 +13,14 @@ from decimal import Decimal
 from client.edgar.payloads import CompanyFacts
 from model.domain.fact import Filing, Observation
 from model.domain.period import Period, PeriodKind
-from model.rules.fact_rules import CONCEPT, CheckName, DeriveRule, FactRule, FactRules
+from model.rules.fact_rules import (
+    CONCEPT,
+    CheckName,
+    DeriveRule,
+    DivideInputs,
+    FactRule,
+    FactRules,
+)
 from service.fundamentals.checks import failed_check, mixed_currencies
 from service.fundamentals.periods import Calendar
 
@@ -217,6 +225,8 @@ class _Mapper:
         def at(name: str) -> Observation | None:
             return self._at(inputs, name, period, accession)
 
+        if derive.divide is not None:
+            return self._divide_one(key, period, derive.divide, at)
         if derive.minus is not None:
             left, right = at(derive.minus[0]), at(derive.minus[1])
             if left is None or right is None:
@@ -233,7 +243,12 @@ class _Mapper:
                 required = [at(name) for name in derive.sum.required]
                 if any(r is None for r in required):
                     return None
-                optional = [at(name) for name in derive.sum.optional]
+                any_fallback = any(r is not None and r.is_fallback for r in required)
+                optional = [
+                    at(name)
+                    for name in derive.sum.optional
+                    if not (any_fallback and name in derive.sum.not_with_fallback)
+                ]
                 parts = [p for p in [*required, *optional] if p is not None]
             value = sum((p.value for p in parts), Decimal(0))
         if len({p.unit for p in parts}) != 1:
@@ -248,6 +263,35 @@ class _Mapper:
             form=parts[0].form,
             filed_on=parts[0].filed_on,
             derived_from=tuple(p.concept for p in parts),
+        )
+
+    @staticmethod
+    def _divide_one(
+        key: str,
+        period: Period,
+        divide: DivideInputs,
+        at: Callable[[str], Observation | None],
+    ) -> Observation | None:
+        denominator = at(divide.denominator)
+        if denominator is None or abs(denominator.value) < divide.min_abs_denominator:
+            return None
+        numerator = next((o for o in map(at, divide.numerator) if o is not None), None)
+        if numerator is None:
+            return None
+        head, slash, result_unit = denominator.unit.partition("/")
+        if not slash or head != numerator.unit:
+            return None
+        return Observation(
+            fact_key=key,
+            period=period,
+            value=(numerator.value / denominator.value).quantize(Decimal(1)),
+            unit=result_unit,
+            concept=f"derived:{key}",
+            accession_number=denominator.accession_number,
+            form=denominator.form,
+            filed_on=denominator.filed_on,
+            derived_from=(numerator.concept, denominator.concept),
+            is_fallback=True,
         )
 
     # ------------------------------------------------------------------ the whole company
