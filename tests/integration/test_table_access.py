@@ -2,6 +2,7 @@
 rules")."""
 
 import re
+from datetime import date
 
 from sqlalchemy import event
 from sqlalchemy.engine import Connection, ExecutionContext
@@ -9,7 +10,8 @@ from sqlalchemy.engine import Connection, ExecutionContext
 from config.settings import Settings
 from runner import cli
 from runner.dependencies import Dependencies, build
-from tests.support.fundamentals import fundamentals_job, run_fundamentals
+from tests.support.fundamentals import fundamentals_job, run_fundamentals, seed_company
+from tests.support.prices import forget_trading_day, prices_job, run_prices, seed_listing
 from tests.support.universe import run_job, universe_job
 
 # `ON CONFLICT ... DO UPDATE SET` names no table.
@@ -138,3 +140,74 @@ async def test_fundamentals_refresh_writes_only_its_tables_and_never_rewrites_fa
     company_updates = [s for s in statements if re.match(r"^\s*UPDATE\s+companies\b", s, re.I)]
     assert all("facts_loaded" in s for s in company_updates), company_updates
     assert not any(re.match(r"^\s*(CREATE|ALTER|DROP|TRUNCATE)\b", s, re.I) for s in statements)
+
+
+async def test_prices_daily_writes_only_its_tables_and_updates_bars_only_with_a_revision(
+    settings: Settings,
+) -> None:
+    statements: list[str] = []
+
+    def capture(
+        _conn: Connection,
+        _cursor: object,
+        statement: str,
+        _parameters: object,
+        _context: ExecutionContext | None,
+        _executemany: bool,  # noqa: FBT001 - SQLAlchemy's event signature
+    ) -> None:
+        statements.append(statement)
+
+    dependencies = build(settings)
+    try:
+        engine = dependencies.database.engine
+        company = await seed_company(engine, 21344)
+        await seed_listing(engine, company, "KO")
+        event.listen(engine.sync_engine, "before_cursor_execute", capture)
+        await run_prices(dependencies, prices_job(dependencies))
+        await forget_trading_day(engine, date(2026, 12, 21))
+        await run_prices(dependencies, prices_job(dependencies))
+    finally:
+        await dependencies.close()
+
+    owned = {
+        "trading_days",
+        "price_bars",
+        "price_bar_revisions",
+        "corporate_actions",
+        "listing_market_measures",
+        "company_market_measures",
+        "company_market_latest",
+        "price_coverage",
+        "listings",
+    }
+    read_only = {"companies", "financial_facts", "fact_definitions", "jobs"}
+    capture_tables = {
+        match.lower().split(".")[0]
+        for statement in statements
+        if not statement.lstrip().upper().startswith("DELETE FROM TRADING_DAYS")
+        for match in TABLE.findall(statement)
+    }
+    written = {
+        table.lower()
+        for statement in statements
+        if WRITE.match(statement) and "DELETE FROM trading_days" not in statement
+        for table in TABLE.findall(statement)
+    }
+    assert capture_tables <= {"job_runs"} | owned | read_only, capture_tables
+    assert written <= {"job_runs"} | owned, written
+    listing_updates = [s for s in statements if re.match(r"^\s*UPDATE\s+listings\b", s, re.I)]
+    assert listing_updates
+    assert all("history_loaded_at" in s for s in listing_updates), listing_updates
+    bar_updates = [s for s in statements if re.match(r"^\s*UPDATE\s+price_bars\b", s, re.I)]
+    revision_inserts = [
+        s for s in statements if re.match(r"^\s*INSERT\s+INTO\s+price_bar_revisions\b", s, re.I)
+    ]
+    assert len(bar_updates) == len(revision_inserts)
+    append_only = re.compile(
+        r"^\s*(UPDATE|DELETE)\b.*\b(listing_market_measures|company_market_measures|"
+        r"corporate_actions|price_bar_revisions|trading_days)\b",
+        re.I | re.S,
+    )
+    assert not [
+        s for s in statements if append_only.match(s) and "DELETE FROM trading_days" not in s
+    ]

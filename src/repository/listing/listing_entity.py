@@ -1,9 +1,9 @@
 """The `listings` and `listing_ticker_history` columns (backend V3). Never creates the tables."""
 
-from datetime import date
+from datetime import date, datetime
 from uuid import UUID
 
-from sqlalchemy import Boolean, Date, SmallInteger, String
+from sqlalchemy import Boolean, Date, DateTime, SmallInteger, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from repository.database.base import Base
@@ -21,6 +21,9 @@ class ListingEntity(Base):
     sec_order: Mapped[int] = mapped_column(SmallInteger)
     listed_from: Mapped[date] = mapped_column(Date)
     delisted_on: Mapped[date | None] = mapped_column(Date)
+    # 003 (backend V7): the price provider's symbol, and when its history finished loading.
+    provider_symbol: Mapped[str | None] = mapped_column(String(24))
+    history_loaded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class TickerHistoryEntity(Base):
