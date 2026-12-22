@@ -1,5 +1,5 @@
-"""Golden tests for company market cap and enterprise value, single share class (T029, research
-R-210, FR-008, FR-008a)."""
+"""Golden tests for company market cap and enterprise value: single share class (T029) and several
+classes (T069), research R-210, FR-008, FR-008a."""
 
 from datetime import date
 from decimal import Decimal
@@ -8,14 +8,19 @@ from uuid import UUID
 import pytest
 
 from config.edgar import PROJECT_ROOT
+from model.domain.class_share import ClassCount
 from model.domain.corporate_action import Split
 from model.domain.fact import StoredValue
 from model.domain.market_measure import EvReason, EvStatus
 from model.domain.period import Period, PeriodKind
-from model.rules.market_rules import load_market_rules
+from model.rules.market_rules import ClassConversion, load_market_rules
 from model.rules.universe_rules import Scorecard
 from service.measures.company_measures import CompanyInputs, compute_company_measure
-from service.measures.share_counts import latest_filed, single_class_shares
+from service.measures.share_counts import (
+    latest_class_counts,
+    latest_filed,
+    single_class_shares,
+)
 
 RULES = load_market_rules(PROJECT_ROOT / "rules")
 COMPANY = UUID("00000000-0000-0000-0000-00000000c001")
@@ -238,3 +243,160 @@ def test_single_class_shares_adjusts_by_the_splits_since_the_count() -> None:
     assert count is not None
     assert count.shares == 1_500_000
     assert count.as_of == date(2026, 1, 20)
+
+
+# ---------------------------------------------------------------- several classes (T069, US2)
+
+ALPHABET_10K = "0001652044-25-000014"
+GOOGL_CLOSE = Decimal("190.00")
+GOOG_CLOSE = Decimal("191.50")
+
+
+def class_count(
+    member: str | None,
+    symbol: str | None,
+    shares: int,
+    *,
+    accession: str = ALPHABET_10K,
+    filed: date = date(2025, 2, 4),
+    as_of: date = date(2025, 1, 28),
+) -> ClassCount:
+    return ClassCount(
+        accession=accession,
+        filed_on=filed,
+        member=member,
+        trading_symbol=symbol,
+        shares=shares,
+        as_of=as_of,
+    )
+
+
+ALPHABET_CLASSES = (
+    class_count("us-gaap:CommonClassAMember", "GOOGL", 5_833_000_000),
+    class_count("us-gaap:CommonClassBMember", None, 860_000_000),
+    class_count("us-gaap:CapitalClassCMember", "GOOG", 5_469_000_000),
+)
+GOOGLE_B_TO_A = ClassConversion(
+    cik=1652044,
+    member="us-gaap:CommonClassBMember",
+    converts_to="GOOGL",
+    ratio=Decimal(1),
+    source="Alphabet 10-K",
+)
+
+
+def multi(
+    counts: tuple[ClassCount, ...],
+    conversions: tuple[ClassConversion, ...] = (),
+    class_splits: dict[str, list[Split]] | None = None,
+) -> CompanyInputs:
+    return CompanyInputs(
+        company_id=COMPANY,
+        primary_listing_id=LISTING,
+        scorecard=Scorecard.GENERAL,
+        shares=[],
+        total_debt=[],
+        cash=[],
+        splits=[],
+        class_counts=counts,
+        class_splits=class_splits or {},
+        conversions=conversions,
+    )
+
+
+def test_alphabet_sums_its_listed_classes_and_class_b_through_its_conversion() -> None:
+    measure = compute_company_measure(
+        multi(ALPHABET_CLASSES, (GOOGLE_B_TO_A,)),
+        T,
+        GOOGL_CLOSE,
+        RULES,
+        {"GOOGL": GOOGL_CLOSE, "GOOG": GOOG_CLOSE},
+    )
+
+    # 5,833,000,000 x 190.00 + 860,000,000 x 1 x 190.00 + 5,469,000,000 x 191.50
+    assert measure.market_cap == Decimal("2318983500000.00")
+    assert not measure.market_cap_partial
+    assert measure.missing_classes == ()
+    assert measure.shares_as_of == date(2025, 1, 28)
+    assert measure.shares_accessions == (ALPHABET_10K,)
+
+
+def test_berkshire_values_each_class_at_its_own_close() -> None:
+    counts = (
+        class_count("us-gaap:CommonClassAMember", "BRK-A", 552_000, accession="B"),
+        class_count("us-gaap:CommonClassBMember", "BRK-B", 1_313_000_000, accession="B"),
+    )
+
+    measure = compute_company_measure(
+        multi(counts),
+        T,
+        Decimal("480.10"),
+        RULES,
+        {"BRK-A": Decimal("720000.00"), "BRK-B": Decimal("480.10")},
+    )
+
+    # 552,000 x 720,000.00 + 1,313,000,000 x 480.10
+    assert measure.market_cap == Decimal("1027811300000.00")
+    assert not measure.market_cap_partial
+
+
+def test_an_unlisted_class_without_a_rule_is_left_out_and_named() -> None:
+    measure = compute_company_measure(
+        multi(ALPHABET_CLASSES),
+        T,
+        GOOGL_CLOSE,
+        RULES,
+        {"GOOGL": GOOGL_CLOSE, "GOOG": GOOG_CLOSE},
+    )
+
+    # Class B has no rule: 5,833,000,000 x 190.00 + 5,469,000,000 x 191.50
+    assert measure.market_cap == Decimal("2155583500000.00")
+    assert measure.market_cap_partial
+    assert measure.missing_classes == ("us-gaap:CommonClassBMember",)
+
+
+def test_each_class_count_is_put_on_the_day_basis_by_its_own_splits() -> None:
+    split = Split(listing_id=LISTING, effective_date=date(2025, 6, 2), numerator=2, denominator=1)
+    counts = (class_count("us-gaap:CommonClassAMember", "GOOGL", 1_000),)
+
+    measure = compute_company_measure(
+        multi(counts, class_splits={"GOOGL": [split]}),
+        T,
+        Decimal(10),
+        RULES,
+        {"GOOGL": Decimal(10)},
+    )
+
+    assert measure.market_cap == Decimal("20000.00")  # 1,000 x 2 x 10.00
+
+
+def test_before_any_class_counts_a_multi_class_company_is_partial() -> None:
+    counts = (class_count("us-gaap:CommonClassAMember", "GOOGL", 1_000, filed=date(2027, 2, 1)),)
+    with_total = multi(counts).model_copy(update={"shares": [SHARES_2025]})
+
+    total = compute_company_measure(with_total, T, Decimal(10), RULES, {"GOOGL": Decimal(10)})
+    nothing = compute_company_measure(multi(counts), T, Decimal(10), RULES, {"GOOGL": Decimal(10)})
+
+    assert total.market_cap == Decimal("10000000.00")  # the single total x the primary close
+    assert total.market_cap_partial
+    assert total.missing_classes == ()
+    assert nothing.market_cap is None
+    assert nothing.ev_reason is EvReason.NO_MARKET_CAP
+
+
+def test_the_latest_filing_on_or_before_the_day_is_used() -> None:
+    old = class_count("m", "GOOGL", 100, accession="old", filed=date(2024, 2, 1))
+    new = class_count("m", "GOOGL", 200, accession="new", filed=date(2026, 2, 1))
+    future = class_count("m", "GOOGL", 300, accession="future", filed=date(2027, 2, 1))
+
+    assert latest_class_counts([old, new, future], T) == [new]
+    assert latest_class_counts([future], T) == []
+
+
+def test_a_listed_class_without_a_close_that_day_makes_it_partial() -> None:
+    measure = compute_company_measure(
+        multi(ALPHABET_CLASSES, (GOOGLE_B_TO_A,)), T, GOOGL_CLOSE, RULES, {"GOOGL": GOOGL_CLOSE}
+    )
+
+    assert measure.market_cap_partial
+    assert measure.missing_classes == ("us-gaap:CapitalClassCMember",)

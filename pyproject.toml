@@ -9,6 +9,7 @@ requires-python = ">=3.15"
 # versioned rule files in rules/.
 dependencies = [
     "asyncpg>=0.32.0",
+    "defusedxml>=0.7.1",
     "httpx>=0.29.0",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
@@ -24,6 +25,7 @@ dev = [
     "pytest-cov>=7.1.0",
     "ruff>=0.17.6",
     "testcontainers[postgres]>=4.15.0",
+    "types-defusedxml>=0.7.0.20260504",
     "types-pyyaml>=6.0.12.20261206",
 ]
 

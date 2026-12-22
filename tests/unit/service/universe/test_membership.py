@@ -7,7 +7,8 @@ import pytest
 
 from client.edgar.payloads import Submissions
 from model.domain.company import CompanyStatus, InactiveReason, PublicFloat
-from service.universe.membership import PriorState, evaluate, latest_floats, months_before
+from service.universe.calendar import months_before
+from service.universe.membership import PriorState, evaluate, latest_floats
 from tests.unit.service.universe.support import RULES, TODAY, float_of, frame, submissions
 
 

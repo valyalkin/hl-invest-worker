@@ -50,7 +50,7 @@ async def test_the_recorded_universe(
 
     run = (await rows(engine, "SELECT * FROM job_runs"))[0]
     assert run["status"] == "SUCCEEDED"
-    assert run["rule_set_version"] == "universe-rules@1.2.0"
+    assert run["rule_set_version"] == "universe-rules@2.0.0"
     assert (run["records_fetched"], run["records_rejected"], run["records_written"]) == (16, 0, 13)
 
     companies = await rows(
@@ -70,7 +70,7 @@ async def test_the_recorded_universe(
         assert c["currency"] == "USD"
         assert c["public_float_source"] == "EDGAR"
         assert c["public_float"] > Decimal(2_000_000_000)
-        assert c["universe_rules_version"] == "universe-rules@1.2.0"
+        assert c["universe_rules_version"] == "universe-rules@2.0.0"
         assert c["latest_annual_accession"]
         assert (c["country"], c["reporting_standard"]) == ("US", "US_GAAP")
     listings = await rows(engine, "SELECT count(*) AS n FROM listings")
@@ -91,7 +91,7 @@ async def test_the_recorded_universe(
         "reactivated": 0,
         "unchanged": 0,
         "sizeUnknown": 0,
-        "rulesVersion": "universe-rules@1.2.0",
+        "rulesVersion": "universe-rules@2.0.0",
         "timestamp": None,
         "level": None,
         "logger": None,

@@ -4,17 +4,19 @@ from collections.abc import Collection
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import func, select, update
+from sqlalchemy import exists, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from model.domain.market_target import MarketCompany, PriceListing
 from model.rules.universe_rules import Scorecard
 from repository.company.company_entity import CompanyEntity
 from repository.database.errors import translate_connection_errors
+from repository.fact.fact_entity import FinancialFactEntity
 from repository.listing.listing_entity import ListingEntity
 from repository.measures.measures_entity import CompanyLatestEntity
 
 ACTIVE = "ACTIVE"
+SHARES_OUTSTANDING = "shares_outstanding"
 
 
 class MarketTargetRepository:
@@ -66,13 +68,21 @@ class MarketTargetRepository:
             .group_by(listing.company_id)
             .subquery()
         )
+        fact = FinancialFactEntity
+        has_total = (
+            exists()
+            .where(fact.company_id == company.id, fact.fact_key == SHARES_OUTSTANDING)
+            .correlate(company)
+        )
         query = (
             select(
                 company.id,
+                company.cik,
                 company.scorecard_model,
                 company.class_facts_loaded_at,
                 listing.id.label("primary_listing_id"),
                 live.c.classes,
+                has_total.label("has_total"),
             )
             .join(listing, (listing.company_id == company.id) & listing.is_primary)
             .join(live, live.c.company_id == company.id)
@@ -84,13 +94,25 @@ class MarketTargetRepository:
         return [
             MarketCompany(
                 company_id=row.id,
+                cik=row.cik,
                 scorecard=Scorecard(row.scorecard_model),
                 primary_listing_id=row.primary_listing_id,
-                needs_class_counts=row.classes > 1,
+                needs_class_counts=row.classes > 1 or not row.has_total,
                 class_facts_loaded_at=row.class_facts_loaded_at,
             )
             for row in rows
         ]
+
+    async def live_listings(self, company_id: UUID) -> list[tuple[UUID, str]]:
+        """The company's live listings as (id, ticker), for per-class market cap."""
+        listing = ListingEntity
+        query = (
+            select(listing.id, listing.ticker)
+            .where(listing.company_id == company_id, listing.delisted_on.is_(None))
+            .order_by(listing.sec_order)
+        )
+        async with translate_connection_errors():
+            return [(row.id, row.ticker) for row in (await self._session.execute(query)).all()]
 
     async def companies_without_latest(self) -> set[UUID]:
         """Active companies with no `company_market_latest` row yet: a company whose class

@@ -26,11 +26,18 @@ type JobFactory = Callable[[Settings, Dependencies], JobCallable]
 
 def universe_refresh(settings: Settings, dependencies: Dependencies) -> JobCallable:
     rules_dir = settings.edgar.rules_dir
+
+    def client(budget: CallBudget) -> EodhdClient:
+        return build_eodhd_client(settings.eodhd, budget)
+
     return UniverseJob(
         rules=load_universe_rules(rules_dir),
         edgar=build_edgar_client(settings.edgar),
         unit_of_work=dependencies.database.unit_of_work,
         fetch_failure_share=load_fact_rules(rules_dir).fetch_failure_share,
+        market_rules=load_market_rules(rules_dir),
+        eodhd=client,
+        eodhd_settings=settings.eodhd,
     )
 
 

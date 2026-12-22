@@ -133,7 +133,28 @@ async def test_the_first_load_stores_history_splits_measures_and_the_calendar(
     )
     assert company_rows == measures
 
-    # Coca-Cola has no facts: a market cap of nothing is stored as unavailable, never zero.
+    # Coca-Cola has no share count yet: its company measures wait for fundamentals (I1), while
+    # its own price measures load.
+    ko_rows = await scalar(
+        engine,
+        "SELECT count(*) FROM company_market_latest WHERE company_id = :id",
+        id=ids["coca_cola"],
+    )
+    assert ko_rows == 0
+    assert await scalar(
+        engine,
+        "SELECT count(*) FROM listing_market_measures m JOIN listings l ON l.id = m.listing_id"
+        " WHERE l.ticker = 'KO'",
+    )
+
+    # Once fundamentals has looked and found no share count, a market cap of nothing is stored
+    # as unavailable, never zero.
+    async with engine.begin() as connection:
+        await connection.execute(
+            text("UPDATE companies SET class_facts_loaded_at = now() WHERE id = :id"),
+            {"id": ids["coca_cola"]},
+        )
+    assert await run_prices(dependencies, prices_job(dependencies)) is RunOutcome.SUCCEEDED
     ko_status = await scalar(
         engine,
         "SELECT ev_reason FROM company_market_latest WHERE company_id = :id",

@@ -139,7 +139,7 @@ async def seed_facts(
                     " is_fallback, accession_number, filed_on, source, retrieved_at,"
                     " rules_version, change_kind) VALUES (:id, :company, :key, 'ANNUAL', :fy,"
                     " NULL, :end, :value, :unit, :currency, 'test', false, :accession, :filed,"
-                    " 'EDGAR', now(), 'fact-rules@1.2.0', 'ORIGINAL')"
+                    " 'EDGAR', now(), 'fact-rules@1.3.0', 'ORIGINAL')"
                 ),
                 {
                     "id": uuid4(),

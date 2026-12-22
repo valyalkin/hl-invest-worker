@@ -80,7 +80,15 @@ async def test_universe_refresh_touches_only_the_universe_tables(settings: Setti
     finally:
         await dependencies.close()
 
-    universe = {"companies", "listings", "listing_ticker_history"}
+    universe = {
+        "companies",
+        "listings",
+        "listing_ticker_history",
+        "listing_primary_changes",
+        "universe_run_changes",
+    }
+    # 003: read for market cap, traded value and last bar dates; never written by this job.
+    market = {"price_bars", "listing_market_measures", "company_market_latest", "trading_days"}
     tables = {match.lower() for statement in statements for match in TABLE.findall(statement)}
     written = {
         table.lower()
@@ -88,7 +96,7 @@ async def test_universe_refresh_touches_only_the_universe_tables(settings: Setti
         if WRITE.match(statement)
         for table in TABLE.findall(statement)
     }
-    assert tables <= {"jobs", "job_runs"} | universe, tables
+    assert tables <= {"jobs", "job_runs"} | universe | market, tables
     assert written <= {"job_runs"} | universe, written
     assert {"companies", "listings", "job_runs"} <= written
     assert not any(
@@ -119,7 +127,16 @@ async def test_fundamentals_refresh_writes_only_its_tables_and_never_rewrites_fa
     finally:
         await dependencies.close()
 
-    owned = {"filings", "financial_facts", "fact_gaps", "company_coverage", "companies"}
+    owned = {
+        "filings",
+        "financial_facts",
+        "fact_gaps",
+        "company_coverage",
+        "companies",
+        "class_share_counts",
+    }
+    # 003: listings are read to count a company's share classes, never written.
+    read_only = {"listings"}
     # `IS DISTINCT FROM companies.<column>` matches the pattern too; keep the table part.
     tables = {
         match.lower().split(".")[0]
@@ -132,7 +149,7 @@ async def test_fundamentals_refresh_writes_only_its_tables_and_never_rewrites_fa
         if WRITE.match(statement)
         for table in TABLE.findall(statement)
     }
-    assert tables <= {"jobs", "job_runs", "fact_definitions"} | owned, tables
+    assert tables <= {"jobs", "job_runs", "fact_definitions"} | owned | read_only, tables
     assert written <= {"job_runs"} | owned, written
     assert {"filings", "financial_facts", "job_runs"} <= written
     append_only = re.compile(r"^\s*(UPDATE|DELETE)\b.*\b(filings|financial_facts)\b", re.I | re.S)

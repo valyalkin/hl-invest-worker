@@ -8,12 +8,16 @@ recomputed. One transaction per listing and per company.
 """
 
 from collections.abc import Callable, Collection, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
+from decimal import Decimal
 from uuid import UUID
 
+from model.domain.class_share import ClassCount
+from model.domain.corporate_action import Split
 from model.domain.market_target import MarketCompany
-from model.rules.market_rules import MarketRules
+from model.rules.market_rules import ClassConversion, MarketRules
+from repository.database.unit_of_work import UnitOfWork
 from service.measures.company_measures import CompanyInputs, compute_company_measure
 from service.measures.listing_measures import compute_listing_measures
 from service.prices.prices_types import UnitOfWorkFactory
@@ -21,6 +25,16 @@ from service.prices.prices_types import UnitOfWorkFactory
 SHARES, DEBT, CASH = "shares_outstanding", "total_debt", "cash"
 # A daily pass reads this much history before the first new day: the 52-week window plus room.
 HISTORY_MARGIN = timedelta(days=400)
+
+
+@dataclass
+class _Classes:
+    """A multi-class company's per-class inputs (US2)."""
+
+    counts: list[ClassCount] = field(default_factory=list)
+    splits: dict[str, Sequence[Split]] = field(default_factory=dict)
+    closes: dict[date, dict[str, Decimal]] = field(default_factory=dict)
+    conversions: list[ClassConversion] = field(default_factory=list)
 
 
 @dataclass
@@ -94,6 +108,11 @@ class MeasureRunner:
                 return 0
             facts = await uow.facts.stored_values(company.company_id)
             splits = await uow.corporate_actions.splits([company.primary_listing_id])
+            classes = (
+                await self._classes(uow, company, last)
+                if company.needs_class_counts
+                else _Classes()
+            )
             inputs = CompanyInputs(
                 company_id=company.company_id,
                 primary_listing_id=company.primary_listing_id,
@@ -102,9 +121,18 @@ class MeasureRunner:
                 total_debt=[f for f in facts if f.fact_key == DEBT],
                 cash=[f for f in facts if f.fact_key == CASH],
                 splits=splits.get(company.primary_listing_id, []),
+                class_counts=classes.counts,
+                class_splits=classes.splits,
+                conversions=classes.conversions,
             )
             rows = [
-                compute_company_measure(inputs, day.trade_date, day.close, self._rules)
+                compute_company_measure(
+                    inputs,
+                    day.trade_date,
+                    day.close,
+                    self._rules,
+                    classes.closes.get(day.trade_date),
+                )
                 for day in days
             ]
             now = self._now()
@@ -112,3 +140,19 @@ class MeasureRunner:
             await uow.measures.upsert_latest(rows[-1], days[-1], now)
             await uow.commit()
         return inserted
+
+    async def _classes(
+        self, uow: UnitOfWork, company: MarketCompany, last: date | None
+    ) -> _Classes:
+        live = await uow.market_targets.live_listings(company.company_id)
+        split_map = await uow.corporate_actions.splits([listing_id for listing_id, _ in live])
+        closes: dict[date, dict[str, Decimal]] = {}
+        for listing_id, ticker in live:
+            for measure in await uow.measures.listing_measures(listing_id, after=last):
+                closes.setdefault(measure.trade_date, {})[ticker] = measure.close
+        return _Classes(
+            counts=await uow.class_shares.counts(company.company_id),
+            splits={ticker: split_map.get(listing_id, []) for listing_id, ticker in live},
+            closes=closes,
+            conversions=[c for c in self._rules.class_conversions if c.cik == company.cik],
+        )

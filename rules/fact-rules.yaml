@@ -3,7 +3,7 @@
 # Keys and meanings: docs/metrics.md; every key here has a fact_definitions row (R__fact_definitions).
 # Concepts are tried in order per company series (R-109 "one line per series"). Any change needs a
 # version bump and a new rules/VERSIONS.lock line.
-version: 1.2.0
+version: 1.3.0
 
 annual_forms: ["10-K", "10-K/A", "10-KT", "10-KT/A"]
 annual_duration_days: [350, 380]     # 52/53-week years included; shorter periods are quarters
@@ -352,3 +352,9 @@ not_applicable:                   # facts that produce no gaps for this scorecar
 optional_facts: [stock_based_compensation, short_term_borrowings, goodwill, intangibles,
                  goodwill_impairment, operating_lease_liabilities, preferred_dividends,
                  preferred_equity]   # never produce NO_MAPPED_LINE / NOT_REPORTED gaps
+
+# 1.3.0 (003 research R-211): per-class share counts from the cover page of full XBRL instances,
+# for companies with more than one listed class or no total shares outstanding. Cover pages tag
+# share classes from 2019 filings on; earlier days of such companies get a partial market cap.
+class_facts:
+  multi_class_since_year: 2019

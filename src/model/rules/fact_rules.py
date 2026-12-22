@@ -142,6 +142,13 @@ class FactRule(_Frozen):
         return not self.concepts
 
 
+class ClassFactRules(_Frozen):
+    """Per-class share counts from full XBRL instances (003 research R-211)."""
+
+    # Cover pages tag share classes from this year's filings on.
+    multi_class_since_year: int = Field(ge=2009, le=2100)
+
+
 class FactRules(_Frozen):
     version: str
     annual_forms: list[str] = Field(min_length=1)
@@ -155,6 +162,8 @@ class FactRules(_Frozen):
     core_facts: dict[Scorecard, list[str]]
     not_applicable: dict[Scorecard, list[str]]
     optional_facts: list[str] = []
+    # 1.3.0: absent means the class-facts step is off.
+    class_facts: ClassFactRules | None = None
 
     @field_validator("version")
     @classmethod

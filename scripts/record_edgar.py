@@ -11,11 +11,16 @@ same 8 requests/second limit and retries apply.
 Writes tests/fixtures/edgar/{tickers,frames,submissions,companyfacts}/ trimmed to the fixture
 companies and to the concepts in rules/fact-rules.yaml. `--report-exclusions` writes nothing:
 it prints the evidence for the BDC rule (research R-105) to stdout.
+
+003 adds shares-frames/ (dei:EntityCommonStockSharesOutstanding, R-214) and instances/ (the
+latest 10-K's index.json and XBRL instance of each multi-class fixture company, R-211). An
+instance is trimmed to its root tag, the dei facts and the contexts they use.
 """
 
 import argparse
 import asyncio
 import json
+import re
 import sys
 from collections import Counter
 from datetime import date, timedelta
@@ -29,14 +34,19 @@ from client.edgar.edgar_client import (
     EdgarClient,
     build_edgar_client,
     companyfacts_url,
+    filing_index_url,
     frame_url,
     recent_frame_quarters,
+    shares_frame_url,
     submissions_url,
 )
-from client.edgar.payloads import Frame, Submissions, TickerRow, TickersFile, loads
+from client.edgar.payloads import FilingIndex, Frame, Submissions, TickerRow, TickersFile, loads
 from config.edgar import PROJECT_ROOT, EdgarSettings
 from model.rules.fact_rules import CONCEPT, load_fact_rules
 from model.rules.universe_rules import load_universe_rules
+
+# The date of the pinned recording the integration tests use (tests/support/universe.py).
+RECORDED_ON = date(2026, 12, 11)
 
 FIXTURES = PROJECT_ROOT / "tests" / "fixtures" / "edgar"
 RULES = PROJECT_ROOT / "rules"
@@ -67,6 +77,19 @@ INVESTMENT_COMPANY_CONCEPTS = (
     "dei:EntityInvestmentCompanyType",
     "us-gaap:NetAssetValuePerShare",
 )
+# 003: companies whose cover page lists share classes (R-211, task T068).
+MULTI_CLASS_TICKERS = ("GOOGL", "BRK-B", "V")
+ANNUAL_FORMS = {"10-K", "10-K/A"}
+CONTEXT = re.compile(
+    rb"<(?P<p>[\w-]+:)?context\b[^>]*\bid=\"(?P<id>[^\"]+)\".*?</(?P=p)?context>", re.S
+)
+DEI_ELEMENT = re.compile(
+    rb"<(?P<p>[\w-]+):(?P<name>EntityCommonStockSharesOutstanding|TradingSymbol|"
+    rb"SecurityExchangeName|DocumentType|DocumentPeriodEndDate|EntityCentralIndexKey)\b"
+    rb"[^>]*\bcontextRef=\"(?P<ctx>[^\"]+)\"[^>]*>.*?</(?P=p):(?P=name)>",
+    re.S,
+)
+ROOT = re.compile(rb"<(?:[\w-]+:)?xbrl\b[^>]*>", re.S)
 LISTED_EXCHANGES = {"NYSE", "Nasdaq"}
 BELOW_THRESHOLD_RANGE = (Decimal(300_000_000), Decimal(900_000_000))
 
@@ -199,10 +222,92 @@ async def record(client: EdgarClient, today: date) -> None:
             if has_restatement(trimmed):
                 restated.append(str(trimmed.get("entityName")))
 
+    await record_shares_frames(client, quarters, keep)
+    await record_instances(client, by_ticker)
+
     print(f"Recorded {len(keep)} companies; below threshold CIK {below}; SPAC CIK {spac}")
     print(f"Companies with a restated value in the recording: {restated or 'none'}")
     if missing:
         print(f"Not in the tickers file: {missing}")
+
+
+def trim_instance(document: bytes) -> bytes:
+    """The root tag with every namespace declaration, the cover-page dei facts and only the
+    contexts they reference. The full document when its shape is not recognised."""
+    root = ROOT.search(document)
+    if root is None:
+        return document
+    facts = list(DEI_ELEMENT.finditer(document))
+    wanted = {match["ctx"] for match in facts}
+    contexts = [m.group(0) for m in CONTEXT.finditer(document) if m["id"] in wanted]
+    if not facts or len(contexts) != len(wanted):
+        return document
+    closing = b"</" + root.group(0)[1:].split(maxsplit=1)[0].rstrip(b">") + b">"
+    return b"\n".join(
+        [b'<?xml version="1.0" encoding="utf-8"?>', root.group(0), *contexts]
+        + [match.group(0) for match in facts]
+        + [closing, b""]
+    )
+
+
+async def record_shares_frames(
+    client: EdgarClient, quarters: list[tuple[int, int]], keep: set[int]
+) -> None:
+    print("Shares-outstanding frames (rows, of which fixture companies):")
+    for year, quarter in quarters:
+        raw = await raw_json(client, shares_frame_url(year, quarter), "frames")
+        if not isinstance(raw, dict):
+            print(f"  CY{year}Q{quarter}I: none")
+            continue
+        data = raw.get("data")
+        kept = [row for row in data if row.get("cik") in keep] if isinstance(data, list) else []
+        print(f"  CY{year}Q{quarter}I: {len(data) if isinstance(data, list) else 0}, {len(kept)}")
+        write(FIXTURES / "shares-frames" / f"CY{year}Q{quarter}I.json", raw | {"data": kept})
+
+
+async def record_instances(
+    client: EdgarClient, by_ticker: dict[str, int], *, from_fixtures: bool = False
+) -> None:
+    """The latest 10-K's instance per multi-class company. [from_fixtures]: the 10-K named by the
+    recorded submissions fixture, so the instance matches the filings the tests already use."""
+    for ticker in MULTI_CLASS_TICKERS:
+        cik = by_ticker.get(ticker)
+        if cik is None:
+            print(f"Instance: {ticker} is not in the tickers file")
+            continue
+        recorded = FIXTURES / "submissions" / f"CIK{cik:010d}.json"
+        submissions = (
+            Submissions.model_validate(json.loads(recorded.read_text()))
+            if from_fixtures and recorded.is_file()
+            else await client.submissions(cik)
+        )
+        annual = submissions.latest(ANNUAL_FORMS) if submissions else None
+        if annual is None:
+            print(f"Instance: {ticker} has no 10-K")
+            continue
+        accession = annual.accession_number
+        folder = FIXTURES / "instances" / str(cik) / accession.replace("-", "")
+        index_raw = await raw_json(client, filing_index_url(cik, accession), "archives", cik)
+        if not isinstance(index_raw, dict):
+            print(f"Instance: {ticker} {accession} has no index.json")
+            continue
+        index = FilingIndex.model_validate(index_raw)
+        name = index.instance_name()
+        if name is None:
+            print(f"Instance: {ticker} {accession}: no XBRL instance in the filing")
+            continue
+        document = await client.filing_document(cik, accession, name)
+        if document is None:
+            print(f"Instance: {ticker} {accession}/{name} is missing")
+            continue
+        trimmed = trim_instance(document)
+        write(folder / "index.json", index_raw)
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / name).write_bytes(trimmed)
+        print(
+            f"Instance: {ticker} {accession} {name}: {len(document):,} bytes,"
+            f" kept {len(trimmed):,} (filed {annual.filing_date})"
+        )
 
 
 async def find_spac(client: EdgarClient, rows: list[TickerRow], listed: set[int]) -> int | None:
@@ -279,9 +384,28 @@ async def report_exclusions(client: EdgarClient, today: date) -> None:
         print(f"{ticker}: entityType={entity} sic={sic} investment-company lines={lines}")
 
 
+async def record_003(client: EdgarClient) -> None:
+    """Only what 003 adds: shares-outstanding frames and the multi-class 10-K instances, for the
+    companies and the date (RECORDED_ON) of the existing recording, which stays untouched."""
+    universe = load_universe_rules(RULES)
+    tickers = TickersFile.model_validate(
+        json.loads((FIXTURES / "tickers" / "company_tickers_exchange.json").read_text())
+    )
+    rows = tickers.rows()
+    keep = {row.cik for row in rows}
+    quarters = recent_frame_quarters(RECORDED_ON, universe.size.candidate_shares_frames_quarters)
+    await record_shares_frames(client, quarters, keep)
+    await record_instances(client, {row.ticker: row.cik for row in rows}, from_fixtures=True)
+
+
 async def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--report-exclusions", action="store_true")
+    parser.add_argument(
+        "--only-003",
+        action="store_true",
+        help="record only the 003 additions; the existing fixtures stay as they are",
+    )
     args = parser.parse_args(argv)
     try:
         settings = EdgarSettings(edgar_mode="live")
@@ -295,6 +419,8 @@ async def main(argv: list[str]) -> int:
     try:
         if args.report_exclusions:
             await report_exclusions(client, date.today())  # noqa: DTZ011 - the operator's date
+        elif args.only_003:
+            await record_003(client)
         else:
             await record(client, date.today())  # noqa: DTZ011
     finally:

@@ -9,12 +9,21 @@ import httpx
 ROUTES = {
     "/files/company_tickers_exchange.json": "tickers",
     "/api/xbrl/frames/dei/EntityPublicFloat/USD/": "frames",
+    "/api/xbrl/frames/dei/EntityCommonStockSharesOutstanding/shares/": "shares-frames",
     "/submissions/": "submissions",
     "/api/xbrl/companyfacts/": "companyfacts",
 }
+# Filing archive files keep their <cik>/<accession>/<name> path: every filing has an index.json.
+ARCHIVES_PREFIX = "/Archives/edgar/data/"
+ARCHIVES_DIR = "instances"
 
 
 def fixture_path(fixtures_dir: Path, url: httpx.URL) -> Path | None:
+    if url.path.startswith(ARCHIVES_PREFIX):
+        parts = url.path.removeprefix(ARCHIVES_PREFIX).split("/")
+        if len(parts) != 3 or not all(parts) or ".." in parts:
+            return None
+        return fixtures_dir / ARCHIVES_DIR / parts[0] / parts[1] / parts[2]
     for prefix, subdirectory in ROUTES.items():
         if url.path.startswith(prefix):
             return fixtures_dir / subdirectory / url.path.rsplit("/", 1)[-1]

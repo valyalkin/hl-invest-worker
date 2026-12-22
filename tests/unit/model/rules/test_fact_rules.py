@@ -196,7 +196,9 @@ def test_a_derive_input_that_is_derived_itself_is_a_chain(tmp_path: Path) -> Non
 def test_the_committed_file_loads_with_every_metrics_fact() -> None:
     rules = load_fact_rules(PROJECT_ROOT / "rules")
 
-    assert rules.version == "1.2.0"
+    assert rules.version == "1.3.0"
+    assert rules.class_facts is not None
+    assert rules.class_facts.multi_class_since_year == 2019
     assert len(rules.facts) == 42
     assert rules.facts["operating_income"].fallback_fact == "pretax_income"
     assert rules.facts["total_debt"].derive_only

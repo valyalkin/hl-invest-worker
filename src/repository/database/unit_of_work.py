@@ -2,6 +2,7 @@
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from repository.class_share.class_share_repository import ClassShareRepository
 from repository.company.company_repository import CompanyRepository
 from repository.corporate_action.corporate_action_repository import CorporateActionRepository
 from repository.coverage.coverage_repository import CoverageRepository
@@ -13,6 +14,9 @@ from repository.listing.market_target_repository import MarketTargetRepository
 from repository.measures.measures_repository import MeasuresRepository
 from repository.price_bar.price_bar_repository import PriceBarRepository
 from repository.trading_day.trading_day_repository import TradingDayRepository
+from repository.universe_change.universe_change_repository import (
+    UniverseChangeRepository,
+)
 
 
 class UnitOfWork:
@@ -36,6 +40,9 @@ class UnitOfWork:
         self.corporate_actions = CorporateActionRepository(session)
         self.trading_days = TradingDayRepository(session)
         self.measures = MeasuresRepository(session)
+        # 003 US2
+        self.class_shares = ClassShareRepository(session)
+        self.universe_changes = UniverseChangeRepository(session)
 
     async def commit(self) -> None:
         await self._session.commit()

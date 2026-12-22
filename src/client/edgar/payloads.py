@@ -71,6 +71,39 @@ class Frame(_Payload):
         return [row for row in self.data if row.val > 0]
 
 
+# ------------------------------------------------------------------------------- archives
+
+
+class FilingIndexItem(_Payload):
+    name: str
+
+
+class FilingDirectory(_Payload):
+    item: list[FilingIndexItem]
+
+
+class FilingIndex(_Payload):
+    """`Archives/edgar/data/<cik>/<accession>/index.json`: the files of one filing."""
+
+    directory: FilingDirectory
+
+    def instance_name(self) -> str | None:
+        """The XBRL instance: the SEC's `*_htm.xml` extract of an inline filing, else the one
+        plain `.xml` instance (never the schema, linkbases or FilingSummary)."""
+        names = [item.name for item in self.directory.item]
+        inline = [n for n in names if n.endswith("_htm.xml")]
+        if inline:
+            return inline[0]
+        plain = [
+            n
+            for n in names
+            if n.endswith(".xml")
+            and not n.endswith(("_cal.xml", "_def.xml", "_lab.xml", "_pre.xml"))
+            and n != "FilingSummary.xml"
+        ]
+        return plain[0] if len(plain) == 1 else None
+
+
 # ------------------------------------------------------------------------------- submissions
 
 

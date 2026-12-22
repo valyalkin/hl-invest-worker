@@ -1,22 +1,24 @@
-"""Who is in the US universe (research R-103, R-105). Pure: no I/O, `today` passed in.
+"""Who is in the US universe (research R-103, R-105; 003 R-214). Pure: no I/O, `today` passed in.
 
 Rules in order; the first that fails is the reason:
 1. listed on NYSE/Nasdaq; 2. size (admission threshold for a newcomer or an inactive company,
-the retain buffer for an active one); 3. latest annual report is a 10-K filed within the limit;
-4. SIC not excluded (and present, for BDCs); 5. entity type allowed.
+the retain buffer for an active one): on market cap when the job has a recent one, else on the
+public float; 3. liquidity, when the job measured it (2.0.0); 4. latest annual report is a 10-K
+filed within the limit; 5. SIC not excluded (and present, for BDCs); 6. entity type allowed.
 """
 
-from calendar import monthrange
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import date
 
 from client.edgar.payloads import Frame, Submissions
 from model.domain.company import CompanyStatus, InactiveReason, PublicFloat
-from model.rules.universe_rules import UniverseRules
+from model.rules.universe_rules import SizeMeasure, UniverseRules
+from service.universe.calendar import months_before
+from service.universe.liquidity import Liquidity
+from service.universe.market_size import MarketCapSize
 
 FOREIGN_ANNUAL_FORMS = frozenset({"20-F", "20-F/A", "40-F", "40-F/A"})
-MONTHS_PER_YEAR = 12
 
 
 @dataclass(frozen=True)
@@ -26,6 +28,17 @@ class PriorState:
     status: CompanyStatus
     public_float_as_of: date | None
     below_retain_count: int
+    size_below_since: date | None = None
+    liquidity_below_since: date | None = None
+
+
+@dataclass(frozen=True)
+class MarketChecks:
+    """What universe-rules 2.0.0 measured for the company (R-214). `size` None: judged on the
+    public float as in 002. `liquidity` None: not measured."""
+
+    size: MarketCapSize | None = None
+    liquidity: Liquidity | None = None
 
 
 @dataclass(frozen=True)
@@ -35,6 +48,12 @@ class Verdict:
     size_unknown: bool
     below_retain_count: int
     latest_annual_accession: str | None
+    size_measure: SizeMeasure = SizeMeasure.PUBLIC_FLOAT
+    size_below_since: date | None = None
+    liquidity_below_since: date | None = None
+    # The first failing rule other than size and liquidity: a newcomer is "not admitted" for
+    # size or liquidity only when it passes every other rule.
+    other_reason: InactiveReason | None = None
 
 
 def latest_floats(newest_first: Sequence[Frame], listed: Iterable[int]) -> dict[int, PublicFloat]:
@@ -46,12 +65,6 @@ def latest_floats(newest_first: Sequence[Frame], listed: Iterable[int]) -> dict[
             if row.cik in wanted and row.cik not in floats:
                 floats[row.cik] = PublicFloat(amount=row.val, as_of=row.end)
     return floats
-
-
-def months_before(day: date, months: int) -> date:
-    index = day.year * MONTHS_PER_YEAR + day.month - 1 - months
-    year, month = divmod(index, MONTHS_PER_YEAR)
-    return day.replace(year=year, month=month + 1, day=min(day.day, monthrange(year, month + 1)[1]))
 
 
 @dataclass(frozen=True)
@@ -111,22 +124,38 @@ def evaluate(
     submissions: Submissions | None,
     prior: PriorState | None,
     today: date,
+    market: MarketChecks | None = None,
 ) -> Verdict:
-    size = _size(rules, public_float, prior)
+    market = market or MarketChecks()
+    by_float = _size(rules, public_float, prior)
+    size_passes = market.size.passes if market.size is not None else by_float.passes
+    liquidity_passes = market.liquidity is None or market.liquidity.passes
+    other = _annual_report(rules, submissions, today)
+    if other is None and _excluded_type(rules, submissions):
+        other = InactiveReason.EXCLUDED_TYPE
     reason: InactiveReason | None
     if not listed:
         reason = InactiveReason.NOT_LISTED
-    elif not size.passes:
+    elif not size_passes:
         reason = InactiveReason.BELOW_SIZE_THRESHOLD
+    elif not liquidity_passes:
+        reason = InactiveReason.BELOW_LIQUIDITY_THRESHOLD
     else:
-        reason = _annual_report(rules, submissions, today)
-        if reason is None and _excluded_type(rules, submissions):
-            reason = InactiveReason.EXCLUDED_TYPE
+        reason = other
     annual = submissions.latest(set(rules.annual_report_forms)) if submissions else None
+    carried_size = prior.size_below_since if prior else None
     return Verdict(
         admitted=reason is None,
         reason=reason,
-        size_unknown=size.size_unknown,
-        below_retain_count=size.below_retain_count,
+        size_unknown=by_float.size_unknown if market.size is None else False,
+        below_retain_count=by_float.below_retain_count,
         latest_annual_accession=annual.accession_number if annual else None,
+        size_measure=SizeMeasure.PUBLIC_FLOAT if market.size is None else SizeMeasure.MARKET_CAP,
+        size_below_since=carried_size if market.size is None else market.size.below_since,
+        liquidity_below_since=(
+            market.liquidity.below_since
+            if market.liquidity is not None
+            else (prior.liquidity_below_since if prior else None)
+        ),
+        other_reason=other if listed else InactiveReason.NOT_LISTED,
     )

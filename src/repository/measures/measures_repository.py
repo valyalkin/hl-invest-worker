@@ -4,6 +4,7 @@
 
 from collections.abc import Collection, Sequence
 from datetime import date, datetime
+from decimal import Decimal
 from uuid import UUID
 
 from sqlalchemy import func, select
@@ -18,11 +19,31 @@ from repository.measures.measures_entity import (
     CompanyMeasureEntity,
     ListingMeasureEntity,
 )
+from repository.trading_day.trading_day_repository import TradingDayEntity
 
 
 class MeasuresRepository:
     def __init__(self, session: AsyncSession) -> None:
         self._session = session
+
+    # ------------------------------------------------------------------------------ universe
+
+    async def latest_market_caps(self, today: date) -> dict[UUID, tuple[Decimal, date, int]]:
+        """Each company's latest market cap, its date, and how many trading days after that date
+        there have been up to `today` (universe-rules 2.0.0's freshness check, R-214)."""
+        latest, day = CompanyLatestEntity, TradingDayEntity
+        age = (
+            select(func.count())
+            .where(day.trade_date > latest.trade_date, day.trade_date <= today)
+            .correlate(latest)
+            .scalar_subquery()
+        )
+        query = select(latest.company_id, latest.market_cap, latest.trade_date, age).where(
+            latest.market_cap.is_not(None)
+        )
+        async with translate_connection_errors():
+            rows = (await self._session.execute(query)).all()
+        return {row[0]: (row[1], row[2], row[3]) for row in rows}
 
     # ----------------------------------------------------------------------------- listings
 

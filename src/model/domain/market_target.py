@@ -29,9 +29,11 @@ class MarketCompany(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     company_id: UUID
+    cik: int
     scorecard: Scorecard
     primary_listing_id: UUID
-    # More than one listed common class: market cap needs per-class counts (R-210, R-211).
+    # More than one listed common class, or no total share count (Visa): market cap needs
+    # per-class counts (R-210, R-211).
     needs_class_counts: bool
     class_facts_loaded_at: datetime | None
 

@@ -26,7 +26,10 @@ TABLES = (
     "fact_gaps",
 )
 # Columns that record when a row was last looked at, not what it holds.
-STAMPS = {"companies": "last_evaluated_at, facts_loaded_at, facts_loaded_rules_version"}
+STAMPS = {
+    "companies": "last_evaluated_at, facts_loaded_at, facts_loaded_rules_version,"
+    " class_facts_loaded_at"
+}
 
 
 async def checksum(engine: AsyncEngine) -> dict[str, Any]:
@@ -79,7 +82,7 @@ async def test_new_rules_reload_every_company_but_add_no_rows(
     rules = tmp_path / "rules"
     shutil.copytree(PROJECT_ROOT / "rules", rules)
     path = rules / "fact-rules.yaml"
-    path.write_text(path.read_text().replace("version: 1.2.0", "version: 1.2.1", 1))
+    path.write_text(path.read_text().replace("version: 1.3.0", "version: 1.3.1", 1))
 
     job = fundamentals_job(dependencies, rules_dir=rules)
     assert await run_fundamentals(dependencies, job) is RunOutcome.SUCCEEDED

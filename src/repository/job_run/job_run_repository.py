@@ -94,6 +94,18 @@ class JobRunRepository:
             entity = result.scalar_one()
         return _to_model(entity)
 
+    async def running_id(self, job_name: str) -> UUID | None:
+        """The job's RUNNING run: the job lock allows only one at a time (003 review rows)."""
+        e = JobRunEntity
+        query = (
+            select(e.id)
+            .where(e.job_name == job_name, e.status == "RUNNING")
+            .order_by(e.started_at.desc())
+            .limit(1)
+        )
+        async with translate_connection_errors():
+            return (await self._session.scalars(query)).first()
+
     async def get(self, run_id: UUID) -> JobRun | None:
         async with translate_connection_errors():
             entity = await self._session.scalar(
