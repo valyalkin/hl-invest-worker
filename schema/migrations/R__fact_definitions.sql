@@ -1,5 +1,5 @@
--- The Metrics guide (002 FR-022, research R-113): one row per fact in docs/metrics.md of the spec
--- repository. Repeatable: Flyway re-runs it when its content changes, so wording edits need no new
+-- The Metrics guide (002 FR-022, research R-113; 003 FR-023): one row per fact or market measure in
+-- docs/metrics.md of the spec repository. Repeatable: Flyway re-runs it when its content changes, so wording edits need no new
 -- versioned migration. Rows are upserted, never deleted (financial_facts references the keys).
 -- scorecards mirror not_applicable in the worker's rules/fact-rules.yaml (the source, R-114).
 
@@ -8,7 +8,7 @@ INSERT INTO fact_definitions (key, name, statement_group, sort_order, short_mean
 VALUES
   ('revenue', 'Revenue', 'INCOME_STATEMENT', 1,
    'Total sales to customers',
-   'Total sales to customers',
+   'Total sales to customers. Banks: interest and dividend income plus fee (noninterest) income',
    'Growth rate; denominator of every margin; Piotroski asset turnover; Altman sales / assets; Beneish sales growth (fast growth makes manipulation easier); the starting point of the valuation model',
    ARRAY['GENERAL', 'BANK', 'INSURANCE', 'REIT']::varchar(16)[], 'MONEY', false),
   ('cost_of_revenue', 'Cost of revenue', 'INCOME_STATEMENT', 2,
@@ -113,7 +113,7 @@ VALUES
    ARRAY['GENERAL', 'BANK', 'INSURANCE', 'REIT']::varchar(16)[], 'MONEY', false),
   ('long_term_debt', 'Long-term debt (non-current)', 'BALANCE_SHEET', 10,
    'Borrowings due after one year, excluding the part due this year',
-   'Borrowings due after one year, excluding the part due this year',
+   'Borrowings due after one year, excluding the part due this year. When a company''s debt can''t be split into current and non-current, its total long-term debt is shown, marked F (fallback), and total debt doesn''t add the current portion to it again. Not a core fact: a debt-free company has none',
    'Piotroski falling leverage (long-term debt ÷ assets); part of total debt',
    ARRAY['GENERAL', 'INSURANCE', 'REIT']::varchar(16)[], 'MONEY', false),
   ('current_debt', 'Current portion of long-term debt', 'BALANCE_SHEET', 11,
@@ -138,7 +138,7 @@ VALUES
    ARRAY['GENERAL', 'INSURANCE', 'REIT']::varchar(16)[], 'MONEY', true),
   ('equity', 'Shareholders'' equity', 'BALANCE_SHEET', 15,
    'Book value: assets minus liabilities, owned by shareholders',
-   'Book value: assets minus liabilities, owned by shareholders',
+   'Book value: assets minus liabilities, owned by shareholders (partners'' capital for partnerships)',
    'Invested capital (equity + debt − cash) in ROIC; ROE; price-to-book (key for banks)',
    ARRAY['GENERAL', 'BANK', 'INSURANCE', 'REIT']::varchar(16)[], 'MONEY', false),
   ('preferred_equity', 'Preferred stock', 'BALANCE_SHEET', 16,
@@ -178,7 +178,7 @@ VALUES
    ARRAY['GENERAL', 'BANK', 'INSURANCE', 'REIT']::varchar(16)[], 'MONEY', true),
   ('diluted_shares', 'Diluted weighted-average shares', 'SHARES', 1,
    'Average share count, counting options and convertibles',
-   'Average share count, counting options and convertibles',
+   'Average share count, counting options and convertibles (units for partnerships). Where no diluted count is reported, it is estimated as net income ÷ diluted EPS (when EPS is at least $0.50), or else the basic count is shown; both are marked F. For companies with several share classes the estimate counts shares of the class the EPS is for (e.g. class A equivalents). Shown as filed: years before a stock split stay on the old basis until 003 brings split history',
    'Per-share values (EPS, FCF per share, value per share); share count trend: shrinking = buybacks (good), growing = dilution (bad); Piotroski no new shares',
    ARRAY['GENERAL', 'BANK', 'INSURANCE', 'REIT']::varchar(16)[], 'SHARES', false),
   ('shares_outstanding', 'Shares outstanding (cover page, dei)', 'SHARES', 2,
@@ -208,14 +208,51 @@ VALUES
    ARRAY['BANK']::varchar(16)[], 'MONEY', false),
   ('real_estate_depreciation', 'Depreciation of real estate', 'REIT', 1,
    'Needed for FFO (funds from operations ≈ net income + property depreciation − gains on property sales), the REIT equivalent of earnings',
-   'Needed for FFO (funds from operations ≈ net income + property depreciation − gains on property sales), the REIT equivalent of earnings',
+   'Needed for FFO (funds from operations ≈ net income + property depreciation − gains on property sales), the REIT equivalent of earnings. Where no real-estate line is reported, total depreciation and amortisation is shown, marked F',
    'REIT scorecard (004): FFO ≈ net income + property depreciation − gains on property sales',
    ARRAY['REIT']::varchar(16)[], 'MONEY', false),
   ('gain_on_property_sales', 'Gains on sale of real estate', 'REIT', 2,
    'Subtracted in FFO, so one-off sales don''t look like recurring earnings',
    'Subtracted in FFO, so one-off sales don''t look like recurring earnings',
    'REIT scorecard (004): subtracted in FFO so one-off sales do not count as recurring earnings',
-   ARRAY['REIT']::varchar(16)[], 'MONEY', false)
+   ARRAY['REIT']::varchar(16)[], 'MONEY', false),
+  -- Market measures (003, FR-023). They describe daily measures computed from prices, not facts:
+  -- no financial_facts row uses these keys.
+  ('latest_close', 'Latest close', 'MARKET', 1,
+   'The last closing price of the primary share class, as traded, with its date',
+   'The last closing price of the primary share class, as traded, with its date. On a past "as known on" date, the close of the last trading day up to that date',
+   'Market capitalisation; drawdown; the price in every valuation multiple (007)',
+   ARRAY['GENERAL', 'BANK', 'INSURANCE', 'REIT']::varchar(16)[], 'PRICE', false),
+  ('high_52w', '52-week high', 'MARKET', 2,
+   'The highest close in the last 52 weeks, adjusted for splits, with its date',
+   'The highest close in the last 52 weeks (364 calendar days), adjusted for splits so a split never looks like a fall. For a company listed less than a year, the highest close since listing, marked "since listing"',
+   'Drawdown',
+   ARRAY['GENERAL', 'BANK', 'INSURANCE', 'REIT']::varchar(16)[], 'PRICE', false),
+  ('drawdown', 'Drawdown from the 52-week high', 'MARKET', 3,
+   'Shows how far the price fell from a recent peak, not whether the stock is cheap',
+   'Shows how far the price fell from a recent peak, not whether the stock is cheap: latest close ÷ 52-week high − 1, so −35% means 35% below the high. A stock far below a bubble peak can still be expensive; whether it is cheap is the valuation''s question (007). Spin-offs and special dividends are not adjusted for and can overstate the fall',
+   'Where to look in the opportunity scan (006): a fall of 20–25% or more marks a candidate for a closer look, never a reason to buy on its own',
+   ARRAY['GENERAL', 'BANK', 'INSURANCE', 'REIT']::varchar(16)[], 'RATIO', false),
+  ('market_cap', 'Market capitalisation', 'MARKET', 4,
+   'What the stock market values all the company''s shares at: price × shares, across every share class',
+   'What the stock market values all the company''s shares at: each class''s shares outstanding (from the latest filing) × its close, added up across every class, including unlisted ones valued through the classes they convert into. Marked "partial" when a class could not be counted',
+   'Universe size rule from 003 (admit at US$2B, drop after 12 months below US$1B); enterprise value; valuation multiples (007); Altman Z (004)',
+   ARRAY['GENERAL', 'BANK', 'INSURANCE', 'REIT']::varchar(16)[], 'MONEY', false),
+  ('enterprise_value', 'Enterprise value', 'MARKET', 5,
+   'What buying the whole business would cost: market cap plus debt, minus cash',
+   'What buying the whole business would cost: market capitalisation + total debt − cash, using the latest annual figures filed by the price date. Excludes operating leases, preferred equity and minority interests. Not meaningful for banks and insurers, whose debt and cash are part of how they operate',
+   'EV / EBIT and EV / FCF multiples in the valuation model (007)',
+   ARRAY['GENERAL', 'BANK', 'INSURANCE', 'REIT']::varchar(16)[], 'MONEY', false),
+  ('adtv', 'Typical daily traded value', 'MARKET', 6,
+   'How much of the stock trades on a typical day: the median of close × volume over 63 trading days',
+   'How much of the stock trades on a typical day: the median of close × volume over the last 63 trading days (about 3 months), in USD. A median, so a single huge day (an index rebalance, a block trade) does not inflate it. Shown once at least 21 trading days exist',
+   'Universe liquidity rule from 003 (admit at US$10M, drop after 3 months below); which share class is primary (the most traded)',
+   ARRAY['GENERAL', 'BANK', 'INSURANCE', 'REIT']::varchar(16)[], 'MONEY', false),
+  ('split_adjustment', 'Split adjustment', 'MARKET', 7,
+   'Past prices and share counts put on today''s share basis, so a split never looks like a crash',
+   'Past prices and share counts put on today''s share basis: each split (e.g. 4-for-1) divides earlier prices and multiplies earlier share counts by its ratio. Stored values stay as traded or as filed; the adjustment is applied on display, and "As traded" shows the original numbers',
+   'Charts, the 52-week high and drawdown; share count trends (004) and per-share values',
+   ARRAY['GENERAL', 'BANK', 'INSURANCE', 'REIT']::varchar(16)[], 'RATIO', false)
 ON CONFLICT (key) DO UPDATE SET
   name = EXCLUDED.name,
   statement_group = EXCLUDED.statement_group,

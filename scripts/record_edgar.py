@@ -5,8 +5,8 @@ shell; it is sent to the SEC and never written anywhere. Uses the worker's own c
 same 8 requests/second limit and retries apply.
 
     cd hl-invest-worker
-    SEC_USER_AGENT="HL Invest you@example.com" uv run python -m scripts.record_edgar
-    SEC_USER_AGENT="..." uv run python -m scripts.record_edgar --report-exclusions
+    SEC_USER_AGENT="HL Invest you@example.com" make record-edgar
+    SEC_USER_AGENT="..." make record-edgar ARGS=--report-exclusions
 
 Writes tests/fixtures/edgar/{tickers,frames,submissions,companyfacts}/ trimmed to the fixture
 companies and to the concepts in rules/fact-rules.yaml. `--report-exclusions` writes nothing:

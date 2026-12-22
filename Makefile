@@ -1,5 +1,5 @@
 # Every target goes through `uv run`: the project's .venv and the locked versions, never the PATH's.
-.PHONY: install check lint format typecheck test test-unit run sync-schema hooks image
+.PHONY: install check lint format typecheck test test-unit run sync-schema hooks image record-eodhd record-edgar
 
 # src/ is the import root: config, error, model, repository, runner and service are top-level packages.
 export PYTHONPATH := src
@@ -32,6 +32,12 @@ test-unit:          ## no Docker, no network
 
 run:                ## run one job against the database in .env: make run JOB=heartbeat
 	cd src && set -a && { [ ! -f ../.env ] || . ../.env; } && set +a && uv run python -m main run $(JOB)
+
+record-eodhd:       ## operator only: re-record tests/fixtures/eodhd (~960 calls; EODHD_API_TOKEN exported): make record-eodhd ARGS="--latest 2026-12-18"
+	EODHD_MODE=live uv run python -m scripts.record_eodhd $(ARGS)
+
+record-edgar:       ## operator only: re-record tests/fixtures/edgar (SEC_USER_AGENT exported)
+	uv run python -m scripts.record_edgar $(ARGS)
 
 sync-schema:        ## copy the backend's Flyway migrations into schema/migrations
 	rm -f schema/migrations/*.sql

@@ -98,8 +98,11 @@ Tests never call the SEC. To refresh the recorded responses (about 1,500 request
 run in your own shell with your own contact:
 
 ```sh
-SEC_USER_AGENT="HL Invest <your email>" PYTHONPATH=src uv run python -m scripts.record_edgar
-SEC_USER_AGENT="HL Invest <your email>" PYTHONPATH=src uv run python -m scripts.record_edgar --report-exclusions
+SEC_USER_AGENT="HL Invest <your email>" make record-edgar
+SEC_USER_AGENT="HL Invest <your email>" make record-edgar ARGS=--report-exclusions
+
+# EODHD (~960 of the 10,000 daily calls); export the key first: read -rs EODHD_API_TOKEN && export EODHD_API_TOKEN
+make record-eodhd
 ```
 
 The first rewrites `tests/fixtures/edgar/`, keeping only what the worker reads, and prints the

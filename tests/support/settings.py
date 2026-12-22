@@ -5,6 +5,8 @@ from pydantic import SecretStr
 from config.app import AppSettings
 from config.database import DatabaseSettings
 from config.edgar import EdgarSettings
+from config.eodhd import EodhdSettings
+from config.fx import FxSettings
 from config.logging import LoggingSettings
 from config.settings import Settings
 
@@ -32,4 +34,6 @@ def make_settings(  # noqa: PLR0917
         ),
         logging=LoggingSettings(level="INFO"),
         edgar=EdgarSettings(edgar_mode="replay"),
+        eodhd=EodhdSettings(eodhd_mode="replay"),
+        fx=FxSettings(fx_mode="replay"),
     )

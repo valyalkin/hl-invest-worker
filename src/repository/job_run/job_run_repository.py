@@ -9,7 +9,7 @@ from uuid import UUID, uuid4
 from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from model.domain.job_run import JobRun, JobRunStatus, RunCounts
+from model.domain.job_run import JobRun, JobRunStatus, OutcomeDetail, RunCounts
 from repository.database.errors import translate_connection_errors
 from repository.job_run.job_run_entity import JobRunEntity
 
@@ -65,6 +65,8 @@ class JobRunRepository:
             records_rejected=counts.rejected,
             records_written=counts.written,
             failure_reason=None,
+            provider_calls=counts.provider_calls,
+            outcome_detail=None if counts.outcome_detail is None else counts.outcome_detail.value,
         )
 
     async def fail(self, run_id: UUID, reason: str) -> JobRun:
@@ -75,7 +77,7 @@ class JobRunRepository:
         run_id: UUID,
         status: JobRunStatus,
         failure_reason: str | None,
-        **counts: int,
+        **counts: int | str | None,
     ) -> JobRun:
         async with translate_connection_errors():
             result = await self._session.execute(
@@ -111,6 +113,10 @@ def _to_model(entity: JobRunEntity) -> JobRun:
             fetched=entity.records_fetched,
             rejected=entity.records_rejected,
             written=entity.records_written,
+            provider_calls=entity.provider_calls,
+            outcome_detail=None
+            if entity.outcome_detail is None
+            else OutcomeDetail(entity.outcome_detail),
         ),
         failure_reason=entity.failure_reason,
         worker_version=entity.worker_version,
