@@ -8,7 +8,12 @@ import pytest
 from client.edgar.payloads import FilingIndex
 from model.domain.fact import Filing
 from model.rules.fact_rules import ClassFactRules
-from service.fundamentals.class_facts import filings_to_read, needs_class_facts, read_class_facts
+from service.fundamentals.class_facts import (
+    filings_to_read,
+    listing_ticker,
+    needs_class_facts,
+    read_class_facts,
+)
 from tests.unit.service.fundamentals.test_xbrl_instance import ALPHABET_LIKE
 
 CIK = 1652044
@@ -88,3 +93,11 @@ async def test_a_missing_or_unreadable_instance_is_counted_and_skipped() -> None
     result = await read_class_facts(archive, CIK, [filing("none"), filing("bad"), filing("good")])
     assert (result.filings_read, result.filings_without_instance) == (1, 2)
     assert {c.accession for c in result.counts} == {"good"}
+
+
+@pytest.mark.parametrize(
+    ("symbol", "ticker"),
+    [("BRK.A", "BRK-A"), ("brk.b", "BRK-B"), ("GOOGL", "GOOGL"), ("BF/B", "BF-B"), (None, None)],
+)
+def test_a_cover_page_symbol_takes_the_listing_form(symbol: str | None, ticker: str | None) -> None:
+    assert listing_ticker(symbol) == ticker

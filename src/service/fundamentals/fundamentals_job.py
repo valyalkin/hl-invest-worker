@@ -184,10 +184,14 @@ class FundamentalsJob:
     ) -> ClassFactsRead | None:
         """None when the company needs no per-class counts or the step is off."""
         rules = self._rules.class_facts
-        has_total = any(o.fact_key == SHARES_OUTSTANDING for o in observations)
-        if rules is None or not needs_class_facts(
-            live_listings=target.live_listings, has_total_shares=has_total
-        ):
+        if rules is None:
+            return None
+        # A total count only from before class tagging began (Visa's 2009 cover) does not count.
+        has_total = any(
+            o.fact_key == SHARES_OUTSTANDING and o.filed_on.year >= rules.multi_class_since_year
+            for o in observations
+        )
+        if not needs_class_facts(live_listings=target.live_listings, has_total_shares=has_total):
             return None
         async with self._unit_of_work() as uow:
             already = await uow.class_shares.read_accessions(target.company_id)

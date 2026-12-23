@@ -3,6 +3,7 @@
 import tracemalloc
 from datetime import date
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 
@@ -131,3 +132,60 @@ def test_a_thirty_megabyte_instance_stays_under_one_hundred_megabytes() -> None:
 
     assert len(facts) == 3
     assert peak < 100_000_000
+
+
+# Recorded cover pages (T068): the latest 10-K of Alphabet and Berkshire, and Visa's.
+INSTANCES = Path(__file__).resolve().parents[3] / "fixtures" / "edgar" / "instances"
+
+
+def recorded(cik: int) -> list[ClassFact]:
+    [document] = (INSTANCES / str(cik)).rglob("*.xml")
+    return [f for f in class_facts(document.read_bytes()) if f.shares is not None]
+
+
+def test_alphabet_recorded_10k_has_two_listed_classes_and_unlisted_class_b() -> None:
+    assert recorded(1652044) == [
+        ClassFact(
+            "goog:CapitalClassCMember", Decimal(5_438_000_000), date(2026, 1, 28), "GOOG", "NASDAQ"
+        ),
+        ClassFact(
+            "us-gaap:CommonClassAMember",
+            Decimal(5_822_000_000),
+            date(2026, 1, 28),
+            "GOOGL",
+            "NASDAQ",
+        ),
+        ClassFact(
+            "us-gaap:CommonClassBMember", Decimal(837_000_000), date(2026, 1, 28), None, None
+        ),
+    ]
+
+
+def test_berkshire_recorded_10k_names_its_classes_with_a_dot() -> None:
+    assert recorded(1067983) == [
+        ClassFact(
+            "us-gaap:CommonClassAMember", Decimal(511_820), date(2026, 1, 31), "BRK.A", "NYSE"
+        ),
+        ClassFact(
+            "us-gaap:CommonClassBMember", Decimal(1_389_605_139), date(2026, 1, 31), "BRK.B", "NYSE"
+        ),
+    ]
+
+
+def test_listed_notes_carry_a_symbol_but_no_shares_and_are_not_classes() -> None:
+    every = class_facts(next((INSTANCES / "1067983").rglob("*.xml")).read_bytes())
+    notes = [f for f in every if "Notes" in (f.member or "")]
+    assert len(notes) == 8
+    assert all(f.shares is None and f.trading_symbol for f in notes)
+
+
+def test_visa_recorded_filing_has_class_a_listed_and_four_unlisted_classes() -> None:
+    facts = recorded(1403161)
+    assert [(f.member, f.trading_symbol) for f in facts] == [
+        ("us-gaap:CommonClassAMember", "V"),
+        ("us-gaap:CommonClassCMember", None),
+        ("v:CommonClassB1Member", None),
+        ("v:CommonClassB2Member", None),
+        ("v:CommonClassB3Member", None),
+    ]
+    assert {f.as_of for f in facts} == {date(2026, 10, 29)}

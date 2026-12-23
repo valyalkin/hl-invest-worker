@@ -35,6 +35,14 @@ class ClassFactsRead:
     filings_without_instance: int
 
 
+def listing_ticker(trading_symbol: str | None) -> str | None:
+    """A cover-page symbol in the listings' form: Berkshire files `BRK.A`, the SEC tickers file
+    and EODHD list `BRK-A`."""
+    if trading_symbol is None:
+        return None
+    return trading_symbol.strip().upper().replace(".", "-").replace("/", "-") or None
+
+
 def needs_class_facts(*, live_listings: int, has_total_shares: bool) -> bool:
     return live_listings > 1 or not has_total_shares
 
@@ -84,7 +92,7 @@ async def read_class_facts(
                 accession=accession,
                 filed_on=filing.filed_on,
                 member=fact.member,
-                trading_symbol=fact.trading_symbol,
+                trading_symbol=listing_ticker(fact.trading_symbol),
                 shares=int(fact.shares),
                 as_of=fact.as_of,
             )
