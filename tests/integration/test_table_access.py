@@ -10,6 +10,7 @@ from sqlalchemy.engine import Connection, ExecutionContext
 from config.settings import Settings
 from runner import cli
 from runner.dependencies import Dependencies, build
+from tests.integration.test_fx_run import fx_job
 from tests.support.fundamentals import fundamentals_job, run_fundamentals, seed_company
 from tests.support.prices import forget_trading_day, prices_job, run_prices, seed_listing
 from tests.support.universe import run_job, universe_job
@@ -231,3 +232,31 @@ async def test_prices_daily_writes_only_its_tables_and_updates_bars_only_with_a_
     assert not [
         s for s in statements if append_only.match(s) and "DELETE FROM trading_days" not in s
     ]
+
+
+async def test_fx_daily_writes_only_fx_rates_and_never_rewrites_one(settings: Settings) -> None:
+    statements: list[str] = []
+
+    def capture(
+        _conn: Connection,
+        _cursor: object,
+        statement: str,
+        _parameters: object,
+        _context: ExecutionContext | None,
+        _executemany: bool,  # noqa: FBT001 - SQLAlchemy's event signature
+    ) -> None:
+        statements.append(statement)
+
+    dependencies = build(settings)
+    try:
+        event.listen(dependencies.database.engine.sync_engine, "before_cursor_execute", capture)
+        await run_job(dependencies, fx_job(dependencies), "fx-daily")
+    finally:
+        await dependencies.close()
+
+    tables = {m.lower() for s in statements for m in TABLE.findall(s)}
+    written = {m.lower() for s in statements if WRITE.match(s) for m in TABLE.findall(s)}
+    assert tables <= {"fx_rates", "job_runs", "jobs"}, tables
+    assert written <= {"fx_rates", "job_runs"}, written
+    rewrites = re.compile(r"^\s*(UPDATE|DELETE)\s+(FROM\s+)?fx_rates", re.I)
+    assert not [s for s in statements if rewrites.match(s)]

@@ -1,5 +1,5 @@
 # Every target goes through `uv run`: the project's .venv and the locked versions, never the PATH's.
-.PHONY: install check lint format typecheck test test-unit run sync-schema hooks image record-eodhd record-edgar class-conversions
+.PHONY: install check lint format typecheck test test-unit run sync-schema hooks image record-eodhd record-edgar record-frankfurter class-conversions
 
 # src/ is the import root: config, error, model, repository, runner and service are top-level packages.
 export PYTHONPATH := src
@@ -35,6 +35,9 @@ run:                ## run one job against the database in .env: make run JOB=he
 
 record-eodhd:       ## operator only: re-record tests/fixtures/eodhd (~960 calls; EODHD_API_TOKEN exported): make record-eodhd ARGS="--latest 2026-12-18"
 	EODHD_MODE=live uv run python -m scripts.record_eodhd $(ARGS)
+
+record-frankfurter: ## re-record tests/fixtures/frankfurter (one public request, no key): make record-frankfurter ARGS="--to 2026-12-18"
+	uv run python -m scripts.record_frankfurter $(ARGS)
 
 record-edgar:       ## operator only: re-record tests/fixtures/edgar (SEC_USER_AGENT exported)
 	uv run python -m scripts.record_edgar $(ARGS)

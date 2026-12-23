@@ -52,7 +52,9 @@ def engine(database: Database) -> AsyncEngine:
 @pytest.fixture(autouse=True)
 async def clean_runs(engine: AsyncEngine) -> None:
     async with engine.begin() as connection:
-        await connection.execute(text("TRUNCATE job_runs, companies, trading_days CASCADE"))
+        await connection.execute(
+            text("TRUNCATE job_runs, companies, trading_days, fx_rates CASCADE")
+        )
 
 
 @pytest.fixture

@@ -7,6 +7,7 @@ from repository.company.company_repository import CompanyRepository
 from repository.corporate_action.corporate_action_repository import CorporateActionRepository
 from repository.coverage.coverage_repository import CoverageRepository
 from repository.fact.fact_repository import FactRepository
+from repository.fx.fx_rate_repository import FxRateRepository
 from repository.job.job_repository import JobRepository
 from repository.job_run.job_run_repository import JobRunRepository
 from repository.listing.listing_repository import ListingRepository
@@ -39,6 +40,7 @@ class UnitOfWork:
         self.price_bars = PriceBarRepository(session)
         self.corporate_actions = CorporateActionRepository(session)
         self.trading_days = TradingDayRepository(session)
+        self.fx_rates = FxRateRepository(session)
         self.measures = MeasuresRepository(session)
         # 003 US2
         self.class_shares = ClassShareRepository(session)
