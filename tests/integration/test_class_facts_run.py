@@ -58,7 +58,8 @@ async def test_each_class_gets_its_count_and_the_company_is_marked_loaded(
     assert not [m for m in await counts(engine, BERKSHIRE) if "Notes" in m]
     # Visa: one listing, and no total shares outstanding since 2019 (only a 2009 cover), so its
     # classes are read too.
-    assert set(await counts(engine, VISA)) == {
+    # (Older 10-Ks since 2019 also name classes Visa has since retired.)
+    assert set(await counts(engine, VISA)) >= {
         "us-gaap:CommonClassAMember",
         "us-gaap:CommonClassCMember",
         "v:CommonClassB1Member",
@@ -92,4 +93,38 @@ async def test_a_second_run_inserts_nothing(
 
     assert again is RunOutcome.SUCCEEDED
     [after] = await rows(engine, "SELECT count(*) AS n FROM class_share_counts")
+    assert after["n"] == before["n"]
+
+
+async def test_visa_gets_ten_years_of_class_a_diluted_shares(
+    dependencies: Dependencies, engine: AsyncEngine
+) -> None:
+    assert await load(dependencies) is RunOutcome.SUCCEEDED
+
+    years = await rows(
+        engine,
+        "SELECT DISTINCT f.fiscal_year FROM financial_facts f JOIN companies c"
+        " ON c.id = f.company_id WHERE c.cik = :cik AND f.fact_key = 'diluted_shares'"
+        " AND f.share_class_basis = 'Class A equivalents' AND NOT f.is_fallback",
+        cik=VISA,
+    )
+    assert len(years) >= 10  # SC-004
+    # Berkshire's FY2010-2013 come from the instances; its share facts are on a class A basis.
+    berkshire = await rows(
+        engine,
+        "SELECT f.fiscal_year FROM financial_facts f JOIN companies c ON c.id = f.company_id"
+        " WHERE c.cik = :cik AND f.fact_key = 'diluted_shares' AND f.share_class_basis IS NOT NULL",
+        cik=BERKSHIRE,
+    )
+    assert {r["fiscal_year"] for r in berkshire} == {2010, 2011, 2012, 2013}
+    [basis] = await rows(
+        engine, "SELECT share_class_basis FROM companies WHERE cik = :cik", cik=BERKSHIRE
+    )
+    assert basis["share_class_basis"] == "us-gaap:CommonClassAMember"
+
+    [before] = await rows(engine, "SELECT count(*) AS n FROM financial_facts")
+    assert await run_fundamentals(dependencies, fundamentals_job(dependencies)) is (
+        RunOutcome.SUCCEEDED
+    )
+    [after] = await rows(engine, "SELECT count(*) AS n FROM financial_facts")
     assert after["n"] == before["n"]

@@ -32,13 +32,16 @@ from repository.database.unit_of_work import UnitOfWork
 from service.fundamentals.class_facts import (
     ClassFactsRead,
     filings_to_read,
+    merge_per_class,
     needs_class_facts,
     read_class_facts,
+    read_per_class_diluted,
 )
 from service.fundamentals.coverage import compute_coverage
 from service.fundamentals.fact_mapper import map_company
 from service.fundamentals.gaps import find_gaps
 from service.fundamentals.history import new_rows
+from service.fundamentals.periods import Calendar
 from service.job_run.task_group import run_all
 
 log = logging.getLogger(__name__)
@@ -70,6 +73,7 @@ class _Tally:
     inserted: int = 0
     class_counts: int = 0
     instances_missing: int = 0
+    per_class_rejected: int = 0
     changes: Counter[ChangeKind] = field(default_factory=Counter)
     gaps: Counter[GapReason] = field(default_factory=Counter)
 
@@ -144,6 +148,7 @@ class FundamentalsJob:
                     "gapsFailedCheck": tally.gaps[GapReason.FAILED_CHECK],
                     "classCountsInserted": tally.class_counts,
                     "instancesMissing": tally.instances_missing,
+                    "perClassRejected": tally.per_class_rejected,
                     "rulesVersion": self.rule_set_version,
                 }
             },
@@ -153,17 +158,48 @@ class FundamentalsJob:
     async def _load(self, target: FactsTarget, facts: CompanyFacts, tally: _Tally) -> None:
         """Maps in memory, then writes the company in one transaction."""
         mapping = map_company(facts, self._rules)
+        per_class = self._rules.per_class_rule(target.cik)
+        if per_class is not None:
+            calendar = Calendar.of(facts, self._rules)
+            read = await read_per_class_diluted(
+                self._edgar, target.cik, mapping.filings.values(), per_class, calendar.duration
+            )
+            tally.per_class_rejected += read.rejected
+            merged = merge_per_class(
+                mapping.series.get(per_class.fact, []), read.observations, per_class.fact
+            )
+            mapping.series[per_class.fact] = sorted(
+                merged, key=lambda o: (o.period.end, o.filed_on, o.accession_number)
+            )
         gaps = find_gaps(mapping, self._rules, target.scorecard)
         coverage = compute_coverage(mapping, gaps, self._rules, target.scorecard)
         observations = [o for series in mapping.series.values() for o in series]
         classes = await self._class_facts(target, mapping.filings.values(), observations)
         async with self._unit_of_work() as uow:
             stored = await uow.facts.stored_values(target.company_id)
+            if per_class is not None:
+                # In the years per-class values cover, they are compared only with per-class rows:
+                # a stored estimate from the same 10-K would otherwise hide them (R-211).
+                covered = {
+                    o.period
+                    for o in mapping.series.get(per_class.fact, [])
+                    if o.share_class_basis is not None
+                }
+                stored = [
+                    v
+                    for v in stored
+                    if v.fact_key != per_class.fact
+                    or v.share_class_basis is not None
+                    or v.period not in covered
+                ]
             rows = new_rows(observations, stored, self._rules)
             await uow.facts.insert_filings(target.company_id, mapping.filings.values())
             inserted = await uow.facts.insert_facts(target.company_id, rows, self.rule_set_version)
             await uow.facts.replace_gaps(target.company_id, gaps, self.rule_set_version)
             await uow.coverage.upsert(target.company_id, coverage, self.rule_set_version)
+            await uow.companies.set_share_class_basis(
+                target.company_id, self._rules.basis_member(target.cik)
+            )
             await uow.companies.mark_facts_loaded(
                 target.company_id, target.latest_annual_accession, self.rule_set_version
             )

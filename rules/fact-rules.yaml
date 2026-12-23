@@ -358,3 +358,27 @@ optional_facts: [stock_based_compensation, short_term_borrowings, goodwill, inta
 # share classes from 2019 filings on; earlier days of such companies get a partial market cap.
 class_facts:
   multi_class_since_year: 2019
+
+# 003 R-211 (T091): diluted shares of companies that report them per class only, from every 10-K
+# instance (`years`: fiscal years). Names confirmed on the recorded instances (2026-12-23):
+# Visa tags class A diluted shares with us-gaap:CommonClassAMember, every year since FY2009.
+# Berkshire tags its average class A equivalent shares without any class member; its FY2011
+# 10-K reports them a million times too large, which the cover-page check rejects.
+per_class_diluted:
+  - cik: 1403161
+    name: Visa
+    fact: diluted_shares
+    member: "us-gaap:CommonClassAMember"
+    concept: "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding"
+    basis: "Class A equivalents"
+  - cik: 1067983
+    name: Berkshire
+    fact: diluted_shares
+    concept: "us-gaap:WeightedAverageNumberOfSharesOutstandingBasic"
+    years: [2009, 2013]
+    basis: "Class A equivalents"
+    note: "No dilutive securities; average class A equivalent shares, no class member"
+# The class whose splits apply to share facts when it is not the primary listing's (R-212).
+share_class_basis:
+  - cik: 1067983
+    member: "us-gaap:CommonClassAMember"

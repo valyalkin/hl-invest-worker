@@ -90,6 +90,15 @@ DEI_ELEMENT = re.compile(
     re.S,
 )
 ROOT = re.compile(rb"<(?:[\w-]+:)?xbrl\b[^>]*>", re.S)
+# 003 US3: per-class weighted-average shares and class conversion rates (any namespace, any
+# dimension). A self-closing (nil) element never matches.
+DILUTED_ELEMENT = re.compile(
+    rb"<(?P<p>[\w-]+):(?P<name>WeightedAverageNumberOf\w*|\w*ConversionRate\w*|\w*AsConverted\w*)"
+    rb"\b[^>]*?\bcontextRef=\"(?P<ctx>[^\"]+)\"[^>]*?(?<!/)>[^<]*</(?P=p):(?P=name)>",
+    re.S,
+)
+# Every 10-K of Visa; Berkshire's for fiscal 2009-2013 (fact-rules per_class_diluted).
+DILUTED_FILERS = {1403161: None, 1067983: (2010, 2014)}
 LISTED_EXCHANGES = {"NYSE", "Nasdaq"}
 BELOW_THRESHOLD_RANGE = (Decimal(300_000_000), Decimal(900_000_000))
 
@@ -231,13 +240,16 @@ async def record(client: EdgarClient, today: date) -> None:
         print(f"Not in the tickers file: {missing}")
 
 
-def trim_instance(document: bytes) -> bytes:
-    """The root tag with every namespace declaration, the cover-page dei facts and only the
-    contexts they reference. The full document when its shape is not recognised."""
+def trim_instance(document: bytes, *, diluted: bool = False) -> bytes:
+    """The root tag with every namespace declaration, the cover-page dei facts (and with
+    [diluted] the weighted-average share and conversion facts) and only the contexts they
+    reference. The full document when its shape is not recognised."""
     root = ROOT.search(document)
     if root is None:
         return document
     facts = list(DEI_ELEMENT.finditer(document))
+    if diluted:
+        facts += list(DILUTED_ELEMENT.finditer(document))
     wanted = {match["ctx"] for match in facts}
     contexts = [m.group(0) for m in CONTEXT.finditer(document) if m["id"] in wanted]
     if not facts or len(contexts) != len(wanted):
@@ -398,9 +410,55 @@ async def record_003(client: EdgarClient) -> None:
     await record_instances(client, {row.ticker: row.cik for row in rows}, from_fixtures=True)
 
 
+def recorded_annual_filings(cik: int) -> list[tuple[str, str]]:
+    """(accession, filed) of every 10-K in the recorded companyfacts fixture, oldest first, so the
+    instances match the filings the tests already know."""
+    raw = json.loads((FIXTURES / "companyfacts" / f"CIK{cik:010d}.json").read_text())
+    found: dict[str, str] = {}
+    for concepts in raw.get("facts", {}).values():
+        for concept in concepts.values():
+            for rows in concept.get("units", {}).values():
+                for row in rows:
+                    if row.get("form") in {"10-K", "10-K/A"}:
+                        found.setdefault(row["accn"], row["filed"])
+    return sorted(found.items(), key=lambda item: (item[1], item[0]))
+
+
+async def record_003_diluted(client: EdgarClient) -> None:
+    """Only what 003 US3 adds: the 10-K instances of the per-class diluted filers, trimmed to the
+    cover page, weighted-average shares and conversion rates. Other fixtures stay untouched."""
+    for cik, years in DILUTED_FILERS.items():
+        for accession, filed in recorded_annual_filings(cik):
+            if years is not None and not years[0] <= int(filed[:4]) <= years[1]:
+                continue
+            folder = FIXTURES / "instances" / str(cik) / accession.replace("-", "")
+            index_raw = await raw_json(client, filing_index_url(cik, accession), "archives", cik)
+            if not isinstance(index_raw, dict):
+                print(f"Instance: {cik} {accession} has no index.json")
+                continue
+            index = FilingIndex.model_validate(index_raw)
+            name = index.instance_name()
+            document = await client.filing_document(cik, accession, name) if name else None
+            if name is None or document is None:
+                print(f"Instance: {cik} {accession}: no XBRL instance")
+                continue
+            trimmed = trim_instance(document, diluted=True)
+            write(folder / "index.json", index_raw)
+            (folder / name).write_bytes(trimmed)
+            print(
+                f"Instance: {cik} {accession} {name}: {len(document):,} bytes,"
+                f" kept {len(trimmed):,} (filed {filed})"
+            )
+
+
 async def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--report-exclusions", action="store_true")
+    parser.add_argument(
+        "--only-003-diluted",
+        action="store_true",
+        help="record only the per-class diluted filers' 10-K instances (003 US3)",
+    )
     parser.add_argument(
         "--only-003",
         action="store_true",
@@ -419,6 +477,8 @@ async def main(argv: list[str]) -> int:
     try:
         if args.report_exclusions:
             await report_exclusions(client, date.today())  # noqa: DTZ011 - the operator's date
+        elif args.only_003_diluted:
+            await record_003_diluted(client)
         elif args.only_003:
             await record_003(client)
         else:

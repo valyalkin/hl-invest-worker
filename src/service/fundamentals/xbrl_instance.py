@@ -32,6 +32,17 @@ WANTED = frozenset({SHARES, SYMBOL, EXCHANGE})
 class _Context:
     member: str | None  # e.g. us-gaap:CommonClassAMember, as written in the document
     on: date | None  # instant, or the end of a duration
+    start: date | None = None  # durations only
+    dimensions: int = 0  # explicit members of any axis
+
+
+@dataclass(frozen=True)
+class DurationValue:
+    """One value of a duration concept for one class (003 R-211, per-class diluted shares)."""
+
+    start: date
+    end: date
+    value: Decimal
 
 
 @dataclass(frozen=True)
@@ -53,20 +64,25 @@ def _local(tag: str) -> str:
 
 def _context(element: Element) -> _Context:
     member = None
+    dimensions = 0
     for explicit in element.iter(f"{XBRLDI}explicitMember"):
+        dimensions += 1
         if _local(explicit.get("dimension", "")) == CLASS_AXIS or explicit.get(
             "dimension", ""
         ).endswith(f":{CLASS_AXIS}"):
             member = (explicit.text or "").strip() or None
     period = element.find(f"{XBRLI}period")
-    on = None
+    on = start = None
     if period is not None:
+        begin = period.find(f"{XBRLI}startDate")
+        if begin is not None and begin.text:
+            start = date.fromisoformat(begin.text.strip()[:10])
         node = period.find(f"{XBRLI}instant")
         if node is None:
             node = period.find(f"{XBRLI}endDate")
         if node is not None and node.text:
             on = date.fromisoformat(node.text.strip()[:10])
-    return _Context(member=member, on=on)
+    return _Context(member=member, on=on, start=start, dimensions=dimensions)
 
 
 def _events(document: bytes) -> Iterator[tuple[str, Element]]:
@@ -131,3 +147,46 @@ def _merge(raw: list[tuple[str, str, str]], contexts: dict[str, _Context]) -> li
         )
         for member in members
     ]
+
+
+def class_durations(document: bytes, concept: str, member: str | None) -> list[DurationValue]:
+    """Every value of [concept] (by local name, any namespace) over a duration whose only
+    dimension is the class [member]; with [member] None, the values with no dimension at all.
+    One per (start, end): the first in document order."""
+    contexts: dict[str, _Context] = {}
+    raw: list[tuple[str, str]] = []  # (context id, text)
+    depth = 0
+    root: Element | None = None
+    for event, element in _events(document):
+        if event == "start":
+            if root is None:
+                root = element
+            depth += 1
+            continue
+        depth -= 1
+        if element.tag == f"{XBRLI}context":
+            contexts[element.get("id", "")] = _context(element)
+        elif _local(element.tag) == concept and element.get("contextRef"):
+            raw.append((element.get("contextRef", ""), (element.text or "").strip()))
+        if depth == 1 and root is not None:
+            root.clear()
+    found: dict[tuple[date, date], DurationValue] = {}
+    for context_id, text in raw:
+        context = contexts.get(context_id)
+        if context is None or context.start is None or context.on is None:
+            continue
+        wanted = (
+            context.dimensions == 0
+            if member is None
+            else (context.dimensions == 1 and context.member == member)
+        )
+        if not wanted:
+            continue
+        try:
+            value = Decimal(text)
+        except InvalidOperation:
+            continue
+        found.setdefault(
+            (context.start, context.on), DurationValue(context.start, context.on, value)
+        )
+    return sorted(found.values(), key=lambda v: (v.end, v.start))

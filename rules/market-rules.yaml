@@ -1,6 +1,6 @@
 # How prices become measures (003 contracts/rule-files.md, research R-203, R-207..R-210, R-215).
 # Every content change needs a version bump and a new rules/VERSIONS.lock line.
-version: 1.0.0
+version: "1.1.0"
 # History loaded per listing on first load (FR-002); confirmed available on the operator's plan
 # (Phase 0 check 2026-12-21: KO, AAPL, JPM from 2007-01-03).
 history_start: "2007-01-01"
@@ -33,11 +33,78 @@ checks:
   - { name: volume_non_negative }
   # After split adjustment.
   - { name: max_daily_move, limit: "0.5" }
-# Unlisted class -> listed class, for market capitalisation (R-210). Visa's class B-1 and C
-# ratios are added from its latest 10-K (task T081), never guessed.
+# Unlisted class -> listed class, for market capitalisation (R-210). Visa's rates (1.1.0, task
+# T081) come from each 10-K since FY2019 (the first per-class counts read), valid from the day
+# the filing made them known. A rate unchanged from the year before is not repeated.
 class_conversions:
   - cik: 1652044
     member: "us-gaap:CommonClassBMember"
     converts_to: GOOGL
     ratio: "1"
     source: "Alphabet 10-K: each class B share converts to one class A share"
+  - cik: 1403161
+    member: "us-gaap:CommonClassBMember"
+    converts_to: V
+    ratio: "1.6228"
+    valid_from: 2019-11-14
+    source: "Visa FY2019 10-K 0001403161-19-000050, us-gaap:CommonStockConversionRate as of fiscal year end; valid from its filing date"
+  - cik: 1403161
+    member: "us-gaap:CommonClassBMember"
+    converts_to: V
+    ratio: "1.6059"
+    valid_from: 2022-11-16
+    source: "Visa FY2022 10-K 0001403161-22-000081, us-gaap:CommonStockConversionRate as of fiscal year end; valid from its filing date"
+  - cik: 1403161
+    member: "us-gaap:CommonClassBMember"
+    converts_to: V
+    ratio: "1.5875"
+    valid_from: 2023-11-15
+    source: "Visa FY2023 10-K 0001403161-23-000099, us-gaap:CommonStockConversionRate as of fiscal year end; valid from its filing date"
+  - cik: 1403161
+    member: "us-gaap:CommonClassCMember"
+    converts_to: V
+    ratio: "4"
+    valid_from: 2019-11-14
+    source: "Visa FY2019 10-K 0001403161-19-000050, us-gaap:CommonStockConversionRate as of fiscal year end; valid from its filing date"
+  - cik: 1403161
+    member: "v:CommonClassB1Member"
+    converts_to: V
+    ratio: "1.5653"
+    valid_from: 2024-11-13
+    source: "Visa FY2024 10-K 0001403161-24-000058, us-gaap:CommonStockConversionRate as of fiscal year end; valid from its filing date"
+  - cik: 1403161
+    member: "v:CommonClassB1Member"
+    converts_to: V
+    ratio: "1.5549"
+    valid_from: 2025-11-06
+    source: "Visa FY2025 10-K 0001403161-25-000089, us-gaap:CommonStockConversionRate as of fiscal year end; valid from its filing date"
+  - cik: 1403161
+    member: "v:CommonClassB1Member"
+    converts_to: V
+    ratio: "1.5400"
+    valid_from: 2026-11-05
+    source: "Visa FY2026 10-K 0001403161-26-000134, us-gaap:CommonStockConversionRate as of fiscal year end; valid from its filing date"
+  - cik: 1403161
+    member: "v:CommonClassB2Member"
+    converts_to: V
+    ratio: "1.5430"
+    valid_from: 2024-11-13
+    source: "Visa FY2024 10-K 0001403161-24-000058, us-gaap:CommonStockConversionRate as of fiscal year end; valid from its filing date"
+  - cik: 1403161
+    member: "v:CommonClassB2Member"
+    converts_to: V
+    ratio: "1.5223"
+    valid_from: 2025-11-06
+    source: "Visa FY2025 10-K 0001403161-25-000089, us-gaap:CommonStockConversionRate as of fiscal year end; valid from its filing date"
+  - cik: 1403161
+    member: "v:CommonClassB2Member"
+    converts_to: V
+    ratio: "1.4924"
+    valid_from: 2026-11-05
+    source: "Visa FY2026 10-K 0001403161-26-000134, us-gaap:CommonStockConversionRate as of fiscal year end; valid from its filing date"
+  - cik: 1403161
+    member: "v:CommonClassB3Member"
+    converts_to: V
+    ratio: "1.4773"
+    valid_from: 2026-11-05
+    source: "Visa FY2026 10-K 0001403161-26-000134, us-gaap:CommonStockConversionRate as of fiscal year end; valid from its filing date"

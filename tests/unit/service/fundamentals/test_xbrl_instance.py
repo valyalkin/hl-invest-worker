@@ -139,7 +139,9 @@ INSTANCES = Path(__file__).resolve().parents[3] / "fixtures" / "edgar" / "instan
 
 
 def recorded(cik: int) -> list[ClassFact]:
-    [document] = (INSTANCES / str(cik)).rglob("*.xml")
+    # The latest recorded 10-K (the folders are accession numbers, sorted by filer and year).
+    latest = max((INSTANCES / str(cik)).iterdir(), key=lambda p: (p.name[10:12], p.name))
+    [document] = latest.glob("*.xml")
     return [f for f in class_facts(document.read_bytes()) if f.shares is not None]
 
 
@@ -173,7 +175,8 @@ def test_berkshire_recorded_10k_names_its_classes_with_a_dot() -> None:
 
 
 def test_listed_notes_carry_a_symbol_but_no_shares_and_are_not_classes() -> None:
-    every = class_facts(next((INSTANCES / "1067983").rglob("*.xml")).read_bytes())
+    latest = max((INSTANCES / "1067983").iterdir(), key=lambda p: (p.name[10:12], p.name))
+    every = class_facts(next(latest.glob("*.xml")).read_bytes())
     notes = [f for f in every if "Notes" in (f.member or "")]
     assert len(notes) == 8
     assert all(f.shares is None and f.trading_symbol for f in notes)

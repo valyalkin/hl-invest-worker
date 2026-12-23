@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xbrli:xbrl xmlns:country="http://xbrl.sec.gov/country/2011-01-31" xmlns:dei="http://xbrl.sec.gov/dei/2011-01-31" xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:us-gaap="http://fasb.org/us-gaap/2011-01-31" xmlns:v="http://www.visa.com/20120930" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<xbrli:context id="D2010Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:startDate>2009-10-01</xbrli:startDate>
+      <xbrli:endDate>2010-09-30</xbrli:endDate>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="D2010Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:startDate>2009-10-01</xbrli:startDate>
+      <xbrli:endDate>2010-09-30</xbrli:endDate>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="D2010Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassCMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:startDate>2009-10-01</xbrli:startDate>
+      <xbrli:endDate>2010-09-30</xbrli:endDate>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="D2011Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:startDate>2010-10-01</xbrli:startDate>
+      <xbrli:endDate>2011-09-30</xbrli:endDate>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="D2011Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:startDate>2010-10-01</xbrli:startDate>
+      <xbrli:endDate>2011-09-30</xbrli:endDate>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="D2011Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassCMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:startDate>2010-10-01</xbrli:startDate>
+      <xbrli:endDate>2011-09-30</xbrli:endDate>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="D2012Q4YTD">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:startDate>2011-10-01</xbrli:startDate>
+      <xbrli:endDate>2012-09-30</xbrli:endDate>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="D2012Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:startDate>2011-10-01</xbrli:startDate>
+      <xbrli:endDate>2012-09-30</xbrli:endDate>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="D2012Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:startDate>2011-10-01</xbrli:startDate>
+      <xbrli:endDate>2012-09-30</xbrli:endDate>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="D2012Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassCMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:startDate>2011-10-01</xbrli:startDate>
+      <xbrli:endDate>2012-09-30</xbrli:endDate>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="I2011Q1October_us-gaap_RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis_v_DepositIntoLitigationEscrowMember_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis">v:DepositIntoLitigationEscrowMember</xbrldi:explicitMember>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:instant>2010-10-31</xbrli:instant>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="I2011Q1October_us-gaap_RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis_v_DepositIntoLitigationEscrowMember_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis">v:DepositIntoLitigationEscrowMember</xbrldi:explicitMember>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:instant>2010-10-31</xbrli:instant>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="I2011Q1PublicFloat_us-gaap_RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis_v_DepositIntoLitigationEscrowMember_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis">v:DepositIntoLitigationEscrowMember</xbrldi:explicitMember>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:instant>2011-03-31</xbrli:instant>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="I2011Q1PublicFloat_us-gaap_RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis_v_DepositIntoLitigationEscrowMember_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis">v:DepositIntoLitigationEscrowMember</xbrldi:explicitMember>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:instant>2011-03-31</xbrli:instant>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="I2012Q1_us-gaap_RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis_v_DepositIntoLitigationEscrowMember_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis">v:DepositIntoLitigationEscrowMember</xbrldi:explicitMember>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:instant>2011-12-31</xbrli:instant>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="I2012Q1_us-gaap_RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis_v_DepositIntoLitigationEscrowMember_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis">v:DepositIntoLitigationEscrowMember</xbrldi:explicitMember>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:instant>2011-12-31</xbrli:instant>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="I2012Q4Jul_us-gaap_RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis_v_DepositIntoLitigationEscrowMember_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis">v:DepositIntoLitigationEscrowMember</xbrldi:explicitMember>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:instant>2012-07-31</xbrli:instant>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="I2012Q4Jul_us-gaap_RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis_v_DepositIntoLitigationEscrowMember_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis">v:DepositIntoLitigationEscrowMember</xbrldi:explicitMember>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:instant>2012-07-31</xbrli:instant>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="I2012Q4SharesOutstanding_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:instant>2012-11-08</xbrli:instant>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="I2012Q4SharesOutstanding_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:instant>2012-11-08</xbrli:instant>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="I2012Q4SharesOutstanding_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassCMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:instant>2012-11-08</xbrli:instant>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="I2012Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:instant>2012-09-30</xbrli:instant>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="I2012Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:instant>2012-09-30</xbrli:instant>
+    </xbrli:period>
+  </xbrli:context>
+<xbrli:context id="I2012Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember">
+    <xbrli:entity>
+      <xbrli:identifier scheme="http://www.sec.gov/CIK">0001403161</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassCMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:instant>2012-09-30</xbrli:instant>
+    </xbrli:period>
+  </xbrli:context>
+<dei:DocumentPeriodEndDate contextRef="D2012Q4YTD" id="Fact-E15C6544F81BE8EADF5EBC56FB5A8DB0">2012-09-30</dei:DocumentPeriodEndDate>
+<dei:DocumentType contextRef="D2012Q4YTD" id="Fact-F69F576CB41B1520343CBC56E366ED55">10-K</dei:DocumentType>
+<dei:EntityCentralIndexKey contextRef="D2012Q4YTD" id="Fact-85AD982ADEC1220A30A71E2D3E1AD074">0001403161</dei:EntityCentralIndexKey>
+<dei:EntityCommonStockSharesOutstanding contextRef="I2012Q4SharesOutstanding_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember" decimals="INF" id="Fact-AB36CB450E1686DA322FBC5AF4C4FC7D" unitRef="shares">245513385</dei:EntityCommonStockSharesOutstanding>
+<dei:EntityCommonStockSharesOutstanding contextRef="I2012Q4SharesOutstanding_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember" decimals="INF" id="Fact-8975479C002FB6AB500ABC5AF4C9D84E" unitRef="shares">29576710</dei:EntityCommonStockSharesOutstanding>
+<dei:EntityCommonStockSharesOutstanding contextRef="I2012Q4SharesOutstanding_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember" decimals="INF" id="Fact-A6A6434CA131D795E398BC5AF4D02C38" unitRef="shares">535517788</dei:EntityCommonStockSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding contextRef="D2010Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember" decimals="-6" id="Fact-E7D0A9ABF1AF6976FB67EF019DA70041" unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding contextRef="D2010Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember" decimals="-6" id="Fact-D16EEA23F8C45C113E51EF019DA7FB8A" unitRef="shares">739000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding contextRef="D2010Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember" decimals="-6" id="Fact-02DD93849B4E04FB006CEF019DA709BD" unitRef="shares">112000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding contextRef="D2011Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember" decimals="-6" id="Fact-A2CE457A418DDAE0E884EF019DA7E95F" unitRef="shares">707000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding contextRef="D2012Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember" decimals="-6" id="Fact-CE99FA150132B5C1AF8EEF019DA72FEB" unitRef="shares">678000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding contextRef="D2011Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember" decimals="-6" id="Fact-12E40BD4825C0E2F65FEEF019DA7C64D" unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding contextRef="D2012Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember" decimals="-6" id="Fact-E0190ED5204A10431485EF019DA7AF08" unitRef="shares">41000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding contextRef="D2011Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember" decimals="-6" id="Fact-91C0DECA624E1E6E7A09EF019DA7E8CA" unitRef="shares">70000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding contextRef="D2012Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember" decimals="-6" id="Fact-EA84669EA430C131730DEF019DA72542" unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic contextRef="D2012Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember" decimals="-6" id="Fact-C71D20B081B174B323E4EF019DA76A2E" unitRef="shares">41000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic contextRef="D2011Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember" decimals="-6" id="Fact-9823B4198D73C3EAB14AEF019DA77B70" unitRef="shares">509000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic contextRef="D2011Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember" decimals="-6" id="Fact-89FCEB6D359029075BB5EF019DA7412F" unitRef="shares">70000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic contextRef="D2011Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember" decimals="-6" id="Fact-57C7DDC04AE6B82A9CF1EF019DA77D35" unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic contextRef="D2010Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember" decimals="-6" id="Fact-8045063E2CFC31495C3AEF019DA7B378" unitRef="shares">112000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic contextRef="D2012Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember" decimals="-6" id="Fact-E3156F3FEDA19295B0D1EF019DA7A73E" unitRef="shares">524000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic contextRef="D2010Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember" decimals="-6" id="Fact-0151EA3A941242377071EF019DA7156B" unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic contextRef="D2012Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember" decimals="-6" id="Fact-055E192B1F5A00AB36E8EF019DA75EBC" unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic contextRef="D2010Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember" decimals="-6" id="Fact-ED02BA7BC7D3AE558B8BEF019DA7244E" unitRef="shares">482000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<v:CommonStockConversionRate contextRef="I2012Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember" decimals="INF" id="Fact-3EFC01BAB21E41D6DA8DEF01A3824F54" unitRef="conversion_rate">0</v:CommonStockConversionRate>
+<v:CommonStockConversionRate contextRef="I2012Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember" decimals="INF" id="Fact-BC220BDA3941D27485BAEF01A3828448" unitRef="conversion_rate">0.4206</v:CommonStockConversionRate>
+<v:CommonStockConversionRate contextRef="I2012Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember" decimals="INF" id="Fact-F32928BFE96C8B84EFD4EF01A382A6CC" unitRef="conversion_rate">1</v:CommonStockConversionRate>
+<v:CommonStockConversionRate contextRef="I2011Q1October_us-gaap_RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis_v_DepositIntoLitigationEscrowMember_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember" decimals="4" id="Fact-00FBC0A4D7DAE3297BFEEF01A3A2A23A" unitRef="number">0.5102</v:CommonStockConversionRate>
+<v:CommonStockConversionRate contextRef="I2011Q1PublicFloat_us-gaap_RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis_v_DepositIntoLitigationEscrowMember_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember" decimals="4" id="Fact-E8F43A90B08D1E2D5343D57F9F944513" unitRef="number">0.4881</v:CommonStockConversionRate>
+<v:CommonStockConversionRate contextRef="I2012Q4Jul_us-gaap_RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis_v_DepositIntoLitigationEscrowMember_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember" decimals="4" id="Fact-B1339AFA6919F7345879D57AF97C825A" unitRef="number">0.4206</v:CommonStockConversionRate>
+<v:CommonStockConversionRate contextRef="I2012Q1_us-gaap_RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis_v_DepositIntoLitigationEscrowMember_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember" decimals="4" id="Fact-430D022EFB2F9AD1F122EF01A3A2F6B7" unitRef="number">0.4254</v:CommonStockConversionRate>
+<v:ScheduleOfCommonStockAsConvertedTableTextBlock contextRef="D2012Q4YTD" id="Fact-7DC855784A074BF868F7EF01A3C12434">&lt;div style="font-family:Times New Roman;font-size:10pt;"&gt;&lt;div style="line-height:120%;padding-top:12px;text-align:left;text-indent:30px;font-size:10pt;"&gt;&lt;font style="font-family:Arial;font-size:10pt;"&gt;The number of shares of each class and the number of shares of class&amp;#160;A common stock on an as-converted basis at &lt;/font&gt;&lt;font style="font-family:Arial;font-size:10pt;color:#000000;text-decoration:none;"&gt;September&amp;#160;30, 2012&lt;/font&gt;&lt;font style="font-family:Arial;font-size:10pt;"&gt;, are as follows: &lt;/font&gt;&lt;font style="font-family:inherit;font-size:9pt;"&gt;&amp;#160;&lt;/font&gt;&lt;/div&gt;&lt;div style="line-height:120%;font-size:10pt;"&gt;&lt;div style="padding-left:0px;text-indent:0px;line-height:normal;padding-top:10px;"&gt;&lt;table cellpadding="0" cellspacing="0" style="font-family:Times New Roman;font-size:10pt;width:98.828125%;border-collapse:collapse;text-align:left;"&gt;&lt;tr&gt;&lt;td colspan="7" rowspan="1"&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width="0%" rowspan="1" colspan="1"&gt;&lt;/td&gt;&lt;td width="62%" rowspan="1" colspan="1"&gt;&lt;/td&gt;&lt;td width="12%" rowspan="1" colspan="1"&gt;&lt;/td&gt;&lt;td width="1%" rowspan="1" colspan="1"&gt;&lt;/td&gt;&lt;td width="12%" rowspan="1" colspan="1"&gt;&lt;/td&gt;&lt;td width="1%" rowspan="1" colspan="1"&gt;&lt;/td&gt;&lt;td width="12%" rowspan="1" colspan="1"&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td rowspan="1" colspan="1"&gt;&lt;font&gt;&amp;#160;&lt;/font&gt;&lt;/td&gt;&lt;td rowspan="2" style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" colspan="1"&gt;&lt;div style="text-align:left;font-size:8pt;"&gt;&lt;font style="font-family:Arial;font-size:8pt;font-weight:bold;text-decoration:underline;"&gt;(in millions except conversion rate)&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td rowspan="2" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" colspan="1"&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;font style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;Shares&lt;/font&gt;&lt;/div&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;font style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;Outstanding&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td rowspan="2" style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" colspan="1"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;font style="font-family:inherit;font-size:10pt;"&gt;&amp;#160;&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td rowspan="2" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" colspan="1"&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;font style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;Conversion&lt;/font&gt;&lt;/div&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;font style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;Rate Into&lt;/font&gt;&lt;/div&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;font style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;Class A&lt;/font&gt;&lt;/div&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;font style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;Common&lt;/font&gt;&lt;/div&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;font style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;Stock&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td rowspan="2" style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" colspan="1"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;font style="font-family:inherit;font-size:10pt;"&gt;&amp;#160;&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td rowspan="2" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" colspan="1"&gt;&lt;div style="font-family:Arial;font-size:8pt;font-weight:bold;text-align:center;font-size:8pt;"&gt;&lt;font style="font-family:Arial;font-size:8pt;font-weight:bold;text-align:center;"&gt;As-converted Class&amp;#160;A    Common&lt;/font&gt;&lt;/div&gt;&lt;div style="font-family:Arial;font-size:8pt;font-weight:bold;text-align:center;font-size:8pt;"&gt;&lt;font style="font-family:Arial;font-size:8pt;font-weight:bold;text-align:center;"&gt;Stock &lt;/font&gt;&lt;font style="font-family:Arial;font-size:6pt;font-weight:bold;text-align:center;"&gt;(1)&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td rowspan="1" colspan="1"&gt;&lt;font&gt;&amp;#160;&lt;/font&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td rowspan="1" colspan="1"&gt;&lt;font&gt;&amp;#160;&lt;/font&gt;&lt;/td&gt;&lt;td style="vertical-align:top;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" rowspan="1" colspan="1"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;font style="font-family:Arial;font-size:10pt;"&gt;Class&amp;#160;A common stock&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;border-top:1px solid #000000;" rowspan="1" colspan="1"&gt;&lt;div style="text-align:center;font-size:10pt;"&gt;&lt;font style="font-family:Arial;font-size:10pt;"&gt;535&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" rowspan="1" colspan="1"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;font style="font-family:inherit;font-size:10pt;"&gt;&amp;#160;&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;border-top:1px solid #000000;" rowspan="1" colspan="1"&gt;&lt;div style="text-align:center;font-size:10pt;"&gt;&lt;font style="font-family:Arial;font-size:10pt;"&gt;&amp;#8212;&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" rowspan="1" colspan="1"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;font style="font-family:inherit;font-size:10pt;"&gt;&amp;#160;&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;border-top:1px solid #000000;" rowspan="1" colspan="1"&gt;&lt;div style="text-align:center;font-size:10pt;"&gt;&lt;font style="font-family:Arial;font-size:10pt;"&gt;535&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td rowspan="1" colspan="1"&gt;&lt;font&gt;&amp;#160;&lt;/font&gt;&lt;/td&gt;&lt;td style="vertical-align:top;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" rowspan="1" colspan="1"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;font style="font-family:Arial;font-size:10pt;"&gt;Class B common stock&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" rowspan="1" colspan="1"&gt;&lt;div style="text-align:center;font-size:10pt;"&gt;&lt;font style="font-family:Arial;font-size:10pt;"&gt;245&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" rowspan="1" colspan="1"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;font style="font-family:inherit;font-size:10pt;"&gt;&amp;#160;&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" rowspan="1" colspan="1"&gt;&lt;div style="text-align:center;font-size:10pt;"&gt;&lt;font style="font-family:Arial;font-size:10pt;"&gt;0.4206&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" rowspan="1" colspan="1"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;font style="font-family:inherit;font-size:10pt;"&gt;&amp;#160;&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" rowspan="1" colspan="1"&gt;&lt;div style="text-align:center;font-size:10pt;"&gt;&lt;font style="font-family:Arial;font-size:10pt;"&gt;103&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td rowspan="1" colspan="1"&gt;&lt;font&gt;&amp;#160;&lt;/font&gt;&lt;/td&gt;&lt;td style="vertical-align:top;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" rowspan="1" colspan="1"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;font style="font-family:Arial;font-size:10pt;"&gt;Class C common stock&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" rowspan="1" colspan="1"&gt;&lt;div style="text-align:center;font-size:10pt;"&gt;&lt;font style="font-family:Arial;font-size:10pt;"&gt;31&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" rowspan="1" colspan="1"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;font style="font-family:inherit;font-size:10pt;"&gt;&amp;#160;&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" rowspan="1" colspan="1"&gt;&lt;div style="text-align:center;font-size:10pt;"&gt;&lt;font style="font-family:Arial;font-size:10pt;"&gt;1.0000&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" rowspan="1" colspan="1"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;font style="font-family:inherit;font-size:10pt;"&gt;&amp;#160;&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" rowspan="1" colspan="1"&gt;&lt;div style="text-align:center;font-size:10pt;"&gt;&lt;font style="font-family:Arial;font-size:10pt;"&gt;31&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td rowspan="1" colspan="1"&gt;&lt;font&gt;&amp;#160;&lt;/font&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" rowspan="1" colspan="1"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;font style="font-family:Arial;font-size:10pt;"&gt;Total&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" rowspan="1" colspan="1"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;font style="font-family:inherit;font-size:10pt;"&gt;&amp;#160;&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" rowspan="1" colspan="1"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;font style="font-family:inherit;font-size:10pt;"&gt;&amp;#160;&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" rowspan="1" colspan="1"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;font style="font-family:inherit;font-size:10pt;"&gt;&amp;#160;&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;" rowspan="1" colspan="1"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;font style="font-family:inherit;font-size:10pt;"&gt;&amp;#160;&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:3px double #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;border-top:1px solid #000000;" rowspan="1" colspan="1"&gt;&lt;div style="text-align:center;font-size:10pt;"&gt;&lt;font style="font-family:Arial;font-size:10pt;"&gt;668&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/div&gt;&lt;table cellpadding="0" cellspacing="0" style="padding-top:12px;font-family:Times New Roman; font-size:10pt;"&gt;&lt;tr&gt;&lt;td style="width:18px;" rowspan="1" colspan="1"&gt;&lt;/td&gt;&lt;td rowspan="1" colspan="1"&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:top" rowspan="1" colspan="1"&gt;&lt;div style="line-height:120%;font-size:10pt;padding-left:0px;"&gt;&lt;font style="font-family:Arial;font-size:10pt;"&gt;&lt;sup style="vertical-align:top;line-height:120%;font-size:6pt"&gt;(1)&lt;/sup&gt;&amp;#160;&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:top;" rowspan="1" colspan="1"&gt;&lt;div style="line-height:120%;text-align:left;font-size:10pt;"&gt;&lt;font style="font-family:Arial;font-size:10pt;"&gt;Figures may not sum due to rounding. As-converted class A common stock count is calculated based on whole numbers.&lt;/font&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;</v:ScheduleOfCommonStockAsConvertedTableTextBlock>
+<v:StockAsConvertedRepurchasedDuringPeriodThroughEscrowFundingShares contextRef="I2011Q1PublicFloat_us-gaap_RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis_v_DepositIntoLitigationEscrowMember_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember" decimals="-5" id="Fact-8FEEA487F48A2ECDFDECD57F9F916185" unitRef="shares">5400000</v:StockAsConvertedRepurchasedDuringPeriodThroughEscrowFundingShares>
+<v:StockAsConvertedRepurchasedDuringPeriodThroughEscrowFundingShares contextRef="I2011Q1October_us-gaap_RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis_v_DepositIntoLitigationEscrowMember_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember" decimals="-5" id="Fact-0F0BF1E2CAD25F60BAA5EF01A3A28E0F" unitRef="shares">11000000</v:StockAsConvertedRepurchasedDuringPeriodThroughEscrowFundingShares>
+<v:StockAsConvertedRepurchasedDuringPeriodThroughEscrowFundingShares contextRef="I2012Q4Jul_us-gaap_RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis_v_DepositIntoLitigationEscrowMember_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember" decimals="-5" id="Fact-02F1E2A21ED530EB32FFD57AF6CB96DC" unitRef="shares">1200000</v:StockAsConvertedRepurchasedDuringPeriodThroughEscrowFundingShares>
+<v:StockAsConvertedRepurchasedDuringPeriodThroughEscrowFundingShares contextRef="I2012Q1_us-gaap_RestrictedCashAndCashEquivalentsCashAndCashEquivalentsAxis_v_DepositIntoLitigationEscrowMember_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember" decimals="-5" id="Fact-3A821320808C6D02CE11EF01A3A239CF" unitRef="shares">15400000</v:StockAsConvertedRepurchasedDuringPeriodThroughEscrowFundingShares>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis contextRef="D2010Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember" decimals="-6" id="Fact-249EE09BAE4B2198F41DEF01A3FF0868" unitRef="shares">141000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis contextRef="D2012Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember" decimals="-6" id="Fact-754686AD81EF19062430EF01A3F0DDDC" unitRef="shares">108000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis contextRef="D2011Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember" decimals="-6" id="Fact-2363D5E3360480C911C9DA1036236467" unitRef="shares">123000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+</xbrli:xbrl>

@@ -43,6 +43,7 @@ class FinancialFactEntity(Base):
     retrieved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     rules_version: Mapped[str] = mapped_column(String(32))
     change_kind: Mapped[str] = mapped_column(String(16))
+    share_class_basis: Mapped[str | None] = mapped_column(String(96))
 
 
 class FactGapEntity(Base):

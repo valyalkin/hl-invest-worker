@@ -155,7 +155,10 @@ async def test_fundamentals_refresh_writes_only_its_tables_and_never_rewrites_fa
     append_only = re.compile(r"^\s*(UPDATE|DELETE)\b.*\b(filings|financial_facts)\b", re.I | re.S)
     assert not [s for s in statements if append_only.match(s)]
     company_updates = [s for s in statements if re.match(r"^\s*UPDATE\s+companies\b", s, re.I)]
-    assert all("facts_loaded" in s for s in company_updates), company_updates
+    # The load stamps, and (003 R-212) the class whose splits apply to the share facts.
+    assert all("facts_loaded" in s or "share_class_basis" in s for s in company_updates), (
+        company_updates
+    )
     assert not any(re.match(r"^\s*(CREATE|ALTER|DROP|TRUNCATE)\b", s, re.I) for s in statements)
 
 

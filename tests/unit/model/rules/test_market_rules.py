@@ -68,8 +68,8 @@ def with_change(path: str, value: object) -> dict[str, object]:
 def test_the_repository_file_is_valid() -> None:
     rules = load_market_rules(PROJECT_ROOT / "rules")
 
-    assert rules.version == "1.0.0"
-    assert rules.versioned_name == "market-rules@1.0.0"
+    assert rules.version == "1.1.0"
+    assert rules.versioned_name == "market-rules@1.1.0"
     assert rules.history_start == date(2007, 1, 1)
     assert rules.drawdown_window_days == 364
     assert rules.adtv_window_trading_days == 63
@@ -124,3 +124,16 @@ def test_a_bad_file_names_the_problem(
 def test_a_missing_file_is_named(tmp_path: Path) -> None:
     with pytest.raises(RuleFileError, match=r"market-rules\.yaml"):
         load_market_rules(tmp_path)
+
+
+def test_visa_conversion_rates_follow_its_10ks() -> None:
+    """T081: each rate from the 10-K that reported it, valid from its filing date."""
+    rules = load_market_rules(PROJECT_ROOT / "rules")
+    visa = {(c.member, c.valid_from): c.ratio for c in rules.class_conversions if c.cik == 1403161}
+
+    assert visa[("v:CommonClassB1Member", date(2026, 11, 5))] == Decimal("1.5400")
+    assert visa[("v:CommonClassB1Member", date(2025, 11, 6))] == Decimal("1.5549")
+    assert visa[("v:CommonClassB2Member", date(2026, 11, 5))] == Decimal("1.4924")
+    assert visa[("v:CommonClassB3Member", date(2026, 11, 5))] == Decimal("1.4773")
+    assert visa[("us-gaap:CommonClassCMember", date(2019, 11, 14))] == Decimal(4)
+    assert {c.converts_to for c in rules.class_conversions if c.cik == 1403161} == {"V"}

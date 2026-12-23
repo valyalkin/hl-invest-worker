@@ -153,6 +153,15 @@ class CompanyRepository:
             for row in rows
         ]
 
+    async def set_share_class_basis(self, company_id: UUID, member: str | None) -> None:
+        """The class whose splits apply to the company's share facts (003 R-212); None = primary."""
+        async with translate_connection_errors():
+            await self._session.execute(
+                update(CompanyEntity)
+                .where(CompanyEntity.id == company_id)
+                .values(share_class_basis=member)
+            )
+
     async def mark_class_facts_loaded(self, company_id: UUID) -> None:
         """Per-class counts read (R-211): the company's market measures may now be computed."""
         async with translate_connection_errors():
