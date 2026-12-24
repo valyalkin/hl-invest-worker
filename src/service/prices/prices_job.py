@@ -1,4 +1,4 @@
-"""`prices-daily` (003 contracts/worker-cli.md steps 1-6 and 8; coverage, step 7, comes in US5).
+"""`prices-daily` (003 contracts/worker-cli.md steps 1-8).
 
 1. No key in live mode: `NO_PROVIDER_KEY`, no request, exit 0 (FR-026).
 2. Budget from `/api/user`: every request is charged to it first (R-204, FR-027).
@@ -6,6 +6,8 @@
 4. Daily bulk for the trailing correction window and the missed days (R-204, R-206).
 5. Backfill of listings whose history is not loaded, biggest companies first.
 6. Measures (R-209, R-210).
+7. Coverage of every covered listing, replaced each run (T107, R-208). Not counted as
+   written: it is a fresh picture, not new data.
 8. `BudgetReached` ends the fetching cleanly: finished units are committed, measures still run,
    and the run records `BUDGET_REACHED`; the next run continues where this one stopped.
 """
@@ -26,6 +28,7 @@ from service.prices.backfill_loader import BackfillLoader
 from service.prices.bar_writer import WriteResult
 from service.prices.bulk_loader import BulkLoader
 from service.prices.calendar import plan_bulk_dates
+from service.prices.coverage import compute as compute_coverage
 from service.prices.prices_types import UnitOfWorkFactory
 
 log = logging.getLogger(__name__)
@@ -143,6 +146,8 @@ class PricesJob:
             affected, companies, calendar
         )
 
+        coverage_rows = await self._coverage(calendar)
+
         if (
             detail is None
             and not backfilled
@@ -161,6 +166,7 @@ class PricesJob:
                     "listingMeasures": measures.listing_rows,
                     "companyMeasures": measures.company_rows,
                     "companiesWaitingForClassCounts": measures.companies_waiting,
+                    "coverageRows": coverage_rows,
                     "bulkLatestDate": None if bulk_latest is None else bulk_latest.isoformat(),
                     "providerCalls": budget.spent,
                     "rulesVersion": self.rule_set_version,
@@ -174,3 +180,13 @@ class PricesJob:
             provider_calls=budget.spent,
             outcome_detail=detail,
         )
+
+    async def _coverage(self, calendar: list[date]) -> int:
+        now = self._now()
+        days = sorted(calendar)
+        async with self._unit_of_work() as uow:
+            inputs = await uow.price_coverage.inputs(now)
+            rows = [compute_coverage(item, days, now.date()) for item in inputs]
+            written = await uow.price_coverage.replace(rows, now)
+            await uow.commit()
+        return written

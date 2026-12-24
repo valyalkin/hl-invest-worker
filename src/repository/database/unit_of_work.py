@@ -14,6 +14,7 @@ from repository.listing.listing_repository import ListingRepository
 from repository.listing.market_target_repository import MarketTargetRepository
 from repository.measures.measures_repository import MeasuresRepository
 from repository.price_bar.price_bar_repository import PriceBarRepository
+from repository.price_coverage.price_coverage_repository import PriceCoverageRepository
 from repository.trading_day.trading_day_repository import TradingDayRepository
 from repository.universe_change.universe_change_repository import (
     UniverseChangeRepository,
@@ -45,6 +46,8 @@ class UnitOfWork:
         # 003 US2
         self.class_shares = ClassShareRepository(session)
         self.universe_changes = UniverseChangeRepository(session)
+        # 003 US5
+        self.price_coverage = PriceCoverageRepository(session)
 
     async def commit(self) -> None:
         await self._session.commit()

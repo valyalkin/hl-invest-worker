@@ -41,6 +41,33 @@ async def scalar(engine: AsyncEngine, sql: str, **params: object) -> object:
         return (await connection.execute(text(sql), params)).scalar_one()
 
 
+async def assert_coverage(engine: AsyncEngine) -> None:
+    """Coverage (step 7, T107): one row per covered listing, no gaps against the calendar."""
+    async with engine.connect() as connection:
+        coverage = {
+            row.ticker: row
+            for row in await connection.execute(
+                text(
+                    "SELECT l.ticker, c.first_bar_date, c.last_bar_date, c.years, c.gap_days,"
+                    " c.failed_bars, c.corrections_30d, c.history_status, c.split_mismatch,"
+                    " c.symbol_pending FROM price_coverage c JOIN listings l ON l.id = c.listing_id"
+                )
+            )
+        }
+    assert set(coverage) == {"AAPL", "KO", "GOOGL", "GOOG"}
+    apple = coverage["AAPL"]
+    assert (apple.first_bar_date, apple.last_bar_date) == (date(2007, 1, 3), date(2026, 12, 21))
+    assert apple.years == Decimal("20.0")
+    assert (apple.gap_days, apple.corrections_30d) == (0, 0)
+    assert apple.history_status == "LOADED"
+    assert not apple.symbol_pending
+    # Apple's 2014 and 2020 splits have no SPLIT change in the seeded facts: listed to check.
+    assert apple.split_mismatch
+    # Alphabet has two live classes, so its splits are not compared with share facts.
+    assert not coverage["GOOGL"].split_mismatch
+    assert not coverage["GOOG"].split_mismatch
+
+
 async def test_the_first_load_stores_history_splits_measures_and_the_calendar(
     dependencies: Dependencies, engine: AsyncEngine
 ) -> None:
@@ -132,6 +159,8 @@ async def test_the_first_load_stores_history_splits_measures_and_the_calendar(
         id=ids["apple"],
     )
     assert company_rows == measures
+
+    await assert_coverage(engine)
 
     # Coca-Cola has no share count yet: its company measures wait for fundamentals (I1), while
     # its own price measures load.
