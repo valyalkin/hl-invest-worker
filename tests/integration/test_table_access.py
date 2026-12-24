@@ -201,7 +201,8 @@ async def test_prices_daily_writes_only_its_tables_and_updates_bars_only_with_a_
         "price_coverage",
         "listings",
     }
-    read_only = {"companies", "financial_facts", "fact_definitions", "jobs"}
+    # class_share_counts: whether a company has loaded class counts (they price each class).
+    read_only = {"companies", "financial_facts", "fact_definitions", "jobs", "class_share_counts"}
     capture_tables = {
         match.lower().split(".")[0]
         for statement in statements

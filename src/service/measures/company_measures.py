@@ -5,9 +5,11 @@ FR-008, FR-008a). Pure.
   cents. No share count filed by the day: no market cap.
 - several classes (US2): the sum over the latest filing's classes of class shares x that class's
   close; an unlisted class through its conversion rule (shares x ratio x the listed class's
-  close); a class with neither is left out and the value is partial, naming the class. Before
-  any class counts were filed (pre-2019 cover pages): the single total, if any, x the primary
-  close, marked partial.
+  close); a class with neither is left out and the value is partial, naming the class. A class
+  row without a trading symbol (pre-2019 cover pages) takes its member's ticker from any filing
+  that names it: identity only, no later value is used. Before the first per-class count: no
+  market cap, never the company-wide total priced as one class (Berkshire's total is in class A
+  equivalents; T111 finding).
 - enterprise value = market cap + total debt - cash, from the latest annual facts filed on or
   before the day. Banks and insurers: NOT_MEANINGFUL. Any missing input: UNAVAILABLE with the
   reason, never computed as if it were zero. Leases, preferred equity and minority interests are
@@ -91,23 +93,34 @@ def _conversion(inputs: CompanyInputs, member: str, day: date) -> ClassConversio
     return max(rules, key=lambda c: c.valid_from or date.min, default=None)
 
 
+def _member_symbols(counts: Sequence[ClassCount]) -> dict[str, str]:
+    """Each class member's trading symbol, from the latest filing that names one."""
+    symbols: dict[str, str] = {}
+    for count in sorted(counts, key=lambda c: (c.filed_on, c.accession)):
+        if count.member is not None and count.trading_symbol is not None:
+            symbols[count.member] = count.trading_symbol
+    return symbols
+
+
 def _by_class(
     inputs: CompanyInputs, day: date, close: Decimal, closes: Mapping[str, Decimal]
 ) -> _Cap:
     counts = latest_class_counts(inputs.class_counts, day)
     if not counts:
-        return _single(inputs, day, close, partial=True)
+        return _Cap(value=None, as_of=None, accessions=())
+    symbols = _member_symbols(inputs.class_counts)
+    several_listed = len(closes) > 1
     total = Fraction(0)
     used: list[ClassCount] = []
     missing: list[str] = []
     for count in counts:
-        ticker = count.trading_symbol
+        ticker = count.trading_symbol or (symbols.get(count.member) if count.member else None)
         ratio = Fraction(1)
         if ticker is None and count.member is not None:
             rule = _conversion(inputs, count.member, day)
             if rule is not None:
                 ticker, ratio = rule.converts_to, Fraction(rule.ratio)
-        if ticker is None and count.member is None:
+        if ticker is None and count.member is None and not several_listed:
             price: Decimal | None = close  # a cover page without class members: the primary
             splits: Sequence[Split] = inputs.splits
         else:

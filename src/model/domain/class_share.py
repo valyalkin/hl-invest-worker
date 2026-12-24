@@ -16,3 +16,8 @@ class ClassCount(BaseModel):
     trading_symbol: str | None
     shares: int
     as_of: date
+
+
+# Cover pages tag trading symbols per class from 2019 filings on. A company-wide total shares
+# outstanding filed only before then (Visa's 2009 cover) does not make per-class counts unneeded.
+CLASS_TAGGING_YEAR = 2019

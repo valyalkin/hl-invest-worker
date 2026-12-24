@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 from model.domain.job_run import RunOutcome
 from runner.dependencies import Dependencies
 from tests.support.fundamentals import fundamentals_job, run_fundamentals
-from tests.support.prices import CountingTransport
+from tests.support.prices import CountingTransport, prices_job, run_prices
 from tests.support.universe import FIXTURES, run_job, universe_job
 
 ALPHABET, BERKSHIRE, VISA, APPLE = 1652044, 1067983, 1403161, 320193
@@ -26,7 +26,10 @@ async def counts(engine: AsyncEngine, cik: int) -> dict[str, tuple[str | None, i
     found = await rows(
         engine,
         "SELECT s.class_member, s.trading_symbol, s.shares FROM class_share_counts s"
-        " JOIN companies c ON c.id = s.company_id WHERE c.cik = :cik",
+        " JOIN companies c ON c.id = s.company_id WHERE c.cik = :cik"
+        # The latest filing's classes: every 10-K since 2009 is read, one row per class each.
+        " AND s.filed_on = (SELECT max(x.filed_on) FROM class_share_counts x"
+        " WHERE x.company_id = s.company_id)",
         cik=cik,
     )
     return {r["class_member"]: (r["trading_symbol"], int(r["shares"])) for r in found}
@@ -58,7 +61,6 @@ async def test_each_class_gets_its_count_and_the_company_is_marked_loaded(
     assert not [m for m in await counts(engine, BERKSHIRE) if "Notes" in m]
     # Visa: one listing, and no total shares outstanding since 2019 (only a 2009 cover), so its
     # classes are read too.
-    # (Older 10-Ks since 2019 also name classes Visa has since retired.)
     assert set(await counts(engine, VISA)) >= {
         "us-gaap:CommonClassAMember",
         "us-gaap:CommonClassCMember",
@@ -66,6 +68,21 @@ async def test_each_class_gets_its_count_and_the_company_is_marked_loaded(
         "v:CommonClassB2Member",
         "v:CommonClassB3Member",
     }
+    # Pre-2019 10-Ks are read too: shares per class member, no trading symbol (T111 finding).
+    history = await rows(
+        engine,
+        "SELECT s.filed_on, s.class_member, s.trading_symbol, s.shares FROM class_share_counts s"
+        " JOIN companies c ON c.id = s.company_id WHERE c.cik = :cik AND s.filed_on < '2015-01-01'"
+        " ORDER BY s.filed_on, s.class_member",
+        cik=BERKSHIRE,
+    )
+    assert [
+        (str(r["filed_on"]), r["class_member"], r["trading_symbol"], int(r["shares"]))
+        for r in history
+    ][:2] == [
+        ("2012-02-27", "us-gaap:CommonClassAMember", None, 936_053),
+        ("2012-02-27", "us-gaap:CommonClassBMember", None, 1_072_262_656),
+    ]
     # A single-class company with total shares is not read at all.
     assert await counts(engine, APPLE) == {}
 
@@ -128,3 +145,47 @@ async def test_visa_gets_ten_years_of_class_a_diluted_shares(
     )
     [after] = await rows(engine, "SELECT count(*) AS n FROM financial_facts")
     assert after["n"] == before["n"]
+
+
+async def test_past_market_caps_use_the_class_counts_known_on_each_day(
+    dependencies: Dependencies, engine: AsyncEngine
+) -> None:
+    # T111 finding: before, a multi-class company's days before its latest 10-K were priced from a
+    # company-wide total (Berkshire's is in class A equivalents: US$0.1-0.5B), and Visa's 2009
+    # total switched its class counts off for every day.
+    assert await load(dependencies) is RunOutcome.SUCCEEDED
+    assert await run_prices(dependencies, prices_job(dependencies)) is RunOutcome.SUCCEEDED
+
+    found = await rows(
+        engine,
+        "SELECT c.cik, m.market_cap, m.market_cap_partial, m.missing_classes, m.shares_as_of"
+        " FROM company_market_measures m JOIN companies c ON c.id = m.company_id"
+        " WHERE m.trade_date = '2015-06-30' AND c.cik IN (:b, :v)",
+        b=BERKSHIRE,
+        v=VISA,
+    )
+    by_cik = {r["cik"]: r for r in found}
+    berkshire, visa = by_cik[BERKSHIRE], by_cik[VISA]
+    # Each class at its own close, from the 10-K filed 2014-02 (counts as of 2014-02-18).
+    assert 300e9 < float(berkshire["market_cap"]) < 400e9
+    assert not berkshire["market_cap_partial"]
+    assert str(berkshire["shares_as_of"]) == "2014-02-18"
+    # Visa before 2019: class A from the FY2014 cover; B and C have no conversion rate yet.
+    assert visa["market_cap_partial"]
+    assert set(visa["missing_classes"]) == {
+        "us-gaap:CommonClassBMember",
+        "us-gaap:CommonClassCMember",
+    }
+    assert str(visa["shares_as_of"]) == "2014-11-14"
+    # No day before a company's first class count has a market cap (never a total as one class).
+    early = await rows(
+        engine,
+        "SELECT count(*) AS n FROM company_market_measures m"
+        " JOIN companies c ON c.id = m.company_id WHERE c.cik IN (:a, :b, :v)"
+        " AND m.market_cap IS NOT NULL AND m.trade_date <"
+        " (SELECT min(s.filed_on) FROM class_share_counts s WHERE s.company_id = m.company_id)",
+        a=ALPHABET,
+        b=BERKSHIRE,
+        v=VISA,
+    )
+    assert early[0]["n"] == 0

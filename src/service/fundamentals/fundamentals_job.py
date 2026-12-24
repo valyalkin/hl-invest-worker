@@ -23,6 +23,7 @@ from typing import Protocol
 from client.edgar.errors import EdgarUnavailable
 from client.edgar.payloads import CompanyFacts, FilingIndex
 from error.exceptions import SystemException
+from model.domain.class_share import CLASS_TAGGING_YEAR
 from model.domain.company import FactsTarget
 from model.domain.fact import ChangeKind, FactRow, Filing, Observation
 from model.domain.gap import Gap, GapReason
@@ -224,7 +225,7 @@ class FundamentalsJob:
             return None
         # A total count only from before class tagging began (Visa's 2009 cover) does not count.
         has_total = any(
-            o.fact_key == SHARES_OUTSTANDING and o.filed_on.year >= rules.multi_class_since_year
+            o.fact_key == SHARES_OUTSTANDING and o.filed_on.year >= CLASS_TAGGING_YEAR
             for o in observations
         )
         if not needs_class_facts(live_listings=target.live_listings, has_total_shares=has_total):

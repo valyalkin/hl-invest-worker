@@ -1,14 +1,16 @@
 """The listings and companies `prices-daily` reads and marks (worker-cli.md steps 4-6)."""
 
 from collections.abc import Collection
-from datetime import datetime
+from datetime import date, datetime
 from uuid import UUID
 
 from sqlalchemy import exists, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from model.domain.class_share import CLASS_TAGGING_YEAR
 from model.domain.market_target import MarketCompany, PriceListing
 from model.rules.universe_rules import Scorecard
+from repository.class_share.class_share_entity import ClassShareCountEntity
 from repository.company.company_entity import CompanyEntity
 from repository.database.errors import translate_connection_errors
 from repository.fact.fact_entity import FinancialFactEntity
@@ -69,11 +71,19 @@ class MarketTargetRepository:
             .subquery()
         )
         fact = FinancialFactEntity
+        # A total only from before class tagging began (Visa's 2009 cover) does not count: the
+        # same rule fundamentals-refresh uses to decide who needs class counts.
         has_total = (
             exists()
-            .where(fact.company_id == company.id, fact.fact_key == SHARES_OUTSTANDING)
+            .where(
+                fact.company_id == company.id,
+                fact.fact_key == SHARES_OUTSTANDING,
+                fact.filed_on >= date(CLASS_TAGGING_YEAR, 1, 1),
+            )
             .correlate(company)
         )
+        shares = ClassShareCountEntity
+        has_class_counts = exists().where(shares.company_id == company.id).correlate(company)
         query = (
             select(
                 company.id,
@@ -83,6 +93,7 @@ class MarketTargetRepository:
                 listing.id.label("primary_listing_id"),
                 live.c.classes,
                 has_total.label("has_total"),
+                has_class_counts.label("has_class_counts"),
             )
             .join(listing, (listing.company_id == company.id) & listing.is_primary)
             .join(live, live.c.company_id == company.id)
@@ -97,7 +108,8 @@ class MarketTargetRepository:
                 cik=row.cik,
                 scorecard=Scorecard(row.scorecard_model),
                 primary_listing_id=row.primary_listing_id,
-                needs_class_counts=row.classes > 1 or not row.has_total,
+                # Loaded class counts are always used: they price each class at its own close.
+                needs_class_counts=row.classes > 1 or not row.has_total or row.has_class_counts,
                 class_facts_loaded_at=row.class_facts_loaded_at,
             )
             for row in rows

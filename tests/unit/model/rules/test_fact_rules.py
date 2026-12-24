@@ -198,7 +198,7 @@ def test_the_committed_file_loads_with_every_metrics_fact() -> None:
 
     assert rules.version == "1.3.0"
     assert rules.class_facts is not None
-    assert rules.class_facts.multi_class_since_year == 2019
+    assert rules.class_facts.multi_class_since_year == 2009
     assert len(rules.facts) == 42
     assert rules.facts["operating_income"].fallback_fact == "pretax_income"
     assert rules.facts["total_debt"].derive_only

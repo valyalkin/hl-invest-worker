@@ -370,18 +370,74 @@ def test_each_class_count_is_put_on_the_day_basis_by_its_own_splits() -> None:
     assert measure.market_cap == Decimal("20000.00")  # 1,000 x 2 x 10.00
 
 
-def test_before_any_class_counts_a_multi_class_company_is_partial() -> None:
+def test_before_any_class_counts_a_multi_class_company_has_no_market_cap() -> None:
+    # A company-wide total priced as one class would be wrong (Berkshire's total is in class A
+    # equivalents), so the day has no market cap, total or not (T111 finding).
     counts = (class_count("us-gaap:CommonClassAMember", "GOOGL", 1_000, filed=date(2027, 2, 1)),)
     with_total = multi(counts).model_copy(update={"shares": [SHARES_2025]})
 
-    total = compute_company_measure(with_total, T, Decimal(10), RULES, {"GOOGL": Decimal(10)})
-    nothing = compute_company_measure(multi(counts), T, Decimal(10), RULES, {"GOOGL": Decimal(10)})
+    for inputs in (with_total, multi(counts)):
+        measure = compute_company_measure(inputs, T, Decimal(10), RULES, {"GOOGL": Decimal(10)})
+        assert measure.market_cap is None
+        assert not measure.market_cap_partial
+        assert measure.ev_reason is EvReason.NO_MARKET_CAP
 
-    assert total.market_cap == Decimal("10000000.00")  # the single total x the primary close
-    assert total.market_cap_partial
-    assert total.missing_classes == ()
-    assert nothing.market_cap is None
-    assert nothing.ev_reason is EvReason.NO_MARKET_CAP
+
+def test_a_class_row_without_a_symbol_takes_its_ticker_from_a_later_filing() -> None:
+    # Pre-2019 cover pages: shares per class member, no trading symbol.
+    old = (
+        class_count(
+            "us-gaap:CommonClassAMember", None, 1_600, accession="old", filed=date(2015, 3, 1)
+        ),
+        class_count(
+            "us-gaap:CommonClassBMember", None, 1_200_000, accession="old", filed=date(2015, 3, 1)
+        ),
+    )
+    later = (
+        class_count(
+            "us-gaap:CommonClassAMember", "BRK-A", 500, accession="new", filed=date(2027, 3, 1)
+        ),
+        class_count(
+            "us-gaap:CommonClassBMember",
+            "BRK-B",
+            1_000_000,
+            accession="new",
+            filed=date(2027, 3, 1),
+        ),
+    )
+
+    measure = compute_company_measure(
+        multi(old + later),
+        T,
+        Decimal("100.00"),
+        RULES,
+        {"BRK-A": Decimal("150000.00"), "BRK-B": Decimal("100.00")},
+    )
+
+    # The 2015 counts at today's closes: 1,600 x 150,000 + 1,200,000 x 100 (no 2027 value used)
+    assert measure.market_cap == Decimal("360000000.00")
+    assert not measure.market_cap_partial
+    assert measure.shares_accessions == ("old",)
+
+
+def test_a_member_less_count_is_not_priced_as_one_class_when_several_are_listed() -> None:
+    counts = (class_count(None, None, 1_600, accession="old", filed=date(2015, 3, 1)),)
+
+    measure = compute_company_measure(
+        multi(counts),
+        T,
+        Decimal("100.00"),
+        RULES,
+        {"BRK-A": Decimal("150000.00"), "BRK-B": Decimal("100.00")},
+    )
+    single = compute_company_measure(
+        multi(counts), T, Decimal("100.00"), RULES, {"V": Decimal("100.00")}
+    )
+
+    assert measure.market_cap is None
+    assert measure.market_cap_partial
+    assert measure.missing_classes == ("unknown",)
+    assert single.market_cap == Decimal("160000.00")  # one listed class: the primary close
 
 
 def test_the_latest_filing_on_or_before_the_day_is_used() -> None:
