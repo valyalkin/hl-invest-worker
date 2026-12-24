@@ -21,7 +21,7 @@ MARKET_VARIABLES = [
     "FX_MODE",
     "FX_FIXTURES_DIR",
 ]
-TOKEN = "tok-3a9f1c77e2b84d05"
+TOKEN = "tok-test-not-a-real-key"
 
 
 @pytest.fixture

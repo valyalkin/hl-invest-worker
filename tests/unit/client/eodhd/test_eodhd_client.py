@@ -20,7 +20,7 @@ from client.eodhd.replay_transport import ReplayTransport, fixture_name
 from config.eodhd import EodhdSettings
 from runner.logging_setup import JsonFormatter
 
-TOKEN = "tok-0f9e8d7c6b5a4321"
+TOKEN = "tok-test-not-a-real-key"
 BAR = {"date": "2020-08-28", "open": 1, "high": 2, "low": 1, "close": 1.5, "volume": 10}
 
 

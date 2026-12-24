@@ -1,0 +1,4 @@
+# Invented test tokens in earlier commits (replaced by "tok-test-not-a-real-key"), never real keys.
+f0d316a91f78efcf1bcee802a8d4e3438aa0f033:tests/unit/client/eodhd/test_redaction.py:generic-api-key:12
+f0d316a91f78efcf1bcee802a8d4e3438aa0f033:tests/unit/client/eodhd/test_eodhd_client.py:generic-api-key:23
+f0d316a91f78efcf1bcee802a8d4e3438aa0f033:tests/unit/config/test_market_settings.py:generic-api-key:24

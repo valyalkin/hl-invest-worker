@@ -9,7 +9,7 @@ import pytest
 from client.eodhd.redaction import SecretRedactionFilter, redact_params, redact_text, redact_url
 from runner.logging_setup import configure_logging
 
-TOKEN = "tok-5e1d0c9b8a7f6e5d"
+TOKEN = "tok-test-not-a-real-key"
 
 
 def test_a_url_loses_only_its_token() -> None:
