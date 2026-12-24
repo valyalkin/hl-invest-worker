@@ -37,6 +37,7 @@ class FactRepository:
             f.value,
             f.accession_number,
             f.filed_on,
+            f.share_class_basis,
         ).where(f.company_id == company_id)
         async with translate_connection_errors():
             rows = (await self._session.execute(query)).all()
@@ -52,6 +53,7 @@ class FactRepository:
                 value=row.value,
                 accession_number=row.accession_number,
                 filed_on=row.filed_on,
+                share_class_basis=row.share_class_basis,
             )
             for row in rows
         ]
@@ -102,6 +104,7 @@ class FactRepository:
                 "retrieved_at": func.now(),
                 "rules_version": rules_version,
                 "change_kind": row.change_kind.value,
+                "share_class_basis": o.share_class_basis,
             }
             for row in rows
             for o in (row.observation,)

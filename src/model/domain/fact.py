@@ -41,6 +41,8 @@ class Observation(BaseModel):
     filed_on: date
     is_fallback: bool = False
     derived_from: tuple[str, ...] | None = None
+    # 003 R-211: set on values expressed in equivalents of one class ("Class A equivalents").
+    share_class_basis: str | None = None
 
     @property
     def currency(self) -> str | None:
@@ -68,3 +70,4 @@ class StoredValue(BaseModel):
     value: Decimal
     accession_number: str
     filed_on: date
+    share_class_basis: str | None = None

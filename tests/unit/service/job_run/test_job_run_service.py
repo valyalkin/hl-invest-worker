@@ -8,7 +8,7 @@ import pytest
 
 from error import codes
 from error.exceptions import SystemException
-from model.domain.job_run import JobRunStatus, RunCounts, RunOutcome
+from model.domain.job_run import JobRunStatus, OutcomeDetail, RunCounts, RunOutcome
 from runner.logging_setup import JsonFormatter
 from service.heartbeat.heartbeat_job import HeartbeatJob
 from service.job_run.job_run_service import JobRunService
@@ -117,6 +117,46 @@ async def test_a_versioned_job_records_and_logs_its_rule_set_version(
     started, finished = (e for e in events(caplog) if str(e["event"]).startswith("job_run_"))
     assert started["ruleSetVersion"] == "universe-rules@1.0.1"
     assert finished["ruleSetVersion"] == "universe-rules@1.0.1"
+
+
+class BudgetLimitedJob:
+    """A price job that ran out of its daily call budget (003 R-219)."""
+
+    async def __call__(self) -> RunCounts:
+        return RunCounts(
+            fetched=900,
+            written=880,
+            provider_calls=9000,
+            outcome_detail=OutcomeDetail.BUDGET_REACHED,
+        )
+
+
+async def test_a_budget_reached_run_succeeds_and_records_its_detail_and_calls(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    recorder = FakeRecorder()
+    caplog.set_level(logging.INFO)
+
+    outcome = await service(recorder).run(HEARTBEAT, BudgetLimitedJob())
+
+    assert outcome is RunOutcome.SUCCEEDED
+    assert recorder.last.status is JobRunStatus.SUCCEEDED
+    assert recorder.last.counts.outcome_detail is OutcomeDetail.BUDGET_REACHED
+    assert recorder.last.counts.provider_calls == 9000
+    finished = next(e for e in events(caplog) if e["event"] == "job_run_finished")
+    assert finished["outcomeDetail"] == "BUDGET_REACHED"
+    assert finished["providerCalls"] == 9000
+
+
+async def test_a_run_without_provider_calls_logs_nulls(caplog: pytest.LogCaptureFixture) -> None:
+    recorder = FakeRecorder()
+    caplog.set_level(logging.INFO)
+
+    await service(recorder).run(HEARTBEAT, HeartbeatJob())
+
+    finished = next(e for e in events(caplog) if e["event"] == "job_run_finished")
+    assert finished["outcomeDetail"] is None
+    assert finished["providerCalls"] is None
 
 
 async def test_a_system_exception_fails_with_its_safe_message_and_no_traceback(

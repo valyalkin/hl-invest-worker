@@ -1,5 +1,5 @@
 """universe-rules.yaml is validated at start; a bad file names its path and problem
-(rule-files.md)."""
+(002 and 003 rule-files.md; 2.0.0 adds size, liquidity and listings)."""
 
 import copy
 from decimal import Decimal
@@ -10,13 +10,40 @@ import yaml
 
 from config.edgar import PROJECT_ROOT
 from model.rules.loading import RuleFileError
-from model.rules.universe_rules import Scorecard, UniverseRules, load_universe_rules
+from model.rules.universe_rules import (
+    PrimaryListingRule,
+    Scorecard,
+    SizeMeasure,
+    UniverseRules,
+    load_universe_rules,
+)
 
+SIZE: dict[str, object] = {
+    "measure_preference": ["MARKET_CAP", "PUBLIC_FLOAT"],
+    "admission_usd": "2000000000",
+    "market_cap": {
+        "retain_usd": "1000000000",
+        "retain_period_months": 12,
+        "max_measure_age_trading_days": 5,
+    },
+    "public_float": {"retain_usd": "1000000000", "retain_consecutive_reports": 2},
+    "candidate_shares_frames_quarters": 8,
+}
+LIQUIDITY: dict[str, object] = {
+    "admission_adtv_usd": "10000000",
+    "retain_period_months": 3,
+    "candidate_history_days": 90,
+}
+LISTINGS: dict[str, object] = {
+    "security_types": ["Common Stock"],
+    "primary_listing_rule": "MOST_TRADED",
+    "primary_switch_margin": "0.10",
+}
 VALID: dict[str, object] = {
-    "version": "1.0.0",
-    "size_threshold_usd": "2000000000",
-    "retain_threshold_usd": "1000000000",
-    "retain_consecutive_reports": 2,
+    "version": "2.0.0",
+    "size": SIZE,
+    "liquidity": LIQUIDITY,
+    "listings": LISTINGS,
     "public_float_lookback_quarters": 8,
     "max_annual_report_age_months": 18,
     "exchanges": {"NYSE": "XNYS", "Nasdaq": "XNAS"},
@@ -25,7 +52,6 @@ VALID: dict[str, object] = {
     "exclude_missing_sic": True,
     "allowed_entity_types": ["operating"],
     "excluded_ticker_patterns": ["-WT$", "-P[A-Z]*$"],
-    "primary_listing_rule": "SEC_FIRST_LISTED",
     "classification": [
         {"scorecard": "REIT", "sic": [[6798, 6798]]},
         {"scorecard": "BANK", "sic": [[6000, 6199]]},
@@ -51,9 +77,25 @@ def rules(tmp_path: Path, **changes: object) -> UniverseRules:
 def test_a_valid_file_loads(tmp_path: Path) -> None:
     loaded = rules(tmp_path)
 
-    assert loaded.rule_set_version == "universe-rules@1.0.0"
-    assert loaded.size_threshold_usd == Decimal(2_000_000_000)
+    assert loaded.rule_set_version == "universe-rules@2.0.0"
+    assert loaded.size.measure_preference == [SizeMeasure.MARKET_CAP, SizeMeasure.PUBLIC_FLOAT]
+    assert loaded.size.market_cap.retain_period_months == 12
+    assert loaded.liquidity.admission_adtv_usd == Decimal(10_000_000)
+    assert loaded.listings.primary_listing_rule is PrimaryListingRule.MOST_TRADED
+    assert loaded.listings.primary_switch_margin == Decimal("0.10")
     assert loaded.exchanges == {"NYSE": "XNYS", "Nasdaq": "XNAS"}
+
+
+def test_the_002_float_rule_reads_through_its_old_names(tmp_path: Path) -> None:
+    loaded = rules(tmp_path)
+
+    assert loaded.size_threshold_usd == Decimal(2_000_000_000)
+    assert loaded.retain_threshold_usd == Decimal(1_000_000_000)
+    assert loaded.retain_consecutive_reports == 2
+
+
+def nested(section: dict[str, object], **changes: object) -> dict[str, object]:
+    return copy.deepcopy(section) | changes
 
 
 @pytest.mark.parametrize(
@@ -90,10 +132,61 @@ def test_cyclical_ranges_and_ticker_patterns(tmp_path: Path) -> None:
     ("changes", "message"),
     [
         ({"version": "1.0"}, "version"),
-        ({"retain_threshold_usd": "3000000000"}, "retain_threshold_usd must not exceed"),
-        ({"retain_consecutive_reports": 0}, "retain_consecutive_reports"),
+        (
+            {
+                "size": nested(
+                    SIZE,
+                    market_cap={
+                        "retain_usd": "3000000000",
+                        "retain_period_months": 12,
+                        "max_measure_age_trading_days": 5,
+                    },
+                )
+            },
+            "market_cap.retain_usd must not exceed",
+        ),
+        (
+            {
+                "size": nested(
+                    SIZE, public_float={"retain_usd": "3000000000", "retain_consecutive_reports": 2}
+                )
+            },
+            "public_float.retain_usd must not exceed",
+        ),
+        (
+            {
+                "size": nested(
+                    SIZE, public_float={"retain_usd": "1000000000", "retain_consecutive_reports": 0}
+                )
+            },
+            "retain_consecutive_reports",
+        ),
+        (
+            {
+                "size": nested(
+                    SIZE,
+                    market_cap={
+                        "retain_usd": "1000000000",
+                        "retain_period_months": 0,
+                        "max_measure_age_trading_days": 5,
+                    },
+                )
+            },
+            "retain_period_months",
+        ),
+        ({"liquidity": nested(LIQUIDITY, retain_period_months=0)}, "retain_period_months"),
+        ({"size": nested(SIZE, measure_preference=[])}, "measure_preference"),
+        ({"size": nested(SIZE, measure_preference=["REVENUE"])}, "measure_preference"),
+        (
+            {"size": nested(SIZE, measure_preference=["MARKET_CAP", "MARKET_CAP"])},
+            "more than once",
+        ),
+        ({"listings": nested(LISTINGS, primary_switch_margin="1")}, "primary_switch_margin"),
+        ({"listings": nested(LISTINGS, primary_switch_margin="-0.1")}, "primary_switch_margin"),
+        ({"listings": nested(LISTINGS, security_types=[])}, "security_types"),
+        ({"listings": nested(LISTINGS, primary_listing_rule="BIGGEST")}, "primary_listing_rule"),
+        ({"size_threshold_usd": "2000000000"}, "size_threshold_usd"),
         ({"exchanges": {"LSE": "XLON"}}, "exchanges"),
-        ({"primary_listing_rule": "MOST_TRADED"}, "primary_listing_rule"),
         ({"classification": [{"scorecard": "FINANCIAL", "sic": [[6000, 6199]]}]}, "scorecard"),
         ({"classification": [{"scorecard": "BANK", "sic": [[6199, 6000]]}]}, "ordered"),
         ({"cyclical_sic_ranges": [[50, 99]]}, "within 100-9999"),
@@ -151,7 +244,11 @@ def test_a_file_that_is_not_yaml_is_a_rule_file_error(tmp_path: Path) -> None:
 def test_the_committed_file_loads() -> None:
     loaded = load_universe_rules(PROJECT_ROOT / "rules")
 
-    assert loaded.version == "1.2.0"
-    assert loaded.size_threshold_usd == Decimal(2_000_000_000)
-    assert loaded.retain_threshold_usd == Decimal(1_000_000_000)
+    assert loaded.version == "2.0.0"
+    assert loaded.size.admission_usd == Decimal(2_000_000_000)
+    assert loaded.size.market_cap.retain_usd == Decimal(1_000_000_000)
+    assert loaded.size.public_float.retain_usd == Decimal(1_000_000_000)
+    assert loaded.liquidity.admission_adtv_usd == Decimal(10_000_000)
+    assert loaded.listings.security_types == ["Common Stock"]
     assert loaded.scorecard_for(895421, 6211) is Scorecard.BANK
+    assert [o.ticker for o in loaded.listing_overrides] == ["XOM"]

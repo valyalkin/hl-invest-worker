@@ -1,5 +1,8 @@
-"""The one SEC EDGAR client of a run (research R-102, R-104): four GET calls, shared rate limit,
-retries, and one 10-minute pause on the SEC's 403 block before a second one ends the run."""
+"""The one SEC EDGAR client of a run (research R-102, R-104): GET calls with a shared rate limit,
+retries, and one 10-minute pause on the SEC's 403 block before a second one ends the run.
+
+003 adds shares-outstanding frames (R-214) and the filing archive, for the cover-page class facts
+of full XBRL instances (R-211)."""
 
 import asyncio
 import logging
@@ -10,7 +13,14 @@ import httpx
 from pydantic import BaseModel, ValidationError
 
 from client.edgar.errors import EdgarUnavailable, SecRateLimited
-from client.edgar.payloads import CompanyFacts, Frame, Submissions, TickersFile, loads
+from client.edgar.payloads import (
+    CompanyFacts,
+    FilingIndex,
+    Frame,
+    Submissions,
+    TickersFile,
+    loads,
+)
 from client.edgar.rate_limiter import RateLimiter
 from client.edgar.replay_transport import ReplayTransport
 from client.edgar.retry import send_with_retries
@@ -20,6 +30,7 @@ log = logging.getLogger(__name__)
 
 TICKERS_URL = "https://www.sec.gov/files/company_tickers_exchange.json"
 DATA_URL = "https://data.sec.gov"
+ARCHIVES_URL = "https://www.sec.gov/Archives/edgar/data"
 TIMEOUT_SECONDS = 30.0
 RATE_LIMIT_PAUSE_SECONDS = 600.0
 
@@ -45,6 +56,21 @@ def recent_frame_quarters(today: date, count: int) -> list[tuple[int, int]]:
 
 def frame_url(year: int, quarter: int) -> str:
     return f"{DATA_URL}/api/xbrl/frames/dei/EntityPublicFloat/USD/CY{year}Q{quarter}I.json"
+
+
+def shares_frame_url(year: int, quarter: int) -> str:
+    return (
+        f"{DATA_URL}/api/xbrl/frames/dei/EntityCommonStockSharesOutstanding/shares/"
+        f"CY{year}Q{quarter}I.json"
+    )
+
+
+def filing_index_url(cik: int, accession: str) -> str:
+    return f"{ARCHIVES_URL}/{cik}/{accession.replace('-', '')}/index.json"
+
+
+def filing_document_url(cik: int, accession: str, name: str) -> str:
+    return f"{ARCHIVES_URL}/{cik}/{accession.replace('-', '')}/{name}"
 
 
 def submissions_url(cik: int) -> str:
@@ -81,6 +107,22 @@ class EdgarClient:
 
     async def public_float_frame(self, year: int, quarter: int) -> Frame | None:
         return await self._get(frame_url(year, quarter), Frame, endpoint="frames")
+
+    async def shares_outstanding_frame(self, year: int, quarter: int) -> Frame | None:
+        """Non-dimensional `dei:EntityCommonStockSharesOutstanding` of every filer for a quarter
+        (R-214): a newcomer's market-cap estimate. Multi-class filers report per class and are
+        absent; their float still makes them candidates."""
+        return await self._get(shares_frame_url(year, quarter), Frame, endpoint="frames")
+
+    async def filing_index(self, cik: int, accession: str) -> FilingIndex | None:
+        return await self._get(
+            filing_index_url(cik, accession), FilingIndex, endpoint="archives", cik=cik
+        )
+
+    async def filing_document(self, cik: int, accession: str, name: str) -> bytes | None:
+        return await self.fetch_raw(
+            filing_document_url(cik, accession, name), endpoint="archives", cik=cik
+        )
 
     async def submissions(self, cik: int) -> Submissions | None:
         return await self._get(submissions_url(cik), Submissions, endpoint="submissions", cik=cik)

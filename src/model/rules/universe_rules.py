@@ -1,5 +1,6 @@
 """`rules/universe-rules.yaml`: who is in the US universe and how each company is classified
-(002 contracts/rule-files.md, research R-101..R-107)."""
+(002 contracts/rule-files.md, research R-101..R-107; 2.0.0 from 003 rule-files.md, R-205, R-213,
+R-214)."""
 
 import re
 from decimal import Decimal
@@ -27,8 +28,17 @@ class Scorecard(StrEnum):
 
 
 class PrimaryListingRule(StrEnum):
-    # The first NYSE/Nasdaq ticker in the SEC tickers file (research R-106); 003 adds volume.
+    # 003: the listing with the highest typical daily traded value (R-213)...
+    MOST_TRADED = "MOST_TRADED"
+    # ...or, without one, the first NYSE/Nasdaq ticker in the SEC tickers file (002 R-106).
     SEC_FIRST_LISTED = "SEC_FIRST_LISTED"
+
+
+class SizeMeasure(StrEnum):
+    """What a company's size is judged on (R-214); the first one the company has wins."""
+
+    MARKET_CAP = "MARKET_CAP"
+    PUBLIC_FLOAT = "PUBLIC_FLOAT"
 
 
 def _check_range(sic_range: tuple[int, int]) -> tuple[int, int]:
@@ -75,11 +85,61 @@ class ListingOverride(_Frozen):
     reason: str = Field(min_length=1)
 
 
+class MarketCapSize(_Frozen):
+    retain_usd: Decimal = Field(gt=0)
+    # Dropped only after market cap stayed below `retain_usd` on every run for this long.
+    retain_period_months: int = Field(ge=1)
+    # A latest market cap older than this is not used; the company falls back to its float.
+    max_measure_age_trading_days: int = Field(ge=1)
+
+
+class PublicFloatSize(_Frozen):
+    """002's rule, unchanged."""
+
+    retain_usd: Decimal = Field(gt=0)
+    retain_consecutive_reports: int = Field(ge=1)
+
+
+class SizeRules(_Frozen):
+    measure_preference: list[SizeMeasure] = Field(min_length=1)
+    admission_usd: Decimal = Field(gt=0)
+    market_cap: MarketCapSize
+    public_float: PublicFloatSize
+    # Quarters of SEC shares-outstanding frames read to estimate a newcomer's market cap.
+    candidate_shares_frames_quarters: int = Field(ge=1, le=16)
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Self:
+        if len(set(self.measure_preference)) != len(self.measure_preference):
+            raise ValueError("size.measure_preference lists a measure more than once")
+        if self.market_cap.retain_usd > self.admission_usd:
+            raise ValueError("size.market_cap.retain_usd must not exceed size.admission_usd")
+        if self.public_float.retain_usd > self.admission_usd:
+            raise ValueError("size.public_float.retain_usd must not exceed size.admission_usd")
+        return self
+
+
+class LiquidityRules(_Frozen):
+    # The most-traded listing's typical daily traded value (USD) needed for admission.
+    admission_adtv_usd: Decimal = Field(gt=0)
+    retain_period_months: int = Field(ge=1)
+    # Days of bars read for a newcomer to measure its traded value.
+    candidate_history_days: int = Field(ge=1)
+
+
+class ListingRules(_Frozen):
+    # EODHD's `Type` strings that become listings (confirmed in the Phase 0 check).
+    security_types: list[str] = Field(min_length=1)
+    primary_listing_rule: PrimaryListingRule
+    # Another class becomes primary only when it trades this much more than the current one.
+    primary_switch_margin: Decimal = Field(ge=0, lt=1)
+
+
 class UniverseRules(_Frozen):
     version: str
-    size_threshold_usd: Decimal = Field(gt=0)
-    retain_threshold_usd: Decimal = Field(gt=0)
-    retain_consecutive_reports: int = Field(ge=1)
+    size: SizeRules
+    liquidity: LiquidityRules
+    listings: ListingRules
     public_float_lookback_quarters: int = Field(ge=1, le=16)
     max_annual_report_age_months: int = Field(ge=1)
     exchanges: dict[str, Mic] = Field(min_length=1)
@@ -88,7 +148,6 @@ class UniverseRules(_Frozen):
     exclude_missing_sic: bool
     allowed_entity_types: list[str] = Field(min_length=1)
     excluded_ticker_patterns: list[re.Pattern[str]]
-    primary_listing_rule: PrimaryListingRule
     classification: list[ClassificationRule]
     classification_exceptions: list[ClassificationException] = []
     listing_overrides: list[ListingOverride] = []
@@ -108,8 +167,6 @@ class UniverseRules(_Frozen):
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:
-        if self.retain_threshold_usd > self.size_threshold_usd:
-            raise ValueError("retain_threshold_usd must not exceed size_threshold_usd")
         ciks = [e.cik for e in self.classification_exceptions]
         if len(ciks) != len(set(ciks)):
             raise ValueError("classification_exceptions lists a CIK more than once")
@@ -124,6 +181,19 @@ class UniverseRules(_Frozen):
     @property
     def rule_set_version(self) -> str:
         return f"universe-rules@{self.version}"
+
+    # 002's names for the public-float rule, which 2.0.0 keeps as the fallback.
+    @property
+    def size_threshold_usd(self) -> Decimal:
+        return self.size.admission_usd
+
+    @property
+    def retain_threshold_usd(self) -> Decimal:
+        return self.size.public_float.retain_usd
+
+    @property
+    def retain_consecutive_reports(self) -> int:
+        return self.size.public_float.retain_consecutive_reports
 
     def scorecard_for(self, cik: int, sic: int | None) -> Scorecard:
         """Exceptions first, then the SIC table (first match wins), else GENERAL (R-107)."""

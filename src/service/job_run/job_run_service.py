@@ -158,6 +158,8 @@ class JobRunService:
             "written": counts.written,
             "durationMs": round((self._clock.monotonic() - started) * 1000),
             "ruleSetVersion": run.rule_set_version,
+            "providerCalls": counts.provider_calls,
+            "outcomeDetail": None if counts.outcome_detail is None else counts.outcome_detail.value,
         }
         if reason is not None:
             fields["failureReason"] = reason

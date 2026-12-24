@@ -61,7 +61,10 @@ async def main(
         print(f"error: {exc}", file=sys.stderr)  # noqa: T201
         return exit_codes.CONFIGURATION
 
-    configure_logging(settings.logging.level)
+    token = settings.eodhd.eodhd_api_token
+    configure_logging(
+        settings.logging.level, secrets=[] if token is None else [token.get_secret_value()]
+    )
     dependencies = build_dependencies(settings)
     try:
         return await _run(job_name, settings, dependencies)

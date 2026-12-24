@@ -17,9 +17,10 @@ from model.domain.company import (
     InactiveReason,
     PublicFloat,
 )
-from model.rules.universe_rules import Scorecard
+from model.rules.universe_rules import Scorecard, SizeMeasure
 from repository.company.company_entity import CompanyEntity
 from repository.database.errors import translate_connection_errors
+from repository.listing.listing_entity import ListingEntity
 
 COUNTRY = "US"
 REPORTING_STANDARD = "US_GAAP"
@@ -47,6 +48,9 @@ def _columns(company: Company) -> dict[str, Any]:
         "below_retain_count": company.below_retain_count,
         "universe_rules_version": company.universe_rules_version,
         "latest_annual_accession": company.latest_annual_accession,
+        "size_measure": company.size_measure.value,
+        "size_below_since": company.size_below_since,
+        "liquidity_below_since": company.liquidity_below_since,
     }
 
 
@@ -74,6 +78,9 @@ def _to_model(entity: CompanyEntity) -> Company:
         below_retain_count=entity.below_retain_count,
         universe_rules_version=entity.universe_rules_version,
         latest_annual_accession=entity.latest_annual_accession,
+        size_measure=SizeMeasure(entity.size_measure),
+        size_below_since=entity.size_below_since,
+        liquidity_below_since=entity.liquidity_below_since,
     )
 
 
@@ -114,9 +121,15 @@ class CompanyRepository:
 
     async def needing_facts(self, rules_version: str) -> list[FactsTarget]:
         """Active companies with an unloaded 10-K, loaded under other rules, or never loaded."""
-        c = CompanyEntity
+        c, listing = CompanyEntity, ListingEntity
+        live = (
+            select(func.count())
+            .where(listing.company_id == c.id, listing.delisted_on.is_(None))
+            .correlate(c)
+            .scalar_subquery()
+        )
         query = (
-            select(c.id, c.cik, c.scorecard_model, c.latest_annual_accession)
+            select(c.id, c.cik, c.scorecard_model, c.latest_annual_accession, live.label("live"))
             .where(c.status == CompanyStatus.ACTIVE.value)
             .where(
                 or_(
@@ -135,9 +148,28 @@ class CompanyRepository:
                 cik=row.cik,
                 scorecard=Scorecard(row.scorecard_model),
                 latest_annual_accession=row.latest_annual_accession,
+                live_listings=row.live,
             )
             for row in rows
         ]
+
+    async def set_share_class_basis(self, company_id: UUID, member: str | None) -> None:
+        """The class whose splits apply to the company's share facts (003 R-212); None = primary."""
+        async with translate_connection_errors():
+            await self._session.execute(
+                update(CompanyEntity)
+                .where(CompanyEntity.id == company_id)
+                .values(share_class_basis=member)
+            )
+
+    async def mark_class_facts_loaded(self, company_id: UUID) -> None:
+        """Per-class counts read (R-211): the company's market measures may now be computed."""
+        async with translate_connection_errors():
+            await self._session.execute(
+                update(CompanyEntity)
+                .where(CompanyEntity.id == company_id)
+                .values(class_facts_loaded_at=func.now())
+            )
 
     async def mark_facts_loaded(
         self, company_id: UUID, accession: str | None, rules_version: str

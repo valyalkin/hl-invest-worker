@@ -1,0 +1,1085 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xbrl
+  xmlns="http://www.xbrl.org/2003/instance"
+  xmlns:country="http://xbrl.sec.gov/country/2017-01-31"
+  xmlns:dei="http://xbrl.sec.gov/dei/2019-01-31"
+  xmlns:iso4217="http://www.xbrl.org/2003/iso4217"
+  xmlns:link="http://www.xbrl.org/2003/linkbase"
+  xmlns:srt="http://fasb.org/srt/2019-01-31"
+  xmlns:us-gaap="http://fasb.org/us-gaap/2019-01-31"
+  xmlns:v="http://wwww.visa.com/20190930"
+  xmlns:xbrldi="http://xbrl.org/2006/xbrldi"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<context id="FD2019Q4YTD">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+        </entity>
+        <period>
+            <startDate>2018-10-01</startDate>
+            <endDate>2019-09-30</endDate>
+        </period>
+    </context>
+<context id="I2020Q1NOV08_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-11-08</instant>
+        </period>
+    </context>
+<context id="I2020Q1NOV08_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassCMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-11-08</instant>
+        </period>
+    </context>
+<context id="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2018-10-01</startDate>
+            <endDate>2019-09-30</endDate>
+        </period>
+    </context>
+<context id="I2020Q1NOV08_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-11-08</instant>
+        </period>
+    </context>
+<context id="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassCMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2018-10-01</startDate>
+            <endDate>2019-09-30</endDate>
+        </period>
+    </context>
+<context id="FI2018Q4_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesCPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2018-09-30</instant>
+        </period>
+    </context>
+<context id="FI2019Q4">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+        </entity>
+        <period>
+            <instant>2019-09-30</instant>
+        </period>
+    </context>
+<context id="FI2018Q4">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+        </entity>
+        <period>
+            <instant>2018-09-30</instant>
+        </period>
+    </context>
+<context id="FI2018Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2018-09-30</instant>
+        </period>
+    </context>
+<context id="FI2019Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-09-30</instant>
+        </period>
+    </context>
+<context id="FI2018Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassCMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2018-09-30</instant>
+        </period>
+    </context>
+<context id="FI2019Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-09-30</instant>
+        </period>
+    </context>
+<context id="FI2018Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2018-09-30</instant>
+        </period>
+    </context>
+<context id="FI2019Q4_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesCPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-09-30</instant>
+        </period>
+    </context>
+<context id="FI2018Q4_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesBPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2018-09-30</instant>
+        </period>
+    </context>
+<context id="FI2019Q4_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesBPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-09-30</instant>
+        </period>
+    </context>
+<context id="FI2019Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassCMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-09-30</instant>
+        </period>
+    </context>
+<context id="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2017-10-01</startDate>
+            <endDate>2018-09-30</endDate>
+        </period>
+    </context>
+<context id="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2016-10-01</startDate>
+            <endDate>2017-09-30</endDate>
+        </period>
+    </context>
+<context id="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2016-10-01</startDate>
+            <endDate>2017-09-30</endDate>
+        </period>
+    </context>
+<context id="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2018-10-01</startDate>
+            <endDate>2019-09-30</endDate>
+        </period>
+    </context>
+<context id="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassCMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2017-10-01</startDate>
+            <endDate>2018-09-30</endDate>
+        </period>
+    </context>
+<context id="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2017-10-01</startDate>
+            <endDate>2018-09-30</endDate>
+        </period>
+    </context>
+<context id="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassCMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2016-10-01</startDate>
+            <endDate>2017-09-30</endDate>
+        </period>
+    </context>
+<context id="FD2018Q4YTD_us-gaap_StatementEquityComponentsAxis_v_RighttoRecoverforCoveredLossesMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementEquityComponentsAxis">v:RighttoRecoverforCoveredLossesMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2017-10-01</startDate>
+            <endDate>2018-09-30</endDate>
+        </period>
+    </context>
+<context id="FD2018Q4YTD_us-gaap_StatementEquityComponentsAxis_us-gaap_PreferredStockMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementEquityComponentsAxis">us-gaap:PreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2017-10-01</startDate>
+            <endDate>2018-09-30</endDate>
+        </period>
+    </context>
+<context id="FD2019Q4YTD_us-gaap_StatementEquityComponentsAxis_us-gaap_PreferredStockMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementEquityComponentsAxis">us-gaap:PreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2018-10-01</startDate>
+            <endDate>2019-09-30</endDate>
+        </period>
+    </context>
+<context id="FD2019Q4YTD_us-gaap_StatementEquityComponentsAxis_v_RighttoRecoverforCoveredLossesMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementEquityComponentsAxis">v:RighttoRecoverforCoveredLossesMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2018-10-01</startDate>
+            <endDate>2019-09-30</endDate>
+        </period>
+    </context>
+<context id="FD2017Q4YTD_us-gaap_StatementEquityComponentsAxis_v_RighttoRecoverforCoveredLossesMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementEquityComponentsAxis">v:RighttoRecoverforCoveredLossesMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2016-10-01</startDate>
+            <endDate>2017-09-30</endDate>
+        </period>
+    </context>
+<context id="FD2017Q4YTD_us-gaap_StatementEquityComponentsAxis_us-gaap_PreferredStockMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementEquityComponentsAxis">us-gaap:PreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2016-10-01</startDate>
+            <endDate>2017-09-30</endDate>
+        </period>
+    </context>
+<context id="D2018Q4SD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesCPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2018-09-30</startDate>
+            <endDate>2018-09-30</endDate>
+        </period>
+    </context>
+<context id="D2019Q4CLB_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesCPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2019-09-30</startDate>
+            <endDate>2019-09-30</endDate>
+        </period>
+    </context>
+<context id="D2018Q4SD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesBPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2018-09-30</startDate>
+            <endDate>2018-09-30</endDate>
+        </period>
+    </context>
+<context id="D2019Q4CLB_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesBPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2019-09-30</startDate>
+            <endDate>2019-09-30</endDate>
+        </period>
+    </context>
+<context id="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember_us-gaap_StatementEquityComponentsAxis_us-gaap_PreferredStockMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesCPreferredStockMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="us-gaap:StatementEquityComponentsAxis">us-gaap:PreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2018-10-01</startDate>
+            <endDate>2019-09-30</endDate>
+        </period>
+    </context>
+<context id="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember_us-gaap_StatementEquityComponentsAxis_us-gaap_PreferredStockMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesBPreferredStockMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="us-gaap:StatementEquityComponentsAxis">us-gaap:PreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2018-10-01</startDate>
+            <endDate>2019-09-30</endDate>
+        </period>
+    </context>
+<context id="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesCPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2016-10-01</startDate>
+            <endDate>2017-09-30</endDate>
+        </period>
+    </context>
+<context id="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesBPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2017-10-01</startDate>
+            <endDate>2018-09-30</endDate>
+        </period>
+    </context>
+<context id="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesCPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2018-10-01</startDate>
+            <endDate>2019-09-30</endDate>
+        </period>
+    </context>
+<context id="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesCPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2017-10-01</startDate>
+            <endDate>2018-09-30</endDate>
+        </period>
+    </context>
+<context id="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesBPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2016-10-01</startDate>
+            <endDate>2017-09-30</endDate>
+        </period>
+    </context>
+<context id="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesBPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2018-10-01</startDate>
+            <endDate>2019-09-30</endDate>
+        </period>
+    </context>
+<context id="D2016Q4Sep30_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesBPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2016-09-30</startDate>
+            <endDate>2016-09-30</endDate>
+        </period>
+    </context>
+<context id="FD2019Q4YTD_us-gaap_BusinessAcquisitionAxis_v_VisaEuropeMember_us-gaap_StatementClassOfStockAxis_us-gaap_PreferredClassAMember">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:BusinessAcquisitionAxis">v:VisaEuropeMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:PreferredClassAMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2018-10-01</startDate>
+            <endDate>2019-09-30</endDate>
+        </period>
+    </context>
+<dei:EntityCentralIndexKey
+      contextRef="FD2019Q4YTD"
+      id="Fact-1C1BAE34DB02B341BA1EAA90ABA68838-wk-Fact-1C1BAE34DB02B341BA1EAA90ABA68838">0001403161</dei:EntityCentralIndexKey>
+<dei:DocumentType
+      contextRef="FD2019Q4YTD"
+      id="d6135457e760-wk-Fact-AB5398FAD471C90D62E297A37C8AAF80">10-K</dei:DocumentType>
+<dei:DocumentPeriodEndDate
+      contextRef="FD2019Q4YTD"
+      id="d6135457e787-wk-Fact-5A66B09F1889F0FEE566380F3606E639">2019-09-30</dei:DocumentPeriodEndDate>
+<dei:TradingSymbol
+      contextRef="FD2019Q4YTD"
+      id="d6135457e1052-wk-Fact-B83970052A6F37E19E9197AFBA323357">V</dei:TradingSymbol>
+<dei:SecurityExchangeName
+      contextRef="FD2019Q4YTD"
+      id="d6135457e1062-wk-Fact-AB3117A3491D3B7F2D3697AFBB613A16">NYSE</dei:SecurityExchangeName>
+<dei:EntityCommonStockSharesOutstanding
+      contextRef="I2020Q1NOV08_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember"
+      decimals="INF"
+      id="d6135457e1269-wk-Fact-F0BE7B7D5D456ED9B41FAA90AB8CE006"
+      unitRef="shares">1712677044</dei:EntityCommonStockSharesOutstanding>
+<dei:EntityCommonStockSharesOutstanding
+      contextRef="I2020Q1NOV08_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember"
+      decimals="INF"
+      id="d6135457e1273-wk-Fact-515EFB952C6CADF78662AA90ABDECF66"
+      unitRef="shares">245513385</dei:EntityCommonStockSharesOutstanding>
+<dei:EntityCommonStockSharesOutstanding
+      contextRef="I2020Q1NOV08_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember"
+      decimals="INF"
+      id="d6135457e1277-wk-Fact-D7792DC87DF3A5F509D2AA90ABA87FE3"
+      unitRef="shares">11133345</dei:EntityCommonStockSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember"
+      decimals="-6"
+      id="d6167164e2600-wk-Fact-11184673EF42EB21F4C0AA90ABDC4EEB"
+      unitRef="shares">1742000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember"
+      decimals="-6"
+      id="d6167164e2619-wk-Fact-E7B7794DCA69B9EE080CAA90ABD212D4"
+      unitRef="shares">1792000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember"
+      decimals="-6"
+      id="d6167164e2638-wk-Fact-B2102B032A80681A497DAA90AB87C6DF"
+      unitRef="shares">1845000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember"
+      decimals="-6"
+      id="d6167164e2659-wk-Fact-8B16CDA4231C531C8ED6AA90AB86F1CD"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember"
+      decimals="-6"
+      id="d6167164e2678-wk-Fact-0A9E7FB9792733CC4589AA90ABD5DB83"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember"
+      decimals="-6"
+      id="d6167164e2697-wk-Fact-07CC2455696E5FCCB33FAA90ABDAFD91"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember"
+      decimals="-6"
+      id="d6167164e2718-wk-Fact-C6252B64A69ED9A21AE1AA90ABDC96D2"
+      unitRef="shares">12000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember"
+      decimals="-6"
+      id="d6167164e2737-wk-Fact-909DDBC7C1AB765FD122AA90ABDC2A5B"
+      unitRef="shares">12000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember"
+      decimals="-6"
+      id="d6167164e2756-wk-Fact-475726FF711BB009A719AA90ABCDAE0C"
+      unitRef="shares">14000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember"
+      decimals="-6"
+      id="d6167164e3203-wk-Fact-95C8C3A15C6CC0A51FFBAA90ABD43651"
+      unitRef="shares">2272000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember"
+      decimals="-6"
+      id="d6167164e3222-wk-Fact-75740F033666ECB481D4AA90ABC6E7D0"
+      unitRef="shares">2329000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember"
+      decimals="-6"
+      id="d6167164e3241-wk-Fact-7898A3C61BC11988EE93AA90ABDC253C"
+      unitRef="shares">2395000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember"
+      decimals="-6"
+      id="d6167164e3262-wk-Fact-6E9B1E6487E84467213DAA90ABCB8170"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember"
+      decimals="-6"
+      id="d6167164e3281-wk-Fact-FE93ECA8DE3446D69A60AA90ABCE3FAF"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember"
+      decimals="-6"
+      id="d6167164e3300-wk-Fact-D84509346F56E527F30DAA90ABD32543"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember"
+      decimals="-6"
+      id="d6167164e3321-wk-Fact-3ED98F2A9F4C281756EAAA90ABC8EDA2"
+      unitRef="shares">12000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember"
+      decimals="-6"
+      id="d6167164e3340-wk-Fact-B96ED4F46ECCACCFE75AAA90ABC19096"
+      unitRef="shares">12000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember"
+      decimals="-6"
+      id="d6167164e3359-wk-Fact-D57E38A8A56A81B9B7D0AA90ABDC945F"
+      unitRef="shares">14000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="FD2017Q4YTD_us-gaap_StatementEquityComponentsAxis_us-gaap_PreferredStockMember"
+      decimals="-6"
+      id="d6188335e2661-wk-Fact-C50C11BB0E162586EDB1AA90ABD2560F"
+      unitRef="usd">-191000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="FD2017Q4YTD_us-gaap_StatementEquityComponentsAxis_v_RighttoRecoverforCoveredLossesMember"
+      decimals="-6"
+      id="d6188335e2702-wk-Fact-05832F2B1ABEBD0B84B6210B20331A22"
+      unitRef="usd">191000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="FD2018Q4YTD_us-gaap_StatementEquityComponentsAxis_us-gaap_PreferredStockMember"
+      decimals="-6"
+      id="d6188335e6729-wk-Fact-0E6C6E19D7BD26381BAAAA90AB453266"
+      unitRef="usd">-56000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="FD2018Q4YTD_us-gaap_StatementEquityComponentsAxis_v_RighttoRecoverforCoveredLossesMember"
+      decimals="-6"
+      id="d6188335e6749-wk-Fact-8ABA11AEE5866FDF155EAA90AB400138"
+      unitRef="usd">56000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="FD2019Q4YTD_us-gaap_StatementEquityComponentsAxis_us-gaap_PreferredStockMember"
+      decimals="-6"
+      id="d6188335e10382-wk-Fact-36DF4916589030987A1BAA90AB8FC175"
+      unitRef="usd">-8000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="FD2019Q4YTD_us-gaap_StatementEquityComponentsAxis_v_RighttoRecoverforCoveredLossesMember"
+      decimals="-6"
+      id="d6188335e10402-wk-Fact-19E247D1B350C1594A54AA90AB5904C3"
+      unitRef="usd">8000000</v:RecoveryThroughConversionRateAdjustment>
+<v:VECoveredLossMaximumAmountofLosstoAllowAdjustmentofConversionRateduringSixmonthPeriod
+      contextRef="FD2019Q4YTD"
+      decimals="-6"
+      id="d6192247e1290-wk-Fact-7BBE8CA34B164C5F5C40AA90ABC83AB2"
+      unitRef="eur">20000000</v:VECoveredLossMaximumAmountofLosstoAllowAdjustmentofConversionRateduringSixmonthPeriod>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="FD2019Q4YTD_us-gaap_StatementEquityComponentsAxis_v_RighttoRecoverforCoveredLossesMember"
+      decimals="-6"
+      id="d6192247e1301-wk-Fact-19E247D1B350C1594A54AA90AB5904C3"
+      unitRef="usd">8000000</v:RecoveryThroughConversionRateAdjustment>
+<v:PreferredStockConversionRate
+      contextRef="D2018Q4SD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember"
+      decimals="INF"
+      id="d6192247e1305-wk-Fact-8BEEBD8BB02AE963773A93422BEE5EF7"
+      unitRef="number">12.955</v:PreferredStockConversionRate>
+<v:PreferredStockConversionRate
+      contextRef="D2018Q4SD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember"
+      decimals="INF"
+      id="d6192247e1311-wk-Fact-28A1EA9C9B70C79E25A09342A78B994C"
+      unitRef="number">13.888</v:PreferredStockConversionRate>
+<v:PreferredStockConversionRate
+      contextRef="D2019Q4CLB_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember"
+      decimals="INF"
+      id="d6192247e1322-wk-Fact-B7C3FBF8D0E0959BF9BDAA90ABDF9A25"
+      unitRef="number">12.936</v:PreferredStockConversionRate>
+<v:PreferredStockConversionRate
+      contextRef="D2019Q4CLB_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember"
+      decimals="INF"
+      id="d6192247e1326-wk-Fact-00249AC8F53AB62B15DAAA90ABCF3230"
+      unitRef="number">13.884</v:PreferredStockConversionRate>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember_us-gaap_StatementEquityComponentsAxis_us-gaap_PreferredStockMember"
+      decimals="-6"
+      id="d6192247e1682-wk-Fact-81C265D4349F1DA56701AA90AB90371A"
+      unitRef="usd">6000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember_us-gaap_StatementEquityComponentsAxis_us-gaap_PreferredStockMember"
+      decimals="-6"
+      id="d6192247e1702-wk-Fact-E380C23FA271B26E8B1BAA90AB8DF6F5"
+      unitRef="usd">2000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="FD2019Q4YTD_us-gaap_StatementEquityComponentsAxis_v_RighttoRecoverforCoveredLossesMember"
+      decimals="-6"
+      id="d6192247e1722-wk-Fact-19E247D1B350C1594A54AA90AB5904C3"
+      unitRef="usd">8000000</v:RecoveryThroughConversionRateAdjustment>
+<v:PreferredStockAsConvertedValueandBookValueTableTextBlock
+      contextRef="FD2019Q4YTD"
+      id="TextSelection-DDDBFA235132CAC02860AA90AC16DA41-0-wk-Fact-08088F349B648D439609AA90ABE279B1">&lt;div style="line-height:120%;padding-top:12px;text-align:justify;text-indent:30px;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;The following table&lt;/span&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;sup style="vertical-align:top;line-height:120%;font-size:6pt"&gt;(1)&lt;/sup&gt;&lt;/span&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt; sets forth the as-converted value of the preferred stock available to recover VE territory covered losses compared to the book value of preferred shares recorded in stockholders&#x2019; equity within the Company&#x2019;s consolidated balance sheets as of &lt;/span&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;September&#160;30, 2019&lt;/span&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt; and &lt;/span&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;2018&lt;/span&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;: &lt;/span&gt;&lt;/div&gt;&lt;div style="line-height:120%;text-align:center;font-size:10pt;"&gt;&lt;div style="padding-left:0px;text-indent:0px;line-height:normal;padding-top:10px;"&gt;&lt;table cellpadding="0" cellspacing="0" style="font-family:Times New Roman;font-size:10pt;margin-left:auto;margin-right:auto;width:100%;border-collapse:collapse;text-align:left;"&gt;&lt;tr&gt;&lt;td colspan="16"/&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="width:45%;"/&gt;&lt;td style="width:1%;"/&gt;&lt;td style="width:11%;"/&gt;&lt;td style="width:1%;"/&gt;&lt;td style="width:1%;"/&gt;&lt;td style="width:1%;"/&gt;&lt;td style="width:11%;"/&gt;&lt;td style="width:1%;"/&gt;&lt;td style="width:1%;"/&gt;&lt;td style="width:1%;"/&gt;&lt;td style="width:11%;"/&gt;&lt;td style="width:1%;"/&gt;&lt;td style="width:1%;"/&gt;&lt;td style="width:1%;"/&gt;&lt;td style="width:11%;"/&gt;&lt;td style="width:1%;"/&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="7" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;September&#160;30, 2019&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="7" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;September 30, 2018&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="3" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;As-converted Value of Preferred Stock&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;&lt;sup style="vertical-align:top;line-height:120%;font-size:5pt"&gt;(2)&lt;/sup&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="3" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;Book Value of Preferred Stock&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="3" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;border-top:1px solid #000000;"&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;As-converted Value of Preferred Stock&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;&lt;sup style="vertical-align:top;line-height:120%;font-size:5pt"&gt;(3)&lt;/sup&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="3" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;border-top:1px solid #000000;"&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;Book Value of Preferred Stock&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="15" style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;(in millions)&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;UK&amp;amp;I preferred stock&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;$&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;5,519&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;$&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;2,285&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;$&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;4,823&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;$&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;2,291&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;Europe preferred stock&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;7,539&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;3,177&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:1px solid #000000;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;6,580&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:1px solid #000000;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;3,179&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:1px solid #000000;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;Total&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;border-top:1px solid #000000;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;13,058&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;border-top:1px solid #000000;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;border-top:1px solid #000000;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;5,462&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;border-top:1px solid #000000;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;border-top:1px solid #000000;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;11,403&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;border-top:1px solid #000000;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;border-top:1px solid #000000;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;5,470&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;border-top:1px solid #000000;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:bottom;padding-left:12px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;Less: right to recover for covered losses&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;(171&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-right:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;)&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;(171&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:1px solid #000000;padding-right:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;)&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;(7&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:1px solid #000000;padding-right:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;)&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;(7&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:1px solid #000000;padding-right:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;)&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;Total recovery for covered losses available&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:3px double #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;background-color:#cceeff;border-top:1px solid #000000;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;$&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:3px double #000000;background-color:#cceeff;padding-top:2px;padding-bottom:2px;border-top:1px solid #000000;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;12,887&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:3px double #000000;background-color:#cceeff;border-top:1px solid #000000;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:3px double #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;background-color:#cceeff;border-top:1px solid #000000;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;$&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:3px double #000000;background-color:#cceeff;padding-top:2px;padding-bottom:2px;border-top:1px solid #000000;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;5,291&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:3px double #000000;background-color:#cceeff;border-top:1px solid #000000;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:3px double #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;background-color:#cceeff;border-top:1px solid #000000;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;$&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:3px double #000000;background-color:#cceeff;padding-top:2px;padding-bottom:2px;border-top:1px solid #000000;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;11,396&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:3px double #000000;background-color:#cceeff;border-top:1px solid #000000;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:3px double #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;background-color:#cceeff;border-top:1px solid #000000;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;$&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:3px double #000000;background-color:#cceeff;padding-top:2px;padding-bottom:2px;border-top:1px solid #000000;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;5,463&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:3px double #000000;background-color:#cceeff;border-top:1px solid #000000;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/div&gt;&lt;table cellpadding="0" cellspacing="0" style="padding-top:12px;font-family:Times New Roman; font-size:10pt;"&gt;&lt;tr&gt;&lt;td style="width:18px;"/&gt;&lt;td/&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:top"&gt;&lt;div style="line-height:120%;font-size:8pt;padding-left:0px;"&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;&lt;sup style="vertical-align:top;line-height:120%;font-size:5pt"&gt;(1)&lt;/sup&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:top;"&gt;&lt;div style="line-height:120%;text-align:justify;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;Figures in the table may not recalculate exactly due to rounding. As-converted and book values are based on unrounded numbers.&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;table cellpadding="0" cellspacing="0" style="font-family:Times New Roman; font-size:10pt;"&gt;&lt;tr&gt;&lt;td style="width:18px;"/&gt;&lt;td/&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:top"&gt;&lt;div style="line-height:120%;font-size:8pt;padding-left:0px;"&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;&lt;sup style="vertical-align:top;line-height:120%;font-size:5pt"&gt;(2)&lt;/sup&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:top;"&gt;&lt;div style="line-height:120%;text-align:justify;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;The as-converted value of preferred stock is calculated as the product of: (a) &lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;&lt;span&gt;2 million&lt;/span&gt;&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt; and &lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;&lt;span&gt;3 million&lt;/span&gt;&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt; shares of the UK&amp;amp;I and Europe preferred stock outstanding, respectively, as of &lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;September&#160;30, 2019&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;; (b) &lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;&lt;span&gt;12.936&lt;/span&gt;&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt; and &lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;&lt;span&gt;13.884&lt;/span&gt;&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;, the class A common stock conversion rate applicable to the UK&amp;amp;I and Europe preferred stock outstanding, respectively, as of &lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;September&#160;30, 2019&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;; and (c) &lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;&lt;span&gt;$172.01&lt;/span&gt;&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;, Visa&#x2019;s class A common stock closing stock price as of &lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;September&#160;30, 2019&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;. Earnings per share is calculated based on unrounded numbers.&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;div style="line-height:120%;font-size:8pt;padding-left:0px;"&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;&lt;sup style="vertical-align:top;line-height:120%;font-size:5pt"&gt;(3)&lt;/sup&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;div style="line-height:120%;text-align:justify;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;The as-converted value of preferred stock is calculated as the product of: (a) &lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;&lt;span&gt;2 million&lt;/span&gt;&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt; and &lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;&lt;span&gt;3 million&lt;/span&gt;&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt; shares of the UK&amp;amp;I and Europe preferred stock outstanding, respectively, as of &lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;September&#160;30, 2018&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;; (b) &lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;&lt;span&gt;12.955&lt;/span&gt;&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt; and &lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;&lt;span&gt;13.888&lt;/span&gt;&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;, the class A common stock conversion rate applicable to the UK&amp;amp;I and Europe preferred stock outstanding, respectively, as of &lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;September&#160;30, 2018&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;; and (c) &lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;&lt;span&gt;$150.09&lt;/span&gt;&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;, Visa&#x2019;s class A common stock closing stock price as of &lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;September&#160;30, 2018&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;. Earnings per share is calculated based on unrounded numbers.&lt;/span&gt;&lt;/div&gt;</v:PreferredStockAsConvertedValueandBookValueTableTextBlock>
+<v:PreferredStockConversionRate
+      contextRef="D2019Q4CLB_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember"
+      decimals="INF"
+      id="d6192247e2514-wk-Fact-B7C3FBF8D0E0959BF9BDAA90ABDF9A25"
+      unitRef="number">12.936</v:PreferredStockConversionRate>
+<v:PreferredStockConversionRate
+      contextRef="D2019Q4CLB_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember"
+      decimals="INF"
+      id="d6192247e2518-wk-Fact-00249AC8F53AB62B15DAAA90ABCF3230"
+      unitRef="number">13.884</v:PreferredStockConversionRate>
+<v:PreferredStockConversionRate
+      contextRef="D2018Q4SD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember"
+      decimals="INF"
+      id="d6192247e2559-wk-Fact-8BEEBD8BB02AE963773A93422BEE5EF7"
+      unitRef="number">12.955</v:PreferredStockConversionRate>
+<v:PreferredStockConversionRate
+      contextRef="D2018Q4SD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember"
+      decimals="INF"
+      id="d6192247e2563-wk-Fact-28A1EA9C9B70C79E25A09342A78B994C"
+      unitRef="number">13.888</v:PreferredStockConversionRate>
+<v:PreferredStockConversionRate
+      contextRef="D2016Q4Sep30_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember"
+      decimals="INF"
+      id="d6205936e778-wk-Fact-251B7D41FF3D42D1A731AA90AB7E7328"
+      unitRef="number">13.952</v:PreferredStockConversionRate>
+<v:ScheduleOfCommonStockAsConvertedTableTextBlock
+      contextRef="FD2019Q4YTD"
+      id="TextSelection-4222DFCEE788C37181DEAA90AC1BFC07-0-wk-Fact-DDB39BDE955C66193F79AA90AB52586E">&lt;div style="line-height:120%;padding-top:12px;text-align:left;text-indent:30px;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;The number of shares of each series and class, and the number of shares of class&#160;A common stock on an as-converted basis at &lt;/span&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;September&#160;30, 2019&lt;/span&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt; and &lt;/span&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;2018&lt;/span&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;, are as follows:&lt;/span&gt;&lt;div style="padding-left:0px;text-indent:0px;line-height:normal;padding-top:10px;"&gt;&lt;table cellpadding="0" cellspacing="0" style="font-family:Times New Roman;font-size:10pt;width:100%;border-collapse:collapse;text-align:left;"&gt;&lt;tr&gt;&lt;td colspan="18"/&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="width:27%;"/&gt;&lt;td style="width:10%;"/&gt;&lt;td style="width:1%;"/&gt;&lt;td style="width:1%;"/&gt;&lt;td style="width:9%;"/&gt;&lt;td style="width:1%;"/&gt;&lt;td style="width:3%;"/&gt;&lt;td style="width:9%;"/&gt;&lt;td style="width:1%;"/&gt;&lt;td style="width:3%;"/&gt;&lt;td style="width:10%;"/&gt;&lt;td style="width:1%;"/&gt;&lt;td style="width:1%;"/&gt;&lt;td style="width:9%;"/&gt;&lt;td style="width:1%;"/&gt;&lt;td style="width:3%;"/&gt;&lt;td style="width:9%;"/&gt;&lt;td style="width:1%;"/&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="8" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;September 30, 2019&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="8" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;September 30, 2018&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;Shares&lt;/span&gt;&lt;/div&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;Outstanding&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;Conversion Rate Into Class A Common Stock&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;As-converted Class&#160;A Common Stock&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;&lt;sup style="vertical-align:top;line-height:120%;font-size:5pt"&gt;(1)&lt;/sup&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;Shares&lt;/span&gt;&lt;/div&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;Outstanding&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;Conversion Rate Into Class A Common Stock&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;border-bottom:1px solid #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;As-converted Class&#160;A Common Stock&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;&lt;sup style="vertical-align:top;line-height:120%;font-size:5pt"&gt;(1)&lt;/sup&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="17" style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;border-top:1px solid #000000;"&gt;&lt;div style="text-align:center;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;font-weight:bold;"&gt;(in millions, except conversion rate)&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:top;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;UK&amp;amp;I preferred stock&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;2&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;12.9360&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;32&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;2&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;12.9550&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;32&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;Europe preferred stock&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;3&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;13.8840&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;44&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;3&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;13.8880&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;44&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:top;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;Class&#160;A common stock&lt;/span&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;sup style="vertical-align:top;line-height:120%;font-size:6pt"&gt;(2)&lt;/sup&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;1,718&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&#x2014;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;1,718&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;1,768&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&#x2014;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;1,768&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;Class B common stock&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;245&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;1.6228&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="text-align:left;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;&lt;sup style="vertical-align:top;line-height:120%;font-size:5pt"&gt;(3)&lt;/sup&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;398&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;245&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;1.6298&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="text-align:left;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;&lt;sup style="vertical-align:top;line-height:120%;font-size:5pt"&gt;(3)&lt;/sup&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;400&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:top;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;Class C common stock&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;11&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;4.0000&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;45&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;12&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;4.0000&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;padding-left:2px;padding-top:2px;padding-bottom:2px;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;47&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;background-color:#cceeff;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;Total&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:3px double #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;border-top:1px solid #000000;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;font-weight:bold;"&gt;&lt;span&gt;2,237&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:3px double #000000;border-top:1px solid #000000;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;padding-left:2px;padding-top:2px;padding-bottom:2px;padding-right:2px;"&gt;&lt;div style="overflow:hidden;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:3px double #000000;padding-left:2px;padding-top:2px;padding-bottom:2px;border-top:1px solid #000000;"&gt;&lt;div style="text-align:right;font-size:10pt;"&gt;&lt;span style="font-family:Arial;font-size:10pt;"&gt;&lt;span&gt;2,291&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:bottom;border-bottom:3px double #000000;border-top:1px solid #000000;"&gt;&lt;div style="text-align:left;font-size:10pt;"&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;span style="font-family:inherit;font-size:10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;table cellpadding="0" cellspacing="0" style="padding-top:12px;font-family:Times New Roman; font-size:10pt;"&gt;&lt;tr&gt;&lt;td style="width:18px;"/&gt;&lt;td/&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:top"&gt;&lt;div style="line-height:120%;font-size:8pt;padding-left:0px;"&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;&lt;sup style="vertical-align:top;line-height:120%;font-size:5pt"&gt;(1)&lt;/sup&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:top;"&gt;&lt;div style="line-height:120%;text-align:justify;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;Figures in the table may not recalculate exactly due to rounding. As-converted class A common stock is calculated based on unrounded numbers.&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;table cellpadding="0" cellspacing="0" style="font-family:Times New Roman; font-size:10pt;"&gt;&lt;tr&gt;&lt;td style="width:18px;"/&gt;&lt;td/&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="vertical-align:top"&gt;&lt;div style="line-height:120%;font-size:8pt;padding-left:0px;"&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;&lt;sup style="vertical-align:top;line-height:120%;font-size:5pt"&gt;(2)&lt;/sup&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td style="vertical-align:top;"&gt;&lt;div style="line-height:120%;text-align:justify;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;Class A common stock shares outstanding reflect repurchases settled on or before &lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;September&#160;30, 2019&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt; and &lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;2018&lt;/span&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;. &lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;div style="line-height:120%;font-size:8pt;padding-left:0px;"&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;&lt;sup style="vertical-align:top;line-height:120%;font-size:5pt"&gt;(3)&lt;/sup&gt;&#160;&lt;/span&gt;&lt;/div&gt;&lt;div style="line-height:120%;text-align:justify;font-size:8pt;"&gt;&lt;span style="font-family:Arial;font-size:8pt;"&gt;The class B to class A common stock conversion rate is presented on a rounded basis. Conversion calculations for dividend payments are based on a conversion rate rounded to the tenth decimal.&lt;/span&gt;&lt;/div&gt;</v:ScheduleOfCommonStockAsConvertedTableTextBlock>
+<v:PreferredStockConversionRate
+      contextRef="D2019Q4CLB_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember"
+      decimals="INF"
+      id="d6205936e1139-wk-Fact-B7C3FBF8D0E0959BF9BDAA90ABDF9A25"
+      unitRef="number">12.9360</v:PreferredStockConversionRate>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="FI2019Q4_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember"
+      decimals="-6"
+      id="d6205936e1153-wk-Fact-8C85C322D133ED267D13AA90AB5E9CC7"
+      unitRef="shares">32000000</v:SharesOutstandingAsConvertedBasis>
+<v:PreferredStockConversionRate
+      contextRef="D2018Q4SD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember"
+      decimals="INF"
+      id="d6205936e1182-wk-Fact-8BEEBD8BB02AE963773A93422BEE5EF7"
+      unitRef="number">12.9550</v:PreferredStockConversionRate>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="FI2018Q4_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember"
+      decimals="-6"
+      id="d6205936e1196-wk-Fact-58627D6B94D341478E9F98BF389A08A1"
+      unitRef="shares">32000000</v:SharesOutstandingAsConvertedBasis>
+<v:PreferredStockConversionRate
+      contextRef="D2019Q4CLB_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember"
+      decimals="INF"
+      id="d6205936e1225-wk-Fact-00249AC8F53AB62B15DAAA90ABCF3230"
+      unitRef="number">13.8840</v:PreferredStockConversionRate>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="FI2019Q4_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember"
+      decimals="-6"
+      id="d6205936e1239-wk-Fact-DCDC6F9F22307DC113C8AA90AB5E37CD"
+      unitRef="shares">44000000</v:SharesOutstandingAsConvertedBasis>
+<v:PreferredStockConversionRate
+      contextRef="D2018Q4SD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember"
+      decimals="INF"
+      id="d6205936e1268-wk-Fact-28A1EA9C9B70C79E25A09342A78B994C"
+      unitRef="number">13.8880</v:PreferredStockConversionRate>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="FI2018Q4_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember"
+      decimals="-6"
+      id="d6205936e1282-wk-Fact-66F6D83C3F2CB42C99CD98BF3C83485F"
+      unitRef="shares">44000000</v:SharesOutstandingAsConvertedBasis>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="FI2019Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember"
+      decimals="-6"
+      id="d6205936e1327-wk-Fact-5C78887C7AF22E4BCEEEAA90AB5DAE77"
+      unitRef="shares">1718000000</v:SharesOutstandingAsConvertedBasis>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="FI2018Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember"
+      decimals="-6"
+      id="d6205936e1370-wk-Fact-0F471DEFA6558A52499598BF3FF6EE28"
+      unitRef="shares">1768000000</v:SharesOutstandingAsConvertedBasis>
+<v:CommonStockConversionRate
+      contextRef="FI2019Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember"
+      decimals="INF"
+      id="d6205936e1399-wk-Fact-1FBDA98D25CDC83FB3E5AA90AB58CABB"
+      unitRef="number">1.6228</v:CommonStockConversionRate>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="FI2019Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember"
+      decimals="-6"
+      id="d6205936e1413-wk-Fact-0F9B6CED2FE1213235B6AA90AB575BD1"
+      unitRef="shares">398000000</v:SharesOutstandingAsConvertedBasis>
+<v:CommonStockConversionRate
+      contextRef="FI2018Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember"
+      decimals="INF"
+      id="d6205936e1442-wk-Fact-56C7FF535173AC08AAB998BF42E33F36"
+      unitRef="number">1.6298</v:CommonStockConversionRate>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="FI2018Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember"
+      decimals="-6"
+      id="d6205936e1456-wk-Fact-C364785A40318B72351498BF44525430"
+      unitRef="shares">400000000</v:SharesOutstandingAsConvertedBasis>
+<v:CommonStockConversionRate
+      contextRef="FI2019Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember"
+      decimals="INF"
+      id="d6205936e1485-wk-Fact-4030E0E82AD25D88F869AA90AB5793FE"
+      unitRef="number">4.0000</v:CommonStockConversionRate>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="FI2019Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember"
+      decimals="-6"
+      id="d6205936e1499-wk-Fact-C4B61730E7A7064D0A3EAA90AB5FE5B9"
+      unitRef="shares">45000000</v:SharesOutstandingAsConvertedBasis>
+<v:CommonStockConversionRate
+      contextRef="FI2018Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember"
+      decimals="INF"
+      id="d6205936e1528-wk-Fact-520EA8D7D52C2C58BBE098BF47448276"
+      unitRef="number">4.0000</v:CommonStockConversionRate>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="FI2018Q4_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember"
+      decimals="-6"
+      id="d6205936e1542-wk-Fact-D00438BD1237E4CB6EB098BF4934AD6C"
+      unitRef="shares">47000000</v:SharesOutstandingAsConvertedBasis>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="FI2019Q4"
+      decimals="-6"
+      id="d6205936e1587-wk-Fact-ED2CC82DC9014EDA97E098BF4763D28F"
+      unitRef="shares">2237000000</v:SharesOutstandingAsConvertedBasis>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="FI2018Q4"
+      decimals="-6"
+      id="d6205936e1632-wk-Fact-326F688E9C2D824ADA8198BF4C24F80A"
+      unitRef="shares">2291000000</v:SharesOutstandingAsConvertedBasis>
+<v:ReductionInAsConvertedStockShares
+      contextRef="FD2019Q4YTD"
+      decimals="-6"
+      id="d6205936e1724-wk-Fact-0CCC18FDF9D30BECA1BEAA90ABBD482C"
+      unitRef="shares">58000000</v:ReductionInAsConvertedStockShares>
+<v:ReductioninAsConvertedStockAveragePricePerShare
+      contextRef="FD2019Q4YTD"
+      decimals="INF"
+      id="d6205936e1728-wk-Fact-31285BEA58B49E6E51DBAA90AB6F2B4A"
+      unitRef="usdPerShare">154.62</v:ReductioninAsConvertedStockAveragePricePerShare>
+<v:ReductionInAsConvertedStockShares
+      contextRef="FD2019Q4YTD"
+      decimals="-6"
+      id="d6205936e1732-wk-Fact-0CCC18FDF9D30BECA1BEAA90ABBD482C"
+      unitRef="shares">58000000</v:ReductionInAsConvertedStockShares>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="FD2019Q4YTD"
+      decimals="-6"
+      id="d6205936e1749-wk-Fact-7B4AB12806AA2403D050A754B9E795F3"
+      unitRef="usd">8000000</v:RecoveryThroughConversionRateAdjustment>
+<v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember"
+      decimals="0"
+      id="d6205936e2322-wk-Fact-2E2566EF06105FF2333B38029FFA2999"
+      unitRef="shares">0</v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares>
+<v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember"
+      decimals="0"
+      id="d6205936e2341-wk-Fact-9822D40B92725D54A69D3802A1592F4E"
+      unitRef="shares">0</v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares>
+<v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares
+      contextRef="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember"
+      decimals="0"
+      id="d6205936e2360-wk-Fact-695D926D021DBC4EF61E38029FD5F801"
+      unitRef="shares">0</v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares>
+<v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares
+      contextRef="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember"
+      decimals="0"
+      id="d6205936e2380-wk-Fact-34DEF192F02BAAC42DB23802A07C0E7E"
+      unitRef="shares">0</v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares>
+<v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares
+      contextRef="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember"
+      decimals="0"
+      id="d6205936e2399-wk-Fact-DE6F187DE8DF90B74FB13802A48A9AD9"
+      unitRef="shares">2</v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares>
+<v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares
+      contextRef="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember"
+      decimals="0"
+      id="d6205936e2418-wk-Fact-67C7FC5F85CEEB4834253802A2A8AABE"
+      unitRef="shares">0</v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember"
+      decimals="-6"
+      id="d6205936e2573-wk-Fact-EE6F8F0AEEA5BECD2BB4AA90AB5FCCD8"
+      unitRef="usd">6000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember"
+      decimals="-6"
+      id="d6205936e2592-wk-Fact-69835E92D92FE227CC54AA90AB5AAD93"
+      unitRef="usd">2000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember"
+      decimals="-6"
+      id="d6205936e2611-wk-Fact-1A6AE3911B7C8E8035E398C022D8E81D"
+      unitRef="usd">35000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember"
+      decimals="-6"
+      id="d6205936e2631-wk-Fact-03CC38595D479880A28098C024583D40"
+      unitRef="usd">21000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember"
+      decimals="-6"
+      id="d6205936e2650-wk-Fact-C4919D4FC8BF8D6B873A98C03326D5BB"
+      unitRef="usd">190000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember"
+      decimals="-6"
+      id="d6205936e2670-wk-Fact-0DC5647A7D114FCA7BDB98C034A13350"
+      unitRef="usd">1000000</v:RecoveryThroughConversionRateAdjustment>
+<v:PreferredStockConversionRate
+      contextRef="FD2019Q4YTD_us-gaap_BusinessAcquisitionAxis_v_VisaEuropeMember_us-gaap_StatementClassOfStockAxis_us-gaap_PreferredClassAMember"
+      decimals="INF"
+      id="d6205936e3701-wk-Fact-5F20A5A00A74EFE3F729AA90ABE1FC15"
+      unitRef="number">100</v:PreferredStockConversionRate>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember"
+      decimals="-6"
+      id="d6209295e1233-wk-Fact-11184673EF42EB21F4C0AA90ABDC4EEB"
+      unitRef="shares">1742000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember"
+      decimals="-6"
+      id="d6209295e1286-wk-Fact-95C8C3A15C6CC0A51FFBAA90ABD43651"
+      unitRef="shares">2272000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember"
+      decimals="-6"
+      id="d6209295e1339-wk-Fact-8B16CDA4231C531C8ED6AA90AB86F1CD"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember"
+      decimals="-6"
+      id="d6209295e1392-wk-Fact-6E9B1E6487E84467213DAA90ABCB8170"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember"
+      decimals="-6"
+      id="d6209295e1445-wk-Fact-C6252B64A69ED9A21AE1AA90ABDC96D2"
+      unitRef="shares">12000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember"
+      decimals="-6"
+      id="d6209295e1498-wk-Fact-3ED98F2A9F4C281756EAAA90ABC8EDA2"
+      unitRef="shares">12000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember"
+      decimals="-6"
+      id="d6209295e2188-wk-Fact-E7B7794DCA69B9EE080CAA90ABD212D4"
+      unitRef="shares">1792000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember"
+      decimals="-6"
+      id="d6209295e2241-wk-Fact-75740F033666ECB481D4AA90ABC6E7D0"
+      unitRef="shares">2329000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember"
+      decimals="-6"
+      id="d6209295e2294-wk-Fact-0A9E7FB9792733CC4589AA90ABD5DB83"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember"
+      decimals="-6"
+      id="d6209295e2347-wk-Fact-FE93ECA8DE3446D69A60AA90ABCE3FAF"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember"
+      decimals="-6"
+      id="d6209295e2400-wk-Fact-909DDBC7C1AB765FD122AA90ABDC2A5B"
+      unitRef="shares">12000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember"
+      decimals="-6"
+      id="d6209295e2453-wk-Fact-B96ED4F46ECCACCFE75AAA90ABC19096"
+      unitRef="shares">12000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember"
+      decimals="-6"
+      id="d6209295e3143-wk-Fact-B2102B032A80681A497DAA90AB87C6DF"
+      unitRef="shares">1845000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassAMember"
+      decimals="-6"
+      id="d6209295e3196-wk-Fact-7898A3C61BC11988EE93AA90ABDC253C"
+      unitRef="shares">2395000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember"
+      decimals="-6"
+      id="d6209295e3249-wk-Fact-07CC2455696E5FCCB33FAA90ABDAFD91"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember"
+      decimals="-6"
+      id="d6209295e3302-wk-Fact-D84509346F56E527F30DAA90ABD32543"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember"
+      decimals="-6"
+      id="d6209295e3355-wk-Fact-475726FF711BB009A719AA90ABCDAE0C"
+      unitRef="shares">14000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember"
+      decimals="-6"
+      id="d6209295e3408-wk-Fact-D57E38A8A56A81B9B7D0AA90ABDC945F"
+      unitRef="shares">14000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember"
+      decimals="-6"
+      id="d6209295e3701-wk-Fact-0763F526C37790E155D4AA90AB7F9796"
+      unitRef="shares">400000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember"
+      decimals="-6"
+      id="d6209295e3705-wk-Fact-67A27BB9C6D45BF93307AA90AB7EB820"
+      unitRef="shares">403000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassBMember"
+      decimals="-6"
+      id="d6209295e3709-wk-Fact-A8319DF0D1FC27154117AA90ABD78886"
+      unitRef="shares">405000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember"
+      decimals="-6"
+      id="d6209295e3726-wk-Fact-8AFE1055CCB0E6F71B53AA90AB828D88"
+      unitRef="shares">46000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember"
+      decimals="-6"
+      id="d6209295e3730-wk-Fact-774A66B5AC26C53DD52AAA90AB827C36"
+      unitRef="shares">49000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_CommonClassCMember"
+      decimals="-6"
+      id="d6209295e3734-wk-Fact-A570E0270C8D62C6B2D5AA90AB7DE494"
+      unitRef="shares">58000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember"
+      decimals="-6"
+      id="d6209295e3751-wk-Fact-1A6387649BC72EC41B27AA90AB7CDED5"
+      unitRef="shares">32000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="FD2018Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember"
+      decimals="-6"
+      id="d6209295e3755-wk-Fact-87258CC1F0DFDD47A4B7AA90AB7C8547"
+      unitRef="shares">32000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="FD2017Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesBPreferredStockMember"
+      decimals="-6"
+      id="d6209295e3759-wk-Fact-697944B385A346BA012698C1DA8B759B"
+      unitRef="shares">33000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="FD2019Q4YTD_us-gaap_StatementClassOfStockAxis_us-gaap_SeriesCPreferredStockMember"
+      decimals="-6"
+      id="d6209295e3763-wk-Fact-904D50D68012D046BFA4AA90AB84A1DD"
+      unitRef="shares">44000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+</xbrl>

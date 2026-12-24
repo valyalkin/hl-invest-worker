@@ -14,7 +14,12 @@ ALL_SCORECARDS = {card.value for card in Scorecard}
 async def definitions(engine: AsyncEngine) -> dict[str, tuple[set[str], str]]:
     async with engine.connect() as connection:
         rows = await connection.execute(
-            text("SELECT key, scorecards, unit_kind FROM fact_definitions")
+            # 003's MARKET entries describe daily market measures, not facts: no fact rule maps
+            # them.
+            text(
+                "SELECT key, scorecards, unit_kind FROM fact_definitions "
+                "WHERE statement_group <> 'MARKET'"
+            )
         )
         return {row.key: (set(row.scorecards), row.unit_kind) for row in rows}
 
@@ -69,4 +74,10 @@ async def test_the_repeatable_migration_and_the_data_jobs_were_applied(engine: A
         ).scalars()
         jobs = (await connection.execute(text("SELECT name FROM jobs ORDER BY name"))).scalars()
         assert "R__fact_definitions.sql" in set(scripts)
-        assert list(jobs) == ["fundamentals-refresh", "heartbeat", "universe-refresh"]
+        assert list(jobs) == [
+            "fundamentals-refresh",
+            "fx-daily",
+            "heartbeat",
+            "prices-daily",
+            "universe-refresh",
+        ]

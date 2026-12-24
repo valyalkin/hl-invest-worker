@@ -1,0 +1,1157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xbrl
+  xml:lang="en-US"
+  xmlns="http://www.xbrl.org/2003/instance"
+  xmlns:country="http://xbrl.sec.gov/country/2021"
+  xmlns:dei="http://xbrl.sec.gov/dei/2021"
+  xmlns:iso4217="http://www.xbrl.org/2003/iso4217"
+  xmlns:link="http://www.xbrl.org/2003/linkbase"
+  xmlns:srt="http://fasb.org/srt/2021-01-31"
+  xmlns:us-gaap="http://fasb.org/us-gaap/2021-01-31"
+  xmlns:v="http://wwww.visa.com/20210930"
+  xmlns:xbrldi="http://xbrl.org/2006/xbrldi"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<context id="ia9ffd445549f441e9121047e42233bae_D20201001-20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+        </entity>
+        <period>
+            <startDate>2020-10-01</startDate>
+            <endDate>2021-09-30</endDate>
+        </period>
+    </context>
+<context id="i9cb32498721b482f8b501e6d3c145ede_D20201001-20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2020-10-01</startDate>
+            <endDate>2021-09-30</endDate>
+        </period>
+    </context>
+<context id="ia021821bcec4421cb3f656c9c6ba30a1_D20201001-20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassCMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2020-10-01</startDate>
+            <endDate>2021-09-30</endDate>
+        </period>
+    </context>
+<context id="i14f7dc97b44a4f69b31c9e5dbfa01410_I20211110">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2021-11-10</instant>
+        </period>
+    </context>
+<context id="ia3fd594a2acc401582cec7fb882c896f_I20211110">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2021-11-10</instant>
+        </period>
+    </context>
+<context id="iad3af4b2c7be41ba92ce244849949964_I20211110">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassCMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2021-11-10</instant>
+        </period>
+    </context>
+<context id="ie71fd637985b494a816df02f54a82e1c_I20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+        </entity>
+        <period>
+            <instant>2021-09-30</instant>
+        </period>
+    </context>
+<context id="i49982a5c162145418bfe3f06f9dba677_I20200930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+        </entity>
+        <period>
+            <instant>2020-09-30</instant>
+        </period>
+    </context>
+<context id="id69e62766072427e84eb0ac7dcfbd3e7_I20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesAPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2021-09-30</instant>
+        </period>
+    </context>
+<context id="i15283b8e56dc4976980dc3c52eb3c96e_I20200930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesAPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2020-09-30</instant>
+        </period>
+    </context>
+<context id="ieac038a51eff4fb9bc9c9bff81119c72_I20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesBPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2021-09-30</instant>
+        </period>
+    </context>
+<context id="i9c17804633594ce396891de230725d94_I20200930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesBPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2020-09-30</instant>
+        </period>
+    </context>
+<context id="i3bb4389075384608b69ac7baa2bd266a_I20200930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesCPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2020-09-30</instant>
+        </period>
+    </context>
+<context id="i7418e71f3d924eef8ee992cac2b7ee83_I20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesCPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2021-09-30</instant>
+        </period>
+    </context>
+<context id="i15d2e0b474084cbfaa80e99962a34623_I20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2021-09-30</instant>
+        </period>
+    </context>
+<context id="icde3ccc06af049feb768bfa739b96e13_I20200930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2020-09-30</instant>
+        </period>
+    </context>
+<context id="i70ec547590df455886a2b02d8d69c0c0_I20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2021-09-30</instant>
+        </period>
+    </context>
+<context id="i30c821e1e342446eba6edb7c83afd30b_I20200930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2020-09-30</instant>
+        </period>
+    </context>
+<context id="i9b2ba3c63ffd475bb900c6c4cac9d649_I20200930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassCMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2020-09-30</instant>
+        </period>
+    </context>
+<context id="i620e080389f64686a7ccfc126257550b_I20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassCMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2021-09-30</instant>
+        </period>
+    </context>
+<context id="ia934d6fac81c4f199ba0fdb26a922133_D20191001-20200930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+        </entity>
+        <period>
+            <startDate>2019-10-01</startDate>
+            <endDate>2020-09-30</endDate>
+        </period>
+    </context>
+<context id="i23e41c6991e94fac88a8b0813cf4c6e1_D20201001-20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2020-10-01</startDate>
+            <endDate>2021-09-30</endDate>
+        </period>
+    </context>
+<context id="i99ef95446ab44b309f2eec20108294df_D20191001-20200930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2019-10-01</startDate>
+            <endDate>2020-09-30</endDate>
+        </period>
+    </context>
+<context id="i3affe7197c9e4b3d93e71dd8a36bc0ff_D20181001-20190930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2018-10-01</startDate>
+            <endDate>2019-09-30</endDate>
+        </period>
+    </context>
+<context id="icf76ba782b894e5db48cd32fb531b00e_D20191001-20200930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2019-10-01</startDate>
+            <endDate>2020-09-30</endDate>
+        </period>
+    </context>
+<context id="if6446ae24bc04ba78460aff6f11d9122_D20181001-20190930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2018-10-01</startDate>
+            <endDate>2019-09-30</endDate>
+        </period>
+    </context>
+<context id="i846d62ce026541b3b290a7ea21c3fd7a_D20191001-20200930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassCMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2019-10-01</startDate>
+            <endDate>2020-09-30</endDate>
+        </period>
+    </context>
+<context id="ia5f077c59cfe46e5b18f8d8954e37bee_D20181001-20190930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassCMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2018-10-01</startDate>
+            <endDate>2019-09-30</endDate>
+        </period>
+    </context>
+<context id="ia54b967ef15f44aa840f9f1a9cfe642c_D20201001-20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementEquityComponentsAxis">v:RighttoRecoverforCoveredLossesMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2020-10-01</startDate>
+            <endDate>2021-09-30</endDate>
+        </period>
+    </context>
+<context id="ief1f825536474d4ab8611f8eabd64d74_D20201001-20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementEquityComponentsAxis">us-gaap:PreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2020-10-01</startDate>
+            <endDate>2021-09-30</endDate>
+        </period>
+    </context>
+<context id="i2f182e8e282240899f81e318cb04bbf2_D20191001-20200930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementEquityComponentsAxis">v:RighttoRecoverforCoveredLossesMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2019-10-01</startDate>
+            <endDate>2020-09-30</endDate>
+        </period>
+    </context>
+<context id="i9a47b7fc08c44f3c8a4419e9bfd4a977_D20191001-20200930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementEquityComponentsAxis">us-gaap:PreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2019-10-01</startDate>
+            <endDate>2020-09-30</endDate>
+        </period>
+    </context>
+<context id="i85349481da9b484f8ff6abae2f5f32bf_D20181001-20190930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementEquityComponentsAxis">v:RighttoRecoverforCoveredLossesMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2018-10-01</startDate>
+            <endDate>2019-09-30</endDate>
+        </period>
+    </context>
+<context id="i80d2daac1bb34e2282d2cf4ef1dd6676_D20181001-20190930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementEquityComponentsAxis">us-gaap:PreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2018-10-01</startDate>
+            <endDate>2019-09-30</endDate>
+        </period>
+    </context>
+<context id="i5832e5031e874604a35d4d92414a106a_D20201001-20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesBPreferredStockMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="us-gaap:StatementEquityComponentsAxis">us-gaap:PreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2020-10-01</startDate>
+            <endDate>2021-09-30</endDate>
+        </period>
+    </context>
+<context id="idcfd81256dc74cbdb3cdee36a1570a3e_D20201001-20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesCPreferredStockMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="us-gaap:StatementEquityComponentsAxis">us-gaap:PreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2020-10-01</startDate>
+            <endDate>2021-09-30</endDate>
+        </period>
+    </context>
+<context id="ie5feaf8de71c47b8abb482f62af75181_D20210930-20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesBPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2021-09-30</startDate>
+            <endDate>2021-09-30</endDate>
+        </period>
+    </context>
+<context id="i3dd7db4c6001408194358535d54fc43c_D20210930-20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesCPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2021-09-30</startDate>
+            <endDate>2021-09-30</endDate>
+        </period>
+    </context>
+<context id="if293392e99334558857d0a8ad1788020_D20200930-20200930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesBPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2020-09-30</startDate>
+            <endDate>2020-09-30</endDate>
+        </period>
+    </context>
+<context id="i078a5699332542a792f05cf973fbb9fa_D20200930-20200930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesCPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2020-09-30</startDate>
+            <endDate>2020-09-30</endDate>
+        </period>
+    </context>
+<context id="i2eb8a8fa4bac4fc69ecb352222ac0ab3_D20210930-20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesAPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2021-09-30</startDate>
+            <endDate>2021-09-30</endDate>
+        </period>
+    </context>
+<context id="iaaecb107522441428932d23883be7d06_D20200930-20200930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesAPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2020-09-30</startDate>
+            <endDate>2020-09-30</endDate>
+        </period>
+    </context>
+<context id="ic7663bcc991749b089ee84bd3ed7e8d7_D20201001-20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesBPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2020-10-01</startDate>
+            <endDate>2021-09-30</endDate>
+        </period>
+    </context>
+<context id="ib5e46eaffeaa44e291545156fac1d60f_D20201001-20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesCPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2020-10-01</startDate>
+            <endDate>2021-09-30</endDate>
+        </period>
+    </context>
+<context id="i45efa05bef704a6495b251069e3af67e_D20191001-20200930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesBPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2019-10-01</startDate>
+            <endDate>2020-09-30</endDate>
+        </period>
+    </context>
+<context id="ibef07ae7fee64c17a4bd69ac7d2864dc_D20191001-20200930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesCPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2019-10-01</startDate>
+            <endDate>2020-09-30</endDate>
+        </period>
+    </context>
+<context id="i12aa419b27354ad38086313cb8b0187a_D20181001-20190930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesBPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2018-10-01</startDate>
+            <endDate>2019-09-30</endDate>
+        </period>
+    </context>
+<context id="ia45687d29efc410d91ccbad4642353a6_D20181001-20190930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:SeriesCPreferredStockMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2018-10-01</startDate>
+            <endDate>2019-09-30</endDate>
+        </period>
+    </context>
+<context id="i9185c31c281e49db8612ad08fb0582c0_D20201001-20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:BusinessAcquisitionAxis">v:VisaEuropeMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:PreferredClassAMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2020-10-01</startDate>
+            <endDate>2021-09-30</endDate>
+        </period>
+    </context>
+<context id="iab3d9204181d4b27809aa5fe8ec7e41f_D20201001-20210930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">v:ParticipatingSecuritiesMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2020-10-01</startDate>
+            <endDate>2021-09-30</endDate>
+        </period>
+    </context>
+<context id="id1f9c98f43454927af6e76129405f087_D20191001-20200930">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001403161</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">v:ParticipatingSecuritiesMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2019-10-01</startDate>
+            <endDate>2020-09-30</endDate>
+        </period>
+    </context>
+<dei:EntityCentralIndexKey
+      contextRef="ia9ffd445549f441e9121047e42233bae_D20201001-20210930"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV80L2ZyYWc6MzJmMjY2MTJhMTYzNDkyNGI0NjNiODJjNjdlNGJkMjMvdGFibGU6YmM5M2ZlMjViMGJjNDkwYmJhNWFmMThlMDJhZDFkNjAvdGFibGVyYW5nZTpiYzkzZmUyNWIwYmM0OTBiYmE1YWYxOGUwMmFkMWQ2MF80LTEtMS0xLTA_62afcb95-ece6-4202-9b71-835421221a3f">0001403161</dei:EntityCentralIndexKey>
+<dei:DocumentType
+      contextRef="ia9ffd445549f441e9121047e42233bae_D20201001-20210930"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xL2ZyYWc6NDFlZjUzMmRmYzEyNGI4OWJiYmIwZTIxOTA5N2EwYmIvdGV4dHJlZ2lvbjo0MWVmNTMyZGZjMTI0Yjg5YmJiYjBlMjE5MDk3YTBiYl8zODU1_a2f10764-10ee-4ffb-bb35-65af2b08b09c">10-K</dei:DocumentType>
+<dei:DocumentPeriodEndDate
+      contextRef="ia9ffd445549f441e9121047e42233bae_D20201001-20210930"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xL2ZyYWc6NDFlZjUzMmRmYzEyNGI4OWJiYmIwZTIxOTA5N2EwYmIvdGV4dHJlZ2lvbjo0MWVmNTMyZGZjMTI0Yjg5YmJiYjBlMjE5MDk3YTBiYl8xMTc_026e6487-8207-4f3e-92f6-54cd2cf02a38">2021-09-30</dei:DocumentPeriodEndDate>
+<dei:TradingSymbol
+      contextRef="ia9ffd445549f441e9121047e42233bae_D20201001-20210930"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xL2ZyYWc6NDFlZjUzMmRmYzEyNGI4OWJiYmIwZTIxOTA5N2EwYmIvdGFibGU6NjFhMTk3ZWVhODQxNGExM2I3YTU4MjU4NzhiN2EwMjIvdGFibGVyYW5nZTo2MWExOTdlZWE4NDE0YTEzYjdhNTgyNTg3OGI3YTAyMl8xLTItMS0xLTA_59bd0c39-2620-4b63-a603-f81b40d10334">V</dei:TradingSymbol>
+<dei:SecurityExchangeName
+      contextRef="ia9ffd445549f441e9121047e42233bae_D20201001-20210930"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xL2ZyYWc6NDFlZjUzMmRmYzEyNGI4OWJiYmIwZTIxOTA5N2EwYmIvdGFibGU6NjFhMTk3ZWVhODQxNGExM2I3YTU4MjU4NzhiN2EwMjIvdGFibGVyYW5nZTo2MWExOTdlZWE4NDE0YTEzYjdhNTgyNTg3OGI3YTAyMl8xLTQtMS0xLTA_f39f8973-207a-4d94-a3f5-41c83b109a75">NYSE</dei:SecurityExchangeName>
+<dei:EntityCommonStockSharesOutstanding
+      contextRef="i14f7dc97b44a4f69b31c9e5dbfa01410_I20211110"
+      decimals="INF"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xL2ZyYWc6NDFlZjUzMmRmYzEyNGI4OWJiYmIwZTIxOTA5N2EwYmIvdGV4dHJlZ2lvbjo0MWVmNTMyZGZjMTI0Yjg5YmJiYjBlMjE5MDk3YTBiYl8zMjAw_35004e29-a596-47db-ab83-b1c67aec1077"
+      unitRef="shares">1669730762</dei:EntityCommonStockSharesOutstanding>
+<dei:EntityCommonStockSharesOutstanding
+      contextRef="ia3fd594a2acc401582cec7fb882c896f_I20211110"
+      decimals="INF"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xL2ZyYWc6NDFlZjUzMmRmYzEyNGI4OWJiYmIwZTIxOTA5N2EwYmIvdGV4dHJlZ2lvbjo0MWVmNTMyZGZjMTI0Yjg5YmJiYjBlMjE5MDk3YTBiYl8zMjkz_9f96012e-6f95-4d24-8394-0cd73c4ae2b9"
+      unitRef="shares">245513385</dei:EntityCommonStockSharesOutstanding>
+<dei:EntityCommonStockSharesOutstanding
+      contextRef="iad3af4b2c7be41ba92ce244849949964_I20211110"
+      decimals="INF"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xL2ZyYWc6NDFlZjUzMmRmYzEyNGI4OWJiYmIwZTIxOTA5N2EwYmIvdGV4dHJlZ2lvbjo0MWVmNTMyZGZjMTI0Yjg5YmJiYjBlMjE5MDk3YTBiYl8zMzkw_af6b92a5-73d0-411b-815d-26aed676a262"
+      unitRef="shares">10099892</dei:EntityCommonStockSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="i23e41c6991e94fac88a8b0813cf4c6e1_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV84OC9mcmFnOjIxMzc2NzYxOGFiODQ3MjY5ZDUxMmI2YzhlZDRiNWNkL3RhYmxlOmYwOTU5MWQ1YTlmYTQ1MTc5YTVlZTkzYTZmYWJmOTZmL3RhYmxlcmFuZ2U6ZjA5NTkxZDVhOWZhNDUxNzlhNWVlOTNhNmZhYmY5NmZfMzctMS0xLTEtMA_a55d4d7e-7907-44f3-b3e7-9e376bfdaa6c"
+      unitRef="shares">1691000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="i99ef95446ab44b309f2eec20108294df_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV84OC9mcmFnOjIxMzc2NzYxOGFiODQ3MjY5ZDUxMmI2YzhlZDRiNWNkL3RhYmxlOmYwOTU5MWQ1YTlmYTQ1MTc5YTVlZTkzYTZmYWJmOTZmL3RhYmxlcmFuZ2U6ZjA5NTkxZDVhOWZhNDUxNzlhNWVlOTNhNmZhYmY5NmZfMzctMy0xLTEtMA_8432523a-097b-4ab6-b412-33fcfc4644b4"
+      unitRef="shares">1697000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="i3affe7197c9e4b3d93e71dd8a36bc0ff_D20181001-20190930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV84OC9mcmFnOjIxMzc2NzYxOGFiODQ3MjY5ZDUxMmI2YzhlZDRiNWNkL3RhYmxlOmYwOTU5MWQ1YTlmYTQ1MTc5YTVlZTkzYTZmYWJmOTZmL3RhYmxlcmFuZ2U6ZjA5NTkxZDVhOWZhNDUxNzlhNWVlOTNhNmZhYmY5NmZfMzctNS0xLTEtMA_747b6ea9-97eb-4c3a-8a00-e25ead690607"
+      unitRef="shares">1742000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="i9cb32498721b482f8b501e6d3c145ede_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV84OC9mcmFnOjIxMzc2NzYxOGFiODQ3MjY5ZDUxMmI2YzhlZDRiNWNkL3RhYmxlOmYwOTU5MWQ1YTlmYTQ1MTc5YTVlZTkzYTZmYWJmOTZmL3RhYmxlcmFuZ2U6ZjA5NTkxZDVhOWZhNDUxNzlhNWVlOTNhNmZhYmY5NmZfMzgtMS0xLTEtMA_d4dd24d8-e6b4-458c-88e3-fa924348a843"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="icf76ba782b894e5db48cd32fb531b00e_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV84OC9mcmFnOjIxMzc2NzYxOGFiODQ3MjY5ZDUxMmI2YzhlZDRiNWNkL3RhYmxlOmYwOTU5MWQ1YTlmYTQ1MTc5YTVlZTkzYTZmYWJmOTZmL3RhYmxlcmFuZ2U6ZjA5NTkxZDVhOWZhNDUxNzlhNWVlOTNhNmZhYmY5NmZfMzgtMy0xLTEtMA_504aeba0-70e6-4203-9608-76ff69ed8d3b"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="if6446ae24bc04ba78460aff6f11d9122_D20181001-20190930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV84OC9mcmFnOjIxMzc2NzYxOGFiODQ3MjY5ZDUxMmI2YzhlZDRiNWNkL3RhYmxlOmYwOTU5MWQ1YTlmYTQ1MTc5YTVlZTkzYTZmYWJmOTZmL3RhYmxlcmFuZ2U6ZjA5NTkxZDVhOWZhNDUxNzlhNWVlOTNhNmZhYmY5NmZfMzgtNS0xLTEtMA_d1151550-8367-47df-9d98-6b578cb0ab22"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="ia021821bcec4421cb3f656c9c6ba30a1_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV84OC9mcmFnOjIxMzc2NzYxOGFiODQ3MjY5ZDUxMmI2YzhlZDRiNWNkL3RhYmxlOmYwOTU5MWQ1YTlmYTQ1MTc5YTVlZTkzYTZmYWJmOTZmL3RhYmxlcmFuZ2U6ZjA5NTkxZDVhOWZhNDUxNzlhNWVlOTNhNmZhYmY5NmZfMzktMS0xLTEtMA_483c3397-7890-4f95-84be-cd9eda1a874b"
+      unitRef="shares">10000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="i846d62ce026541b3b290a7ea21c3fd7a_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV84OC9mcmFnOjIxMzc2NzYxOGFiODQ3MjY5ZDUxMmI2YzhlZDRiNWNkL3RhYmxlOmYwOTU5MWQ1YTlmYTQ1MTc5YTVlZTkzYTZmYWJmOTZmL3RhYmxlcmFuZ2U6ZjA5NTkxZDVhOWZhNDUxNzlhNWVlOTNhNmZhYmY5NmZfMzktMy0xLTEtMA_6256f80f-3330-419b-b136-cd16f6991a66"
+      unitRef="shares">11000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="ia5f077c59cfe46e5b18f8d8954e37bee_D20181001-20190930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV84OC9mcmFnOjIxMzc2NzYxOGFiODQ3MjY5ZDUxMmI2YzhlZDRiNWNkL3RhYmxlOmYwOTU5MWQ1YTlmYTQ1MTc5YTVlZTkzYTZmYWJmOTZmL3RhYmxlcmFuZ2U6ZjA5NTkxZDVhOWZhNDUxNzlhNWVlOTNhNmZhYmY5NmZfMzktNS0xLTEtMA_99dee76d-01a4-4d98-a463-dd6310c0a9a3"
+      unitRef="shares">12000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="i23e41c6991e94fac88a8b0813cf4c6e1_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV84OC9mcmFnOjIxMzc2NzYxOGFiODQ3MjY5ZDUxMmI2YzhlZDRiNWNkL3RhYmxlOmYwOTU5MWQ1YTlmYTQ1MTc5YTVlZTkzYTZmYWJmOTZmL3RhYmxlcmFuZ2U6ZjA5NTkxZDVhOWZhNDUxNzlhNWVlOTNhNmZhYmY5NmZfNDctMS0xLTEtMA_a5bb5f04-1e1b-467f-af81-bc2ee34ff270"
+      unitRef="shares">2188000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="i99ef95446ab44b309f2eec20108294df_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV84OC9mcmFnOjIxMzc2NzYxOGFiODQ3MjY5ZDUxMmI2YzhlZDRiNWNkL3RhYmxlOmYwOTU5MWQ1YTlmYTQ1MTc5YTVlZTkzYTZmYWJmOTZmL3RhYmxlcmFuZ2U6ZjA5NTkxZDVhOWZhNDUxNzlhNWVlOTNhNmZhYmY5NmZfNDctMy0xLTEtMA_5f63e9d6-d15f-411a-a472-01a54283f812"
+      unitRef="shares">2223000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="i3affe7197c9e4b3d93e71dd8a36bc0ff_D20181001-20190930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV84OC9mcmFnOjIxMzc2NzYxOGFiODQ3MjY5ZDUxMmI2YzhlZDRiNWNkL3RhYmxlOmYwOTU5MWQ1YTlmYTQ1MTc5YTVlZTkzYTZmYWJmOTZmL3RhYmxlcmFuZ2U6ZjA5NTkxZDVhOWZhNDUxNzlhNWVlOTNhNmZhYmY5NmZfNDctNS0xLTEtMA_f2389afa-bd97-406a-8222-2a5bb85d56e8"
+      unitRef="shares">2272000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="i9cb32498721b482f8b501e6d3c145ede_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV84OC9mcmFnOjIxMzc2NzYxOGFiODQ3MjY5ZDUxMmI2YzhlZDRiNWNkL3RhYmxlOmYwOTU5MWQ1YTlmYTQ1MTc5YTVlZTkzYTZmYWJmOTZmL3RhYmxlcmFuZ2U6ZjA5NTkxZDVhOWZhNDUxNzlhNWVlOTNhNmZhYmY5NmZfNDgtMS0xLTEtMA_ef68a86f-9aec-4b46-bd1c-08d0d356f6e6"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="icf76ba782b894e5db48cd32fb531b00e_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV84OC9mcmFnOjIxMzc2NzYxOGFiODQ3MjY5ZDUxMmI2YzhlZDRiNWNkL3RhYmxlOmYwOTU5MWQ1YTlmYTQ1MTc5YTVlZTkzYTZmYWJmOTZmL3RhYmxlcmFuZ2U6ZjA5NTkxZDVhOWZhNDUxNzlhNWVlOTNhNmZhYmY5NmZfNDgtMy0xLTEtMA_2e50b7a5-f2d7-477d-b05e-8d345d549d89"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="if6446ae24bc04ba78460aff6f11d9122_D20181001-20190930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV84OC9mcmFnOjIxMzc2NzYxOGFiODQ3MjY5ZDUxMmI2YzhlZDRiNWNkL3RhYmxlOmYwOTU5MWQ1YTlmYTQ1MTc5YTVlZTkzYTZmYWJmOTZmL3RhYmxlcmFuZ2U6ZjA5NTkxZDVhOWZhNDUxNzlhNWVlOTNhNmZhYmY5NmZfNDgtNS0xLTEtMA_7ca06256-9898-49c0-9ab7-d048485cc7c4"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="ia021821bcec4421cb3f656c9c6ba30a1_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV84OC9mcmFnOjIxMzc2NzYxOGFiODQ3MjY5ZDUxMmI2YzhlZDRiNWNkL3RhYmxlOmYwOTU5MWQ1YTlmYTQ1MTc5YTVlZTkzYTZmYWJmOTZmL3RhYmxlcmFuZ2U6ZjA5NTkxZDVhOWZhNDUxNzlhNWVlOTNhNmZhYmY5NmZfNDktMS0xLTEtMA_fefaeb5d-a56f-4fbb-ae2d-7c0f40dff445"
+      unitRef="shares">10000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="i846d62ce026541b3b290a7ea21c3fd7a_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV84OC9mcmFnOjIxMzc2NzYxOGFiODQ3MjY5ZDUxMmI2YzhlZDRiNWNkL3RhYmxlOmYwOTU5MWQ1YTlmYTQ1MTc5YTVlZTkzYTZmYWJmOTZmL3RhYmxlcmFuZ2U6ZjA5NTkxZDVhOWZhNDUxNzlhNWVlOTNhNmZhYmY5NmZfNDktMy0xLTEtMA_2d314b23-c453-444b-b4d7-e7eb33bc11cb"
+      unitRef="shares">11000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="ia5f077c59cfe46e5b18f8d8954e37bee_D20181001-20190930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV84OC9mcmFnOjIxMzc2NzYxOGFiODQ3MjY5ZDUxMmI2YzhlZDRiNWNkL3RhYmxlOmYwOTU5MWQ1YTlmYTQ1MTc5YTVlZTkzYTZmYWJmOTZmL3RhYmxlcmFuZ2U6ZjA5NTkxZDVhOWZhNDUxNzlhNWVlOTNhNmZhYmY5NmZfNDktNS0xLTEtMA_4faf843e-79bf-414c-8bc7-5607092675e9"
+      unitRef="shares">12000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="ief1f825536474d4ab8611f8eabd64d74_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV85NC9mcmFnOjYzN2EzODY0YmNmYzQ3NWI5NTJjNjhhYTdhM2NlNTIxL3RhYmxlOmYxMmY5ODZhMGM0NzRjZThiMjA0Yjk4ZjAxZDQwMzA1L3RhYmxlcmFuZ2U6ZjEyZjk4NmEwYzQ3NGNlOGIyMDRiOThmMDFkNDAzMDVfOS0xMy0xLTEtNTU0Mzg_4121b3d0-6861-4925-9370-fe5382e9d7cc"
+      unitRef="usd">-55000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="ia54b967ef15f44aa840f9f1a9cfe642c_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV85NC9mcmFnOjYzN2EzODY0YmNmYzQ3NWI5NTJjNjhhYTdhM2NlNTIxL3RhYmxlOmYxMmY5ODZhMGM0NzRjZThiMjA0Yjk4ZjAxZDQwMzA1L3RhYmxlcmFuZ2U6ZjEyZjk4NmEwYzQ3NGNlOGIyMDRiOThmMDFkNDAzMDVfOS0xNy0xLTEtNTU0Mzg_764ca663-3600-47dd-9f11-12952a7e7b68"
+      unitRef="usd">53000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="ia9ffd445549f441e9121047e42233bae_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV85NC9mcmFnOjYzN2EzODY0YmNmYzQ3NWI5NTJjNjhhYTdhM2NlNTIxL3RhYmxlOmYxMmY5ODZhMGM0NzRjZThiMjA0Yjk4ZjAxZDQwMzA1L3RhYmxlcmFuZ2U6ZjEyZjk4NmEwYzQ3NGNlOGIyMDRiOThmMDFkNDAzMDVfOS0yNS0xLTEtNjMyMjI_994d6d4f-0d81-49ce-9027-3f8a35d95d7c"
+      unitRef="usd">-2000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="i9a47b7fc08c44f3c8a4419e9bfd4a977_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV85NC9mcmFnOjYzN2EzODY0YmNmYzQ3NWI5NTJjNjhhYTdhM2NlNTIxL3RhYmxlOmJmNzcyYTlhOGNkMTRkMTJhN2I1YTFkM2Q4ZjRkNjljL3RhYmxlcmFuZ2U6YmY3NzJhOWE4Y2QxNGQxMmE3YjVhMWQzZDhmNGQ2OWNfOS0xMS0xLTEtMA_d7a52feb-97d5-4e88-8b53-e364328dfab0"
+      unitRef="usd">-164000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="i2f182e8e282240899f81e318cb04bbf2_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV85NC9mcmFnOjYzN2EzODY0YmNmYzQ3NWI5NTJjNjhhYTdhM2NlNTIxL3RhYmxlOmJmNzcyYTlhOGNkMTRkMTJhN2I1YTFkM2Q4ZjRkNjljL3RhYmxlcmFuZ2U6YmY3NzJhOWE4Y2QxNGQxMmE3YjVhMWQzZDhmNGQ2OWNfOS0xNS0xLTEtMA_149847ca-157f-4849-be23-c8b6b49e0339"
+      unitRef="usd">169000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="ia934d6fac81c4f199ba0fdb26a922133_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV85NC9mcmFnOjYzN2EzODY0YmNmYzQ3NWI5NTJjNjhhYTdhM2NlNTIxL3RhYmxlOmJmNzcyYTlhOGNkMTRkMTJhN2I1YTFkM2Q4ZjRkNjljL3RhYmxlcmFuZ2U6YmY3NzJhOWE4Y2QxNGQxMmE3YjVhMWQzZDhmNGQ2OWNfOS0yNS0xLTEtNDM0MQ_49e862e1-4a63-4d02-8cc3-74aa610e02af"
+      unitRef="usd">5000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="i80d2daac1bb34e2282d2cf4ef1dd6676_D20181001-20190930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV85NC9mcmFnOjYzN2EzODY0YmNmYzQ3NWI5NTJjNjhhYTdhM2NlNTIxL3RhYmxlOmM5OGNhMDcwZDM4MTQzNmQ5ZDgzZjE4ZTQ3YWY4NzMzL3RhYmxlcmFuZ2U6Yzk4Y2EwNzBkMzgxNDM2ZDlkODNmMThlNDdhZjg3MzNfOS0xMS0xLTEtNTUzOTU_fef29bf4-bc72-4d3b-9f11-61ed2297c4a1"
+      unitRef="usd">-8000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="i85349481da9b484f8ff6abae2f5f32bf_D20181001-20190930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV85NC9mcmFnOjYzN2EzODY0YmNmYzQ3NWI5NTJjNjhhYTdhM2NlNTIxL3RhYmxlOmM5OGNhMDcwZDM4MTQzNmQ5ZDgzZjE4ZTQ3YWY4NzMzL3RhYmxlcmFuZ2U6Yzk4Y2EwNzBkMzgxNDM2ZDlkODNmMThlNDdhZjg3MzNfOS0xNS0xLTEtNTUzOTU_293531e8-ff80-45d9-a752-a6baeeacb9b5"
+      unitRef="usd">8000000</v:RecoveryThroughConversionRateAdjustment>
+<v:VECoveredLossMaximumAmountofLosstoAllowAdjustmentofConversionRateduringSixmonthPeriod
+      contextRef="ia9ffd445549f441e9121047e42233bae_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xMTgvZnJhZzpjNjQzMjM2YjlmYjg0Mzg5OTIwMWMyYmYyZWRiYzhmZC90ZXh0cmVnaW9uOmM2NDMyMzZiOWZiODQzODk5MjAxYzJiZjJlZGJjOGZkXzE1NTYz_dcaf3c9b-1bc9-442a-b41d-2423583e2ff7"
+      unitRef="eur">20000000</v:VECoveredLossMaximumAmountofLosstoAllowAdjustmentofConversionRateduringSixmonthPeriod>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="ief1f825536474d4ab8611f8eabd64d74_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xMTgvZnJhZzpjNjQzMjM2YjlmYjg0Mzg5OTIwMWMyYmYyZWRiYzhmZC90ZXh0cmVnaW9uOmM2NDMyMzZiOWZiODQzODk5MjAxYzJiZjJlZGJjOGZkXzE1OTIx_febb71eb-5a9c-4e3b-8562-3e2d77b47e6e"
+      unitRef="usd">-55000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="i5832e5031e874604a35d4d92414a106a_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xMTgvZnJhZzpjNjQzMjM2YjlmYjg0Mzg5OTIwMWMyYmYyZWRiYzhmZC90YWJsZTo2ZjI2YWVhMWMyNzg0OGQwYWQyZGFkZmE1OWU4MjgzNy90YWJsZXJhbmdlOjZmMjZhZWExYzI3ODQ4ZDBhZDJkYWRmYTU5ZTgyODM3XzUtMS0xLTEtMA_535b1868-5194-4dc2-b530-d0000eaaadde"
+      unitRef="usd">35000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="idcfd81256dc74cbdb3cdee36a1570a3e_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xMTgvZnJhZzpjNjQzMjM2YjlmYjg0Mzg5OTIwMWMyYmYyZWRiYzhmZC90YWJsZTo2ZjI2YWVhMWMyNzg0OGQwYWQyZGFkZmE1OWU4MjgzNy90YWJsZXJhbmdlOjZmMjZhZWExYzI3ODQ4ZDBhZDJkYWRmYTU5ZTgyODM3XzUtMy0xLTEtMA_24f07d23-8faa-403d-b4fd-b523b9f9e872"
+      unitRef="usd">20000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="ia54b967ef15f44aa840f9f1a9cfe642c_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xMTgvZnJhZzpjNjQzMjM2YjlmYjg0Mzg5OTIwMWMyYmYyZWRiYzhmZC90YWJsZTo2ZjI2YWVhMWMyNzg0OGQwYWQyZGFkZmE1OWU4MjgzNy90YWJsZXJhbmdlOjZmMjZhZWExYzI3ODQ4ZDBhZDJkYWRmYTU5ZTgyODM3XzUtNS0xLTEtMA_643a0b67-38f7-4a44-ac8f-f694ac4ca7b0"
+      unitRef="usd">53000000</v:RecoveryThroughConversionRateAdjustment>
+<v:PreferredStockAsConvertedValueandBookValueTableTextBlock
+      contextRef="ia9ffd445549f441e9121047e42233bae_D20201001-20210930"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xMTgvZnJhZzpjNjQzMjM2YjlmYjg0Mzg5OTIwMWMyYmYyZWRiYzhmZC90ZXh0cmVnaW9uOmM2NDMyMzZiOWZiODQzODk5MjAxYzJiZjJlZGJjOGZkXzE3ODQx_71e041a8-242f-4442-8d8d-43c7fba4dcba">&lt;div style="margin-top:9pt;text-align:justify;text-indent:22.5pt"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:120%"&gt;The following table presents the as-converted value of the preferred stock available to recover VE territory covered losses compared to the book value of preferred stock recorded in stockholders&#x2019; equity within the Company&#x2019;s consolidated balance sheets as of September&#160;30, 2021 and 2020: &lt;/span&gt;&lt;/div&gt;&lt;div style="margin-top:9pt;text-align:center"&gt;&lt;table style="border-collapse:collapse;display:inline-table;margin-bottom:5pt;vertical-align:text-bottom;width:100.000%"&gt;&lt;tr&gt;&lt;td style="width:1.0%"/&gt;&lt;td style="width:44.660%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:1.0%"/&gt;&lt;td style="width:11.911%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:0.530%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:1.0%"/&gt;&lt;td style="width:11.911%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:0.530%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:1.0%"/&gt;&lt;td style="width:11.911%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:0.530%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:1.0%"/&gt;&lt;td style="width:11.917%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3" style="padding:0 1pt"/&gt;&lt;td colspan="21" style="border-bottom:1pt solid #000;padding:2px 1pt;text-align:center;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:700;line-height:100%"&gt;September 30,&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3" style="padding:0 1pt"/&gt;&lt;td colspan="9" style="border-top:1pt solid #000;padding:2px 1pt;text-align:center;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:700;line-height:100%"&gt;2021&lt;/span&gt;&lt;/td&gt;&lt;td colspan="3" style="border-top:1pt solid #000;padding:0 1pt"/&gt;&lt;td colspan="9" style="border-top:1pt solid #000;padding:2px 1pt;text-align:center;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:700;line-height:100%"&gt;2020&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3" style="padding:0 1pt"/&gt;&lt;td colspan="3" style="border-top:1pt solid #000000;padding:2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;div style="text-align:center"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:700;line-height:100%"&gt;As-converted Value of Preferred Stock&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:5.2pt;font-weight:700;line-height:100%;position:relative;top:-2.8pt;vertical-align:baseline"&gt;(1),(2)&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="3" style="border-top:1pt solid #000000;padding:0 1pt"/&gt;&lt;td colspan="3" style="border-bottom:1pt solid #000000;border-top:1pt solid #000000;padding:2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;div style="text-align:center"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:700;line-height:100%"&gt;Book Value of Preferred Stock&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:5.2pt;font-weight:700;line-height:100%;position:relative;top:-2.8pt;vertical-align:baseline"&gt;(1)&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="3" style="padding:0 1pt"/&gt;&lt;td colspan="3" style="border-bottom:1pt solid #000000;border-top:1pt solid #000000;padding:2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;div style="text-align:center"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:700;line-height:100%"&gt;As-converted Value of Preferred Stock&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:5.2pt;font-weight:700;line-height:100%;position:relative;top:-2.8pt;vertical-align:baseline"&gt;(1),(3)&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="3" style="border-top:1pt solid #000000;padding:0 1pt"/&gt;&lt;td colspan="3" style="border-bottom:1pt solid #000000;border-top:1pt solid #000000;padding:2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;div style="text-align:center"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:700;line-height:100%"&gt;Book Value of Preferred Stock&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:5.2pt;font-weight:700;line-height:100%;position:relative;top:-2.8pt;vertical-align:baseline"&gt;(1)&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3" style="padding:0 1pt"/&gt;&lt;td colspan="21" style="border-top:1pt solid #000000;padding:2px 1pt;text-align:center;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:700;line-height:100%"&gt;(in millions)&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;Series B preferred stock&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;$&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 0;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;3,493&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;$&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 0;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;1,071&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;$&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 0;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;3,168&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;$&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 0;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;1,106&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;Series C preferred stock&lt;/span&gt;&lt;/td&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;4,806&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;1,523&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;4,331&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;1,543&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;Total&lt;/span&gt;&lt;/td&gt;&lt;td colspan="2" style="background-color:#cceeff;border-top:1pt solid #000000;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;8,299&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;border-top:1pt solid #000000;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#cceeff;border-top:1pt solid #000000;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;2,594&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;border-top:1pt solid #000000;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#cceeff;border-top:1pt solid #000000;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;7,499&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;border-top:1pt solid #000000;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#cceeff;border-top:1pt solid #000000;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;2,649&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;border-top:1pt solid #000000;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:2px 1pt 2px 13.75pt;text-align:left;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;Less: right to recover for covered losses&lt;/span&gt;&lt;/td&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;(133)&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;(133)&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;(39)&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;(39)&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;Total recovery for covered losses available&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;border-bottom:3pt double #000000;border-top:1pt solid #000000;padding:2px 0 2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;$&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;border-bottom:3pt double #000000;border-top:1pt solid #000000;padding:2px 0;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;8,166&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;border-bottom:3pt double #000000;border-top:1pt solid #000000;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td style="background-color:#cceeff;border-bottom:3pt double #000000;border-top:1pt solid #000000;padding:2px 0 2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;$&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;border-bottom:3pt double #000000;border-top:1pt solid #000000;padding:2px 0;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;2,461&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;border-bottom:3pt double #000000;border-top:1pt solid #000000;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td style="background-color:#cceeff;border-bottom:3pt double #000000;border-top:1pt solid #000000;padding:2px 0 2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;$&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;border-bottom:3pt double #000000;border-top:1pt solid #000000;padding:2px 0;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;7,460&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;border-bottom:3pt double #000000;border-top:1pt solid #000000;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td style="background-color:#cceeff;border-bottom:3pt double #000000;border-top:1pt solid #000000;padding:2px 0 2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;$&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;border-bottom:3pt double #000000;border-top:1pt solid #000000;padding:2px 0;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;2,610&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;border-bottom:3pt double #000000;border-top:1pt solid #000000;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;div style="margin-top:4pt;padding-left:13.5pt;text-align:justify;text-indent:-13.5pt"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:5.2pt;font-weight:400;line-height:120%;position:relative;top:-2.8pt;vertical-align:baseline"&gt;(1)&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:400;line-height:120%;padding-left:7.15pt"&gt;Figures in the table may not recalculate exactly due to rounding. As-converted and book values are based on unrounded numbers.&lt;/span&gt;&lt;/div&gt;&lt;div style="padding-left:13.5pt;text-align:justify;text-indent:-13.5pt"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:5.2pt;font-weight:400;line-height:120%;position:relative;top:-2.8pt;vertical-align:baseline"&gt;(2)&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:400;line-height:120%;padding-left:7.15pt"&gt;As of September&#160;30, 2021, the as-converted value of preferred stock is calculated as the product of: (a) 2 million and 3 million shares of the series B and C preferred stock outstanding, respectively; (b) 6.321 and 6.834, the class A common stock conversion rate applicable to the series B and C preferred stock outstanding, respectively; and (c) $222.75, Visa&#x2019;s class A common stock closing stock price.&lt;/span&gt;&lt;/div&gt;&lt;div style="padding-left:13.5pt;text-align:justify;text-indent:-13.5pt"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:5.2pt;font-weight:400;line-height:120%;position:relative;top:-2.8pt;vertical-align:baseline"&gt;(3)&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:400;line-height:120%;padding-left:7.15pt"&gt;As of September&#160;30, 2020, the as-converted value of preferred stock is calculated as the product of: (a) 2 million and 3 million shares of the series B and C preferred stock outstanding, respectively; (b) 6.387 and 6.861, the class A common stock conversion rate applicable to the series B and C preferred stock outstanding, respectively; and (c) $199.97, Visa&#x2019;s class A common stock closing stock price.&lt;/span&gt;&lt;/div&gt;</v:PreferredStockAsConvertedValueandBookValueTableTextBlock>
+<v:PreferredStockConversionRate
+      contextRef="ie5feaf8de71c47b8abb482f62af75181_D20210930-20210930"
+      decimals="3"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xMTgvZnJhZzpjNjQzMjM2YjlmYjg0Mzg5OTIwMWMyYmYyZWRiYzhmZC90ZXh0cmVnaW9uOmM2NDMyMzZiOWZiODQzODk5MjAxYzJiZjJlZGJjOGZkXzI3NDg3NzkwOTA0MTk_e739f3d3-8d9f-4788-826f-63a3be7c3b8f"
+      unitRef="number">6.321</v:PreferredStockConversionRate>
+<v:PreferredStockConversionRate
+      contextRef="i3dd7db4c6001408194358535d54fc43c_D20210930-20210930"
+      decimals="3"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xMTgvZnJhZzpjNjQzMjM2YjlmYjg0Mzg5OTIwMWMyYmYyZWRiYzhmZC90ZXh0cmVnaW9uOmM2NDMyMzZiOWZiODQzODk5MjAxYzJiZjJlZGJjOGZkXzI3NDg3NzkwOTA0MjM_cf545dd1-c2a9-481f-a5b6-be056eb742fb"
+      unitRef="number">6.834</v:PreferredStockConversionRate>
+<v:PreferredStockConversionRate
+      contextRef="if293392e99334558857d0a8ad1788020_D20200930-20200930"
+      decimals="3"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xMTgvZnJhZzpjNjQzMjM2YjlmYjg0Mzg5OTIwMWMyYmYyZWRiYzhmZC90ZXh0cmVnaW9uOmM2NDMyMzZiOWZiODQzODk5MjAxYzJiZjJlZGJjOGZkXzI3NDg3NzkwOTA0Mjc_a503fb0e-da02-4439-baa3-d15b4f5ebebe"
+      unitRef="number">6.387</v:PreferredStockConversionRate>
+<v:PreferredStockConversionRate
+      contextRef="i078a5699332542a792f05cf973fbb9fa_D20200930-20200930"
+      decimals="3"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xMTgvZnJhZzpjNjQzMjM2YjlmYjg0Mzg5OTIwMWMyYmYyZWRiYzhmZC90ZXh0cmVnaW9uOmM2NDMyMzZiOWZiODQzODk5MjAxYzJiZjJlZGJjOGZkXzI3NDg3NzkwOTA0MzE_41fe5bdd-47e7-4a4b-ae9f-d6d89eaed1a5"
+      unitRef="number">6.861</v:PreferredStockConversionRate>
+<v:ScheduleOfCommonStockAsConvertedTableTextBlock
+      contextRef="ia9ffd445549f441e9121047e42233bae_D20201001-20210930"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90ZXh0cmVnaW9uOmE1MjVjOGY4NmNiNzQyNjk5MGEzMDllOTU4Yjk1M2Y0Xzk5NzE_eb68921d-4a02-4384-8f28-89e9912ccd51">The number of shares of each series and class, and the number of shares of class&#160;A common stock on an as-converted basis at September&#160;30, 2021 and 2020, were as follows:&lt;div style="margin-top:9pt"&gt;&lt;table style="border-collapse:collapse;display:inline-table;margin-bottom:5pt;vertical-align:text-bottom;width:100.000%"&gt;&lt;tr&gt;&lt;td style="width:1.0%"/&gt;&lt;td style="width:24.923%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:1.0%"/&gt;&lt;td style="width:9.280%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:2.577%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:1.0%"/&gt;&lt;td style="width:9.280%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:2.577%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:1.0%"/&gt;&lt;td style="width:9.280%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:0.530%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:1.0%"/&gt;&lt;td style="width:9.280%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:2.431%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:1.0%"/&gt;&lt;td style="width:9.280%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:2.577%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;td style="width:1.0%"/&gt;&lt;td style="width:9.285%"/&gt;&lt;td style="width:0.1%"/&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3" style="padding:0 1pt"/&gt;&lt;td colspan="33" style="border-bottom:1pt solid #000;padding:2px 1pt;text-align:center;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:700;line-height:100%"&gt;September 30,&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3" style="padding:0 1pt"/&gt;&lt;td colspan="15" style="border-top:1pt solid #000;padding:2px 1pt;text-align:center;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:700;line-height:100%"&gt;2021&lt;/span&gt;&lt;/td&gt;&lt;td colspan="3" style="border-top:1pt solid #000;padding:0 1pt"/&gt;&lt;td colspan="15" style="border-top:1pt solid #000;padding:2px 1pt;text-align:center;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:700;line-height:100%"&gt;2020&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3" style="padding:0 1pt"/&gt;&lt;td colspan="3" style="border-top:1pt solid #000000;padding:2px 1pt;text-align:center;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:700;line-height:100%"&gt;Shares&lt;br/&gt;Outstanding&lt;/span&gt;&lt;/td&gt;&lt;td colspan="3" style="border-top:1pt solid #000000;padding:0 1pt"/&gt;&lt;td colspan="3" style="border-bottom:1pt solid #000000;border-top:1pt solid #000000;padding:2px 1pt;text-align:center;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:700;line-height:100%"&gt;Conversion Rate Into Class A Common Stock&lt;/span&gt;&lt;/td&gt;&lt;td colspan="3" style="border-top:1pt solid #000000;padding:0 1pt"/&gt;&lt;td colspan="3" style="border-bottom:1pt solid #000000;border-top:1pt solid #000000;padding:2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;div style="text-align:center"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:700;line-height:100%"&gt;As-converted Class&#160;A Common Stock&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:5.2pt;font-weight:700;line-height:100%;position:relative;top:-2.8pt;vertical-align:baseline"&gt;(1)&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="3" style="padding:0 1pt"/&gt;&lt;td colspan="3" style="border-bottom:1pt solid #000000;border-top:1pt solid #000000;padding:2px 1pt;text-align:center;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:700;line-height:100%"&gt;Shares&lt;br/&gt;Outstanding&lt;/span&gt;&lt;/td&gt;&lt;td colspan="3" style="border-top:1pt solid #000000;padding:0 1pt"/&gt;&lt;td colspan="3" style="border-bottom:1pt solid #000000;border-top:1pt solid #000000;padding:2px 1pt;text-align:center;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:700;line-height:100%"&gt;Conversion Rate Into Class A Common Stock&lt;/span&gt;&lt;/td&gt;&lt;td colspan="3" style="border-top:1pt solid #000000;padding:0 1pt"/&gt;&lt;td colspan="3" style="border-bottom:1pt solid #000000;border-top:1pt solid #000000;padding:2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;div style="text-align:center"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:700;line-height:100%"&gt;As-converted Class&#160;A Common Stock&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:5.2pt;font-weight:700;line-height:100%;position:relative;top:-2.8pt;vertical-align:baseline"&gt;(1)&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3" style="padding:0 1pt"/&gt;&lt;td colspan="33" style="border-top:1pt solid #000000;padding:2px 1pt;text-align:center;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:700;line-height:100%"&gt;(in millions, except conversion rate)&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:2px 1pt;text-align:left;vertical-align:top"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;Series A preferred stock&lt;/span&gt;&lt;/td&gt;&lt;td colspan="2" style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;&#x2014;&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;div&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:6.5pt;font-weight:400;line-height:100%;position:relative;top:-3.5pt;vertical-align:baseline"&gt;(2)&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;100.0000&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;7&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#x2014;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;div&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:6.5pt;font-weight:400;line-height:100%;position:relative;top:-3.5pt;vertical-align:baseline"&gt;(2)&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;100.0000&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;35&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:2px 1pt;text-align:left;vertical-align:top"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;Series B preferred stock&lt;/span&gt;&lt;/td&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;2&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;6.3210&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;16&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;2&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;6.3870&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;16&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:2px 1pt;text-align:left;vertical-align:top"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;Series C preferred stock&lt;/span&gt;&lt;/td&gt;&lt;td colspan="2" style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;3&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;6.8340&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;22&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;3&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;6.8610&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;22&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:2px 1pt;text-align:left;vertical-align:top"&gt;&lt;div&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;Class&#160;A common stock&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:6.5pt;font-weight:400;line-height:100%;position:relative;top:-3.5pt;vertical-align:baseline"&gt;(3)&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;1,677&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;&#x2014;&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;1,677&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;1,683&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#x2014;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;1,683&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:2px 1pt;text-align:left;vertical-align:top"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;Class B common stock&lt;/span&gt;&lt;/td&gt;&lt;td colspan="2" style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;245&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;1.6228&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;div&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:6.5pt;font-weight:400;line-height:100%;position:relative;top:-3.5pt;vertical-align:baseline"&gt;(4)&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;398&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;245&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;1.6228&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;div&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:6.5pt;font-weight:400;line-height:100%;position:relative;top:-3.5pt;vertical-align:baseline"&gt;(4)&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;td colspan="2" style="background-color:#cceeff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;398&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:2px 1pt;text-align:left;vertical-align:top"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;Class C common stock&lt;/span&gt;&lt;/td&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;10&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;4.0000&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;41&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;11&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;4.0000&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#ffffff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#ffffff;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;43&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#ffffff;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:2px 1pt;text-align:left;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;Total&lt;/span&gt;&lt;/td&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#cceeff;border-bottom:3pt double #000000;border-top:1pt solid #000000;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:700;line-height:100%"&gt;2,161&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;border-bottom:3pt double #000000;border-top:1pt solid #000000;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="3" style="background-color:#cceeff;padding:0 1pt"/&gt;&lt;td colspan="2" style="background-color:#cceeff;border-bottom:3pt double #000000;border-top:1pt solid #000000;padding:2px 0 2px 1pt;text-align:right;vertical-align:bottom"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:10pt;font-weight:400;line-height:100%"&gt;2,197&#160;&lt;/span&gt;&lt;/td&gt;&lt;td style="background-color:#cceeff;border-bottom:3pt double #000000;border-top:1pt solid #000000;padding:2px 1pt 2px 0;text-align:right;vertical-align:bottom"/&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;div style="margin-top:4pt;padding-left:13.5pt;text-align:justify;text-indent:-13.5pt"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:5.2pt;font-weight:400;line-height:120%;position:relative;top:-2.8pt;vertical-align:baseline"&gt;(1)&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:400;line-height:120%;padding-left:7.15pt"&gt;Figures in the table may not recalculate exactly due to rounding. As-converted class A common stock is calculated based on unrounded numbers.&lt;/span&gt;&lt;/div&gt;&lt;div style="padding-left:13.5pt;text-align:justify;text-indent:-13.5pt"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:5.2pt;font-weight:400;line-height:120%;position:relative;top:-2.8pt;vertical-align:baseline"&gt;(2)&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:400;line-height:120%;padding-left:7.15pt"&gt;The number of shares outstanding was less than one million.&lt;/span&gt;&lt;/div&gt;&lt;div style="padding-left:13.5pt;text-align:justify;text-indent:-13.5pt"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:5.2pt;font-weight:400;line-height:120%;position:relative;top:-2.8pt;vertical-align:baseline"&gt;(3)&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:400;line-height:120%;padding-left:7.15pt"&gt;Class A common stock shares outstanding reflect repurchases that settled on or before September&#160;30, 2021 and 2020. &lt;/span&gt;&lt;/div&gt;&lt;div style="padding-left:13.5pt;text-align:justify;text-indent:-13.5pt"&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:5.2pt;font-weight:400;line-height:120%;position:relative;top:-2.8pt;vertical-align:baseline"&gt;(4)&lt;/span&gt;&lt;span style="color:#000000;font-family:'Arial',sans-serif;font-size:8pt;font-weight:400;line-height:120%;padding-left:7.15pt"&gt;The class B to class A common stock conversion rate is presented on a rounded basis. Conversion calculations for dividend payments are based on a conversion rate rounded to the tenth decimal.&lt;/span&gt;&lt;/div&gt;</v:ScheduleOfCommonStockAsConvertedTableTextBlock>
+<v:PreferredStockConversionRate
+      contextRef="i2eb8a8fa4bac4fc69ecb352222ac0ab3_D20210930-20210930"
+      decimals="4"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzQtMy0xLTEtMA_4710fcef-d90a-41c6-ae27-ea9d37529f26"
+      unitRef="number">100.0000</v:PreferredStockConversionRate>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="id69e62766072427e84eb0ac7dcfbd3e7_I20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzQtNS0xLTEtMA_72e59341-3f49-4a19-8fd4-99d16aa73695"
+      unitRef="shares">7000000</v:SharesOutstandingAsConvertedBasis>
+<v:PreferredStockConversionRate
+      contextRef="iaaecb107522441428932d23883be7d06_D20200930-20200930"
+      decimals="4"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzQtOS0xLTEtMA_e552de6a-912f-47af-ad11-9fc3b9f44b03"
+      unitRef="number">100.0000</v:PreferredStockConversionRate>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="i15283b8e56dc4976980dc3c52eb3c96e_I20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzQtMTEtMS0xLTA_08f2d89f-1d26-459b-8207-ebc7ff9e3f92"
+      unitRef="shares">35000000</v:SharesOutstandingAsConvertedBasis>
+<v:PreferredStockConversionRate
+      contextRef="ie5feaf8de71c47b8abb482f62af75181_D20210930-20210930"
+      decimals="4"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzUtMy0xLTEtMA_5808b651-2f56-4c67-b81f-2f72b9582bc1"
+      unitRef="number">6.3210</v:PreferredStockConversionRate>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="ieac038a51eff4fb9bc9c9bff81119c72_I20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzUtNS0xLTEtMA_7d8d8c2d-82c0-4785-b690-fa8f2d1d9338"
+      unitRef="shares">16000000</v:SharesOutstandingAsConvertedBasis>
+<v:PreferredStockConversionRate
+      contextRef="if293392e99334558857d0a8ad1788020_D20200930-20200930"
+      decimals="4"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzUtOS0xLTEtMA_98f9e5ca-9c02-4b08-98f0-28ece9f2c43f"
+      unitRef="number">6.3870</v:PreferredStockConversionRate>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="i9c17804633594ce396891de230725d94_I20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzUtMTEtMS0xLTA_8e84aa5f-7cc5-4dad-a724-4fced0d70973"
+      unitRef="shares">16000000</v:SharesOutstandingAsConvertedBasis>
+<v:PreferredStockConversionRate
+      contextRef="i3dd7db4c6001408194358535d54fc43c_D20210930-20210930"
+      decimals="4"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzYtMy0xLTEtMA_55641150-b36f-4584-972b-2772fbd984af"
+      unitRef="number">6.8340</v:PreferredStockConversionRate>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="i7418e71f3d924eef8ee992cac2b7ee83_I20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzYtNS0xLTEtMA_0b96ed60-99cb-465b-bd42-8b50655ac91a"
+      unitRef="shares">22000000</v:SharesOutstandingAsConvertedBasis>
+<v:PreferredStockConversionRate
+      contextRef="i078a5699332542a792f05cf973fbb9fa_D20200930-20200930"
+      decimals="4"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzYtOS0xLTEtMA_0f932ede-c08c-4db4-bea9-6afd8da4ff50"
+      unitRef="number">6.8610</v:PreferredStockConversionRate>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="i3bb4389075384608b69ac7baa2bd266a_I20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzYtMTEtMS0xLTA_a4e23879-0e0c-41bc-a996-955019248d16"
+      unitRef="shares">22000000</v:SharesOutstandingAsConvertedBasis>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="i15d2e0b474084cbfaa80e99962a34623_I20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzctNS0xLTEtMA_b8da73b6-dc84-40e6-8e3a-4346614e66f1"
+      unitRef="shares">1677000000</v:SharesOutstandingAsConvertedBasis>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="icde3ccc06af049feb768bfa739b96e13_I20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzctMTEtMS0xLTA_4f8281f5-d123-4a7f-a9cc-282a7fd55b31"
+      unitRef="shares">1683000000</v:SharesOutstandingAsConvertedBasis>
+<v:CommonStockConversionRate
+      contextRef="i70ec547590df455886a2b02d8d69c0c0_I20210930"
+      decimals="4"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzgtMy0xLTEtMA_00037b14-88ab-4b05-bc63-5354c996542e"
+      unitRef="number">1.6228</v:CommonStockConversionRate>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="i70ec547590df455886a2b02d8d69c0c0_I20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzgtNS0xLTEtMA_002acf6b-918f-4505-bf2e-dc7c518490a8"
+      unitRef="shares">398000000</v:SharesOutstandingAsConvertedBasis>
+<v:CommonStockConversionRate
+      contextRef="i30c821e1e342446eba6edb7c83afd30b_I20200930"
+      decimals="4"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzgtOS0xLTEtMA_e3670c8f-2f61-4a89-a529-fa17029ea6eb"
+      unitRef="number">1.6228</v:CommonStockConversionRate>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="i30c821e1e342446eba6edb7c83afd30b_I20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzgtMTEtMS0xLTA_3e6992e5-d713-4080-9fce-5aceb6964141"
+      unitRef="shares">398000000</v:SharesOutstandingAsConvertedBasis>
+<v:CommonStockConversionRate
+      contextRef="i620e080389f64686a7ccfc126257550b_I20210930"
+      decimals="4"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzktMy0xLTEtMA_9c1e1baa-037a-4248-a72d-c90fabca649a"
+      unitRef="number">4.0000</v:CommonStockConversionRate>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="i620e080389f64686a7ccfc126257550b_I20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzktNS0xLTEtMA_c5ed44c4-1288-4784-8a58-c13ce14eff6e"
+      unitRef="shares">41000000</v:SharesOutstandingAsConvertedBasis>
+<v:CommonStockConversionRate
+      contextRef="i9b2ba3c63ffd475bb900c6c4cac9d649_I20200930"
+      decimals="4"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzktOS0xLTEtMA_f35e29cb-4c1b-4852-93d8-8b5b06bbff93"
+      unitRef="number">4.0000</v:CommonStockConversionRate>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="i9b2ba3c63ffd475bb900c6c4cac9d649_I20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzktMTEtMS0xLTA_354cb4e2-75de-47c0-b2a5-141943c8f60d"
+      unitRef="shares">43000000</v:SharesOutstandingAsConvertedBasis>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="ie71fd637985b494a816df02f54a82e1c_I20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzEwLTUtMS0xLTA_51c0d3c7-9721-48e3-bf34-762cfca2bd90"
+      unitRef="shares">2161000000</v:SharesOutstandingAsConvertedBasis>
+<v:SharesOutstandingAsConvertedBasis
+      contextRef="i49982a5c162145418bfe3f06f9dba677_I20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZTo3NTYzMDhlZjc0NDk0MTljYTA2NzI0ZTNhYWM5MzI1YS90YWJsZXJhbmdlOjc1NjMwOGVmNzQ0OTQxOWNhMDY3MjRlM2FhYzkzMjVhXzEwLTExLTEtMS0w_bc1fde82-f4e9-492d-bab8-9def25711890"
+      unitRef="shares">2197000000</v:SharesOutstandingAsConvertedBasis>
+<v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares
+      contextRef="ic7663bcc991749b089ee84bd3ed7e8d7_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZToxMWQwYzkzZGYxNWM0MjM2YWQwMDM5YTJhZWIzZWM0YS90YWJsZXJhbmdlOjExZDBjOTNkZjE1YzQyMzZhZDAwMzlhMmFlYjNlYzRhXzUtMS0xLTEtMA_ed59c827-9561-4acb-984b-995cfdd8ac8d"
+      unitRef="shares">0</v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares>
+<v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares
+      contextRef="ib5e46eaffeaa44e291545156fac1d60f_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZToxMWQwYzkzZGYxNWM0MjM2YWQwMDM5YTJhZWIzZWM0YS90YWJsZXJhbmdlOjExZDBjOTNkZjE1YzQyMzZhZDAwMzlhMmFlYjNlYzRhXzUtMy0xLTEtMA_974ab0c8-7793-4733-bb2d-875d47bd880b"
+      unitRef="shares">0</v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares>
+<v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares
+      contextRef="i45efa05bef704a6495b251069e3af67e_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZToxMWQwYzkzZGYxNWM0MjM2YWQwMDM5YTJhZWIzZWM0YS90YWJsZXJhbmdlOjExZDBjOTNkZjE1YzQyMzZhZDAwMzlhMmFlYjNlYzRhXzUtNS0xLTEtMA_79c49f76-06d5-422c-b864-76f7fc78aedb"
+      unitRef="shares">16000000</v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares>
+<v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares
+      contextRef="ibef07ae7fee64c17a4bd69ac7d2864dc_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZToxMWQwYzkzZGYxNWM0MjM2YWQwMDM5YTJhZWIzZWM0YS90YWJsZXJhbmdlOjExZDBjOTNkZjE1YzQyMzZhZDAwMzlhMmFlYjNlYzRhXzUtNy0xLTEtMA_de7bd3c8-7f43-494a-b072-d8f3661544b7"
+      unitRef="shares">22000000</v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares>
+<v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares
+      contextRef="i12aa419b27354ad38086313cb8b0187a_D20181001-20190930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZToxMWQwYzkzZGYxNWM0MjM2YWQwMDM5YTJhZWIzZWM0YS90YWJsZXJhbmdlOjExZDBjOTNkZjE1YzQyMzZhZDAwMzlhMmFlYjNlYzRhXzUtOS0xLTEtMA_0c2db2d1-263b-4913-b0be-867441d32547"
+      unitRef="shares">0</v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares>
+<v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares
+      contextRef="ia45687d29efc410d91ccbad4642353a6_D20181001-20190930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZToxMWQwYzkzZGYxNWM0MjM2YWQwMDM5YTJhZWIzZWM0YS90YWJsZXJhbmdlOjExZDBjOTNkZjE1YzQyMzZhZDAwMzlhMmFlYjNlYzRhXzUtMTEtMS0xLTA_6e6cff9a-78c6-4765-a085-1b5edfd932ed"
+      unitRef="shares">0</v:StockAsConvertedRepurchasedDuringPeriodThroughVETerritoryCoveredLossesRecoveryShares>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="ic7663bcc991749b089ee84bd3ed7e8d7_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZToxMWQwYzkzZGYxNWM0MjM2YWQwMDM5YTJhZWIzZWM0YS90YWJsZXJhbmdlOjExZDBjOTNkZjE1YzQyMzZhZDAwMzlhMmFlYjNlYzRhXzctMS0xLTEtMA_d459e9dd-51af-4549-bae1-356aae569372"
+      unitRef="usd">35000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="ib5e46eaffeaa44e291545156fac1d60f_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZToxMWQwYzkzZGYxNWM0MjM2YWQwMDM5YTJhZWIzZWM0YS90YWJsZXJhbmdlOjExZDBjOTNkZjE1YzQyMzZhZDAwMzlhMmFlYjNlYzRhXzctMy0xLTEtMA_797884e1-276b-4abd-9ab0-972473b4634e"
+      unitRef="usd">20000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="i45efa05bef704a6495b251069e3af67e_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZToxMWQwYzkzZGYxNWM0MjM2YWQwMDM5YTJhZWIzZWM0YS90YWJsZXJhbmdlOjExZDBjOTNkZjE1YzQyMzZhZDAwMzlhMmFlYjNlYzRhXzctNS0xLTEtMA_0fd89f8f-b248-4184-8b23-38304f16cf99"
+      unitRef="usd">72000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="ibef07ae7fee64c17a4bd69ac7d2864dc_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZToxMWQwYzkzZGYxNWM0MjM2YWQwMDM5YTJhZWIzZWM0YS90YWJsZXJhbmdlOjExZDBjOTNkZjE1YzQyMzZhZDAwMzlhMmFlYjNlYzRhXzctNy0xLTEtMA_39073d34-a626-4dee-88a6-3a6e006819d5"
+      unitRef="usd">92000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="i12aa419b27354ad38086313cb8b0187a_D20181001-20190930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZToxMWQwYzkzZGYxNWM0MjM2YWQwMDM5YTJhZWIzZWM0YS90YWJsZXJhbmdlOjExZDBjOTNkZjE1YzQyMzZhZDAwMzlhMmFlYjNlYzRhXzctOS0xLTEtMA_b45874dd-b8b7-43b1-a5fb-d3694735f5d9"
+      unitRef="usd">6000000</v:RecoveryThroughConversionRateAdjustment>
+<v:RecoveryThroughConversionRateAdjustment
+      contextRef="ia45687d29efc410d91ccbad4642353a6_D20181001-20190930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90YWJsZToxMWQwYzkzZGYxNWM0MjM2YWQwMDM5YTJhZWIzZWM0YS90YWJsZXJhbmdlOjExZDBjOTNkZjE1YzQyMzZhZDAwMzlhMmFlYjNlYzRhXzctMTEtMS0xLTA_e33bed19-244a-4cb2-8f55-31750a018432"
+      unitRef="usd">2000000</v:RecoveryThroughConversionRateAdjustment>
+<v:PreferredStockConversionRate
+      contextRef="i9185c31c281e49db8612ad08fb0582c0_D20201001-20210930"
+      decimals="INF"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTQvZnJhZzphNTI1YzhmODZjYjc0MjY5OTBhMzA5ZTk1OGI5NTNmNC90ZXh0cmVnaW9uOmE1MjVjOGY4NmNiNzQyNjk5MGEzMDllOTU4Yjk1M2Y0Xzc1MDg_a6be62ec-f16c-48f6-94d3-195b0967cbc5"
+      unitRef="number">100</v:PreferredStockConversionRate>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="i23e41c6991e94fac88a8b0813cf4c6e1_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90YWJsZTozOWEzMTM4Y2Y4ZmU0ZjExYjJkZTBjNGU1MWE1ZmY1My90YWJsZXJhbmdlOjM5YTMxMzhjZjhmZTRmMTFiMmRlMGM0ZTUxYTVmZjUzXzMtMy0xLTEtMA_a55d4d7e-7907-44f3-b3e7-9e376bfdaa6c"
+      unitRef="shares">1691000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="i23e41c6991e94fac88a8b0813cf4c6e1_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90YWJsZTozOWEzMTM4Y2Y4ZmU0ZjExYjJkZTBjNGU1MWE1ZmY1My90YWJsZXJhbmdlOjM5YTMxMzhjZjhmZTRmMTFiMmRlMGM0ZTUxYTVmZjUzXzMtOS0xLTEtMA_a5bb5f04-1e1b-467f-af81-bc2ee34ff270"
+      unitRef="shares">2188000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="i9cb32498721b482f8b501e6d3c145ede_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90YWJsZTozOWEzMTM4Y2Y4ZmU0ZjExYjJkZTBjNGU1MWE1ZmY1My90YWJsZXJhbmdlOjM5YTMxMzhjZjhmZTRmMTFiMmRlMGM0ZTUxYTVmZjUzXzQtMy0xLTEtMA_d4dd24d8-e6b4-458c-88e3-fa924348a843"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="i9cb32498721b482f8b501e6d3c145ede_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90YWJsZTozOWEzMTM4Y2Y4ZmU0ZjExYjJkZTBjNGU1MWE1ZmY1My90YWJsZXJhbmdlOjM5YTMxMzhjZjhmZTRmMTFiMmRlMGM0ZTUxYTVmZjUzXzQtOS0xLTEtMA_ef68a86f-9aec-4b46-bd1c-08d0d356f6e6"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="ia021821bcec4421cb3f656c9c6ba30a1_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90YWJsZTozOWEzMTM4Y2Y4ZmU0ZjExYjJkZTBjNGU1MWE1ZmY1My90YWJsZXJhbmdlOjM5YTMxMzhjZjhmZTRmMTFiMmRlMGM0ZTUxYTVmZjUzXzUtMy0xLTEtMA_483c3397-7890-4f95-84be-cd9eda1a874b"
+      unitRef="shares">10000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="ia021821bcec4421cb3f656c9c6ba30a1_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90YWJsZTozOWEzMTM4Y2Y4ZmU0ZjExYjJkZTBjNGU1MWE1ZmY1My90YWJsZXJhbmdlOjM5YTMxMzhjZjhmZTRmMTFiMmRlMGM0ZTUxYTVmZjUzXzUtOS0xLTEtMA_fefaeb5d-a56f-4fbb-ae2d-7c0f40dff445"
+      unitRef="shares">10000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="i99ef95446ab44b309f2eec20108294df_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90YWJsZTpiYzIxNWViMjdkOTc0ZDEwYjU0NGNjN2UwZDFmMTcyMi90YWJsZXJhbmdlOmJjMjE1ZWIyN2Q5NzRkMTBiNTQ0Y2M3ZTBkMWYxNzIyXzMtMy0xLTEtMA_8432523a-097b-4ab6-b412-33fcfc4644b4"
+      unitRef="shares">1697000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="i99ef95446ab44b309f2eec20108294df_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90YWJsZTpiYzIxNWViMjdkOTc0ZDEwYjU0NGNjN2UwZDFmMTcyMi90YWJsZXJhbmdlOmJjMjE1ZWIyN2Q5NzRkMTBiNTQ0Y2M3ZTBkMWYxNzIyXzMtOS0xLTEtMA_5f63e9d6-d15f-411a-a472-01a54283f812"
+      unitRef="shares">2223000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="icf76ba782b894e5db48cd32fb531b00e_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90YWJsZTpiYzIxNWViMjdkOTc0ZDEwYjU0NGNjN2UwZDFmMTcyMi90YWJsZXJhbmdlOmJjMjE1ZWIyN2Q5NzRkMTBiNTQ0Y2M3ZTBkMWYxNzIyXzQtMy0xLTEtMA_504aeba0-70e6-4203-9608-76ff69ed8d3b"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="icf76ba782b894e5db48cd32fb531b00e_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90YWJsZTpiYzIxNWViMjdkOTc0ZDEwYjU0NGNjN2UwZDFmMTcyMi90YWJsZXJhbmdlOmJjMjE1ZWIyN2Q5NzRkMTBiNTQ0Y2M3ZTBkMWYxNzIyXzQtOS0xLTEtMA_2e50b7a5-f2d7-477d-b05e-8d345d549d89"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="i846d62ce026541b3b290a7ea21c3fd7a_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90YWJsZTpiYzIxNWViMjdkOTc0ZDEwYjU0NGNjN2UwZDFmMTcyMi90YWJsZXJhbmdlOmJjMjE1ZWIyN2Q5NzRkMTBiNTQ0Y2M3ZTBkMWYxNzIyXzUtMy0xLTEtMA_6256f80f-3330-419b-b136-cd16f6991a66"
+      unitRef="shares">11000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="i846d62ce026541b3b290a7ea21c3fd7a_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90YWJsZTpiYzIxNWViMjdkOTc0ZDEwYjU0NGNjN2UwZDFmMTcyMi90YWJsZXJhbmdlOmJjMjE1ZWIyN2Q5NzRkMTBiNTQ0Y2M3ZTBkMWYxNzIyXzUtOS0xLTEtMA_2d314b23-c453-444b-b4d7-e7eb33bc11cb"
+      unitRef="shares">11000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="i3affe7197c9e4b3d93e71dd8a36bc0ff_D20181001-20190930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90YWJsZTpkZGE5ZmU1NDM1NDA0MmI2YWNmYWYzYjM0NGI2YWYxNi90YWJsZXJhbmdlOmRkYTlmZTU0MzU0MDQyYjZhY2ZhZjNiMzQ0YjZhZjE2XzMtMy0xLTEtMA_747b6ea9-97eb-4c3a-8a00-e25ead690607"
+      unitRef="shares">1742000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="i3affe7197c9e4b3d93e71dd8a36bc0ff_D20181001-20190930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90YWJsZTpkZGE5ZmU1NDM1NDA0MmI2YWNmYWYzYjM0NGI2YWYxNi90YWJsZXJhbmdlOmRkYTlmZTU0MzU0MDQyYjZhY2ZhZjNiMzQ0YjZhZjE2XzMtOS0xLTEtMA_f2389afa-bd97-406a-8222-2a5bb85d56e8"
+      unitRef="shares">2272000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="if6446ae24bc04ba78460aff6f11d9122_D20181001-20190930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90YWJsZTpkZGE5ZmU1NDM1NDA0MmI2YWNmYWYzYjM0NGI2YWYxNi90YWJsZXJhbmdlOmRkYTlmZTU0MzU0MDQyYjZhY2ZhZjNiMzQ0YjZhZjE2XzQtMy0xLTEtMA_d1151550-8367-47df-9d98-6b578cb0ab22"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="if6446ae24bc04ba78460aff6f11d9122_D20181001-20190930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90YWJsZTpkZGE5ZmU1NDM1NDA0MmI2YWNmYWYzYjM0NGI2YWYxNi90YWJsZXJhbmdlOmRkYTlmZTU0MzU0MDQyYjZhY2ZhZjNiMzQ0YjZhZjE2XzQtOS0xLTEtMA_7ca06256-9898-49c0-9ab7-d048485cc7c4"
+      unitRef="shares">245000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+      contextRef="ia5f077c59cfe46e5b18f8d8954e37bee_D20181001-20190930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90YWJsZTpkZGE5ZmU1NDM1NDA0MmI2YWNmYWYzYjM0NGI2YWYxNi90YWJsZXJhbmdlOmRkYTlmZTU0MzU0MDQyYjZhY2ZhZjNiMzQ0YjZhZjE2XzUtMy0xLTEtMA_99dee76d-01a4-4d98-a463-dd6310c0a9a3"
+      unitRef="shares">12000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+<us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+      contextRef="ia5f077c59cfe46e5b18f8d8954e37bee_D20181001-20190930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90YWJsZTpkZGE5ZmU1NDM1NDA0MmI2YWNmYWYzYjM0NGI2YWYxNi90YWJsZXJhbmdlOmRkYTlmZTU0MzU0MDQyYjZhY2ZhZjNiMzQ0YjZhZjE2XzUtOS0xLTEtMA_4faf843e-79bf-414c-8bc7-5607092675e9"
+      unitRef="shares">12000000</us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="i9cb32498721b482f8b501e6d3c145ede_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90ZXh0cmVnaW9uOmYxMWQ3ZWI5NjMwMTQwYjk5MzFjMGRlNDU5NDQ2ZmY5XzE2OTE_281e158b-c8ae-4765-93df-b73b0d2521e9"
+      unitRef="shares">398000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="icf76ba782b894e5db48cd32fb531b00e_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90ZXh0cmVnaW9uOmYxMWQ3ZWI5NjMwMTQwYjk5MzFjMGRlNDU5NDQ2ZmY5XzE2OTE_28ee3d92-36ae-49b9-a5a8-fee527776d8f"
+      unitRef="shares">398000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="if6446ae24bc04ba78460aff6f11d9122_D20181001-20190930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90ZXh0cmVnaW9uOmYxMWQ3ZWI5NjMwMTQwYjk5MzFjMGRlNDU5NDQ2ZmY5XzEwOTk1MTE2MzY2NzM_aa21ca87-cfc1-453e-9a43-0bc24f65285e"
+      unitRef="shares">400000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="ia021821bcec4421cb3f656c9c6ba30a1_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90ZXh0cmVnaW9uOmYxMWQ3ZWI5NjMwMTQwYjk5MzFjMGRlNDU5NDQ2ZmY5XzE4NTQ_a7187ac6-0b6e-4cc3-b4c1-19ef523ba2ef"
+      unitRef="shares">42000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="i846d62ce026541b3b290a7ea21c3fd7a_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90ZXh0cmVnaW9uOmYxMWQ3ZWI5NjMwMTQwYjk5MzFjMGRlNDU5NDQ2ZmY5XzEwOTk1MTE2MzY2OTk_ac1ee26c-3446-4899-bd8f-4a3d557222be"
+      unitRef="shares">44000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="ia5f077c59cfe46e5b18f8d8954e37bee_D20181001-20190930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90ZXh0cmVnaW9uOmYxMWQ3ZWI5NjMwMTQwYjk5MzFjMGRlNDU5NDQ2ZmY5XzEwOTk1MTE2MzY2OTU_1304eea2-f821-4680-a257-222e46b26f7e"
+      unitRef="shares">46000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="iab3d9204181d4b27809aa5fe8ec7e41f_D20201001-20210930"
+      decimals="INF"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90ZXh0cmVnaW9uOmYxMWQ3ZWI5NjMwMTQwYjk5MzFjMGRlNDU5NDQ2ZmY5XzIwMTA_97bf56f3-5561-4b0b-aac0-ab17c5fd27ba"
+      unitRef="shares">12000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="id1f9c98f43454927af6e76129405f087_D20191001-20200930"
+      decimals="INF"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90ZXh0cmVnaW9uOmYxMWQ3ZWI5NjMwMTQwYjk5MzFjMGRlNDU5NDQ2ZmY5XzEwOTk1MTE2MzY3MTM_eff50833-bef3-4580-8be6-85efe623e804"
+      unitRef="shares">1000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="ic7663bcc991749b089ee84bd3ed7e8d7_D20201001-20210930"
+      decimals="INF"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90ZXh0cmVnaW9uOmYxMWQ3ZWI5NjMwMTQwYjk5MzFjMGRlNDU5NDQ2ZmY5XzIwNzE_f02fd35d-f4a6-40c8-9b6a-23d55dfe10c5"
+      unitRef="shares">16000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="i45efa05bef704a6495b251069e3af67e_D20191001-20200930"
+      decimals="INF"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90ZXh0cmVnaW9uOmYxMWQ3ZWI5NjMwMTQwYjk5MzFjMGRlNDU5NDQ2ZmY5XzgyNDYzMzcyMTczOTY_67eb2ba7-d77d-4526-8632-d129e49f0318"
+      unitRef="shares">32000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="i12aa419b27354ad38086313cb8b0187a_D20181001-20190930"
+      decimals="INF"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90ZXh0cmVnaW9uOmYxMWQ3ZWI5NjMwMTQwYjk5MzFjMGRlNDU5NDQ2ZmY5XzgyNDYzMzcyMTczOTY_8332f259-1e53-40c8-a981-b7df5ba8ad26"
+      unitRef="shares">32000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="ib5e46eaffeaa44e291545156fac1d60f_D20201001-20210930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90ZXh0cmVnaW9uOmYxMWQ3ZWI5NjMwMTQwYjk5MzFjMGRlNDU5NDQ2ZmY5XzIxNDk_f1458839-7cfd-4cdd-8298-12f68d813098"
+      unitRef="shares">22000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="ibef07ae7fee64c17a4bd69ac7d2864dc_D20191001-20200930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90ZXh0cmVnaW9uOmYxMWQ3ZWI5NjMwMTQwYjk5MzFjMGRlNDU5NDQ2ZmY5XzgyNDYzMzcyMTc0NTQ_88ec1703-fd10-4dec-8385-8bc871076bd5"
+      unitRef="shares">43000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+<v:WeightedAverageNumberSharesOutstandingAsConvertedBasis
+      contextRef="ia45687d29efc410d91ccbad4642353a6_D20181001-20190930"
+      decimals="-6"
+      id="id3VybDovL2RvY3MudjEvZG9jOmM2MzQ4NGI3ZWVhNTRhZGFiMDMxNjdkYzc2NmRlYmUxL3NlYzpjNjM0ODRiN2VlYTU0YWRhYjAzMTY3ZGM3NjZkZWJlMV8xNTcvZnJhZzpmMTFkN2ViOTYzMDE0MGI5OTMxYzBkZTQ1OTQ0NmZmOS90ZXh0cmVnaW9uOmYxMWQ3ZWI5NjMwMTQwYjk5MzFjMGRlNDU5NDQ2ZmY5XzgyNDYzMzcyMTc0NjM_459fa139-1c38-40df-9691-c940ab7919b3"
+      unitRef="shares">44000000</v:WeightedAverageNumberSharesOutstandingAsConvertedBasis>
+</xbrl>

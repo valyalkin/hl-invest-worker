@@ -11,9 +11,10 @@ reach a log line even by accident.
 import json
 import logging
 import sys
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from datetime import UTC, datetime
 
+from client.eodhd.redaction import SecretRedactionFilter
 from config.logging import LogLevel
 
 type FieldValue = str | int | float | bool | None
@@ -45,12 +46,20 @@ def _scalar(value: object) -> FieldValue:
     return str(value)
 
 
-def configure_logging(level: LogLevel) -> None:
-    """Replace the root handlers. Idempotent, so tests can call it more than once."""
+def configure_logging(level: LogLevel, secrets: Iterable[str] = ()) -> None:
+    """Replace the root handlers. Idempotent, so tests can call it more than once.
+
+    [secrets] (the EODHD key, 003 R-222) are redacted from every record by a handler filter, which
+    also masks any `api_token=` value whatever its source.
+    """
     handler = logging.StreamHandler(sys.stdout)
     handler.setFormatter(JsonFormatter())
+    handler.addFilter(SecretRedactionFilter(secrets))
     root = logging.getLogger()
     root.handlers = [handler]
     root.setLevel(level)
     # SQLAlchemy and asyncpg log at INFO about pooling; nothing an operator needs per run.
     logging.getLogger("sqlalchemy").setLevel(logging.WARNING)
+    # httpx logs every request URL at INFO, and EODHD's URLs carry the key: never needed per run.
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    logging.getLogger("httpcore").setLevel(logging.WARNING)

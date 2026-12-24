@@ -1,11 +1,31 @@
 # Who is in the US universe and how each company is classified.
-# Contract: specs/002-us-universe-fundamentals/contracts/rule-files.md (research R-101..R-107).
+# Contract: specs/002-us-universe-fundamentals/contracts/rule-files.md (research R-101..R-107),
+# 2.0.0: specs/003-prices-fx/contracts/rule-files.md (research R-205, R-213, R-214).
 # Any change needs a version bump and a new rules/VERSIONS.lock line.
-version: 1.2.0
+version: 2.0.0
 
-size_threshold_usd: "2000000000"     # admission: latest public float >= US$2B
-retain_threshold_usd: "1000000000"   # an admitted company stays while at or above this...
-retain_consecutive_reports: 2        # ...or until this many consecutive annual floats below it
+size:
+  # Per company, the first measure it has (R-214): market cap when a latest value is recent,
+  # else 002's public float.
+  measure_preference: [MARKET_CAP, PUBLIC_FLOAT]
+  admission_usd: "2000000000"
+  market_cap:
+    retain_usd: "1000000000"
+    retain_period_months: 12           # dropped after 12 months of runs below US$1B
+    max_measure_age_trading_days: 5
+  public_float:                        # 002's rule, unchanged
+    retain_usd: "1000000000"
+    retain_consecutive_reports: 2
+  candidate_shares_frames_quarters: 8  # SEC shares-outstanding frames for a newcomer's estimate
+liquidity:
+  admission_adtv_usd: "10000000"       # typical daily traded value of the most-traded class
+  retain_period_months: 3
+  candidate_history_days: 90
+listings:
+  security_types: ["Common Stock"]     # EODHD Type; confirmed in the Phase 0 check 2026-12-21
+  primary_listing_rule: MOST_TRADED    # SEC_FIRST_LISTED when no class has a traded value yet
+  primary_switch_margin: "0.10"
+
 public_float_lookback_quarters: 8    # each company appears only in its own fiscal-Q2 frame
 max_annual_report_age_months: 18
 
@@ -24,9 +44,6 @@ allowed_entity_types: [operating]
 
 # Warrants, units, rights and preferred shares that share the company's CIK.
 excluded_ticker_patterns: ['-WT$', '-WS$', '-U$', '-UN$', '-R$', '-RT$', '-P[A-Z]*$']
-
-# The first NYSE/Nasdaq ticker the SEC lists for the company (research R-106); 003 adds volume.
-primary_listing_rule: SEC_FIRST_LISTED
 
 classification:                     # first match wins; default GENERAL
   - { scorecard: REIT,      sic: [[6798, 6798]] }

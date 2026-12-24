@@ -39,3 +39,9 @@ class CompanyEntity(Base):
     facts_loaded_accession: Mapped[str | None] = mapped_column(String(20))
     facts_loaded_rules_version: Mapped[str | None] = mapped_column(String(32))
     facts_loaded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # 003 (backend V7): per-class share counts read; company market measures wait for it.
+    class_facts_loaded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    share_class_basis: Mapped[str | None] = mapped_column(String(96))
+    size_measure: Mapped[str] = mapped_column(String(16))
+    size_below_since: Mapped[date | None] = mapped_column(Date)
+    liquidity_below_since: Mapped[date | None] = mapped_column(Date)

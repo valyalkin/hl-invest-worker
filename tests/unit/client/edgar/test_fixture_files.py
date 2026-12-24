@@ -6,13 +6,22 @@ from pathlib import Path
 import pytest
 from pydantic import BaseModel
 
-from client.edgar.payloads import CompanyFacts, Frame, Submissions, TickersFile, loads
+from client.edgar.payloads import (
+    CompanyFacts,
+    FilingIndex,
+    Frame,
+    Submissions,
+    TickersFile,
+    loads,
+)
 
 FIXTURES = Path(__file__).resolve().parents[3] / "fixtures" / "edgar"
 MODELS: dict[str, type[BaseModel]] = {
     "companyfacts": CompanyFacts,
     "submissions": Submissions,
     "frames": Frame,
+    "shares-frames": Frame,
+    "instances": FilingIndex,
     "tickers": TickersFile,
 }
 
@@ -36,3 +45,10 @@ def test_the_synthetic_cases_are_present() -> None:
 @pytest.mark.parametrize("path", fixture_files(), ids=lambda p: str(p.relative_to(FIXTURES)))
 def test_each_fixture_parses(path: Path) -> None:
     model_for(path).model_validate(loads(path.read_bytes()))
+
+
+def test_each_recorded_filing_index_names_its_instance() -> None:
+    for path in sorted((FIXTURES / "instances").rglob("index.json")):
+        name = FilingIndex.model_validate(loads(path.read_bytes())).instance_name()
+        assert name is not None
+        assert (path.parent / name).is_file()

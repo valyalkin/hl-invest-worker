@@ -26,6 +26,10 @@ def env(monkeypatch: pytest.MonkeyPatch) -> pytest.MonkeyPatch:
         "EDGAR_MAX_RPS",
         "EDGAR_MAX_IN_FLIGHT",
         "RULES_DIR",
+        "EODHD_MODE",
+        "EODHD_API_TOKEN",
+        "EODHD_DAILY_CALL_BUDGET",
+        "FX_MODE",
     ]:
         monkeypatch.delenv(variable, raising=False)
     for variable, value in REQUIRED.items():

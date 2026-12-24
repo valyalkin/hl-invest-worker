@@ -142,6 +142,42 @@ class FactRule(_Frozen):
         return not self.concepts
 
 
+class ClassFactRules(_Frozen):
+    """Per-class share counts from full XBRL instances (003 research R-211)."""
+
+    # Cover pages tag share classes from this year's filings on.
+    multi_class_since_year: int = Field(ge=2009, le=2100)
+
+
+class PerClassDiluted(_Frozen):
+    """A company whose diluted share count is reported per class only (003 R-211): the value of
+    [concept] for class [member] (None: the concept without any dimension), in [basis] units."""
+
+    cik: int = Field(gt=0)
+    name: str
+    fact: str
+    member: str | None = None
+    concept: str
+    years: tuple[int, int] | None = None
+    basis: str = Field(min_length=1, max_length=96)
+    note: str | None = None
+
+    @property
+    def local_concept(self) -> str:
+        return self.concept.rsplit(":", 1)[-1]
+
+    @property
+    def derived_from(self) -> str:
+        return f"{self.concept}[{self.member}]" if self.member else self.concept
+
+
+class ShareClassBasis(_Frozen):
+    """The class whose splits apply to a company's share facts (003 R-212)."""
+
+    cik: int = Field(gt=0)
+    member: str = Field(min_length=1, max_length=96)
+
+
 class FactRules(_Frozen):
     version: str
     annual_forms: list[str] = Field(min_length=1)
@@ -155,6 +191,16 @@ class FactRules(_Frozen):
     core_facts: dict[Scorecard, list[str]]
     not_applicable: dict[Scorecard, list[str]]
     optional_facts: list[str] = []
+    # 1.3.0: absent means the class-facts step is off.
+    class_facts: ClassFactRules | None = None
+    per_class_diluted: list[PerClassDiluted] = []
+    share_class_basis: list[ShareClassBasis] = []
+
+    def per_class_rule(self, cik: int) -> PerClassDiluted | None:
+        return next((r for r in self.per_class_diluted if r.cik == cik), None)
+
+    def basis_member(self, cik: int) -> str | None:
+        return next((r.member for r in self.share_class_basis if r.cik == cik), None)
 
     @field_validator("version")
     @classmethod

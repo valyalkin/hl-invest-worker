@@ -8,7 +8,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, model_validator
 
-from model.rules.universe_rules import Scorecard
+from model.rules.universe_rules import Scorecard, SizeMeasure
 
 
 class CompanyStatus(StrEnum):
@@ -24,6 +24,8 @@ class InactiveReason(StrEnum):
     NOT_A_10K_FILER = "NOT_A_10K_FILER"
     NO_RECENT_ANNUAL_REPORT = "NO_RECENT_ANNUAL_REPORT"
     EXCLUDED_TYPE = "EXCLUDED_TYPE"
+    # 003 (R-214): the most-traded class stayed below the liquidity threshold too long.
+    BELOW_LIQUIDITY_THRESHOLD = "BELOW_LIQUIDITY_THRESHOLD"
 
 
 class PublicFloat(BaseModel):
@@ -57,6 +59,11 @@ class Company(BaseModel):
     below_retain_count: int = 0
     universe_rules_version: str
     latest_annual_accession: str | None
+    # 003 (R-214): what size was judged on, and since when the company has been below the
+    # market-cap or liquidity retain threshold (None while at or above).
+    size_measure: SizeMeasure = SizeMeasure.PUBLIC_FLOAT
+    size_below_since: date | None = None
+    liquidity_below_since: date | None = None
 
     @model_validator(mode="after")
     def _reason_iff_inactive(self) -> Self:
@@ -77,3 +84,5 @@ class FactsTarget(BaseModel):
     cik: int
     scorecard: Scorecard
     latest_annual_accession: str | None
+    # 003: live listings, for the per-class share counts selection (R-211).
+    live_listings: int = 1
