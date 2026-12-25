@@ -4,11 +4,21 @@ Streams the document with `iterparse` and clears each element once read, so a 30
 stays far under 100 MB. Reads, per `us-gaap:StatementClassOfStockAxis` member:
 `dei:EntityCommonStockSharesOutstanding` (with its context date), `dei:TradingSymbol` and
 `dei:SecurityExchangeName`. Facts without a class member are kept under member None.
+
+A filer with one registered class often tags its ticker with no class member at all (Accenture:
+`ACN` next to "Class A ordinary shares", while the share counts are per class). Then the one
+undimensioned ticker is given to the class its `dei:Security12bTitle` names ("Class A" →
+`...ClassAMember`), or to the only class with a share count; with no unique match it stays
+unassigned.
+A company-wide count (no class member) next to tickers tagged per security (American Financial:
+`AFG` for "Common Stock", `AFGB` for its debentures) takes the one ticker whose title is common
+or ordinary stock. A ticker tagged on another axis (listed notes) never counts as undimensioned.
 """
 
 import io
+import re
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal, InvalidOperation
 from xml.etree.ElementTree import Element, ParseError
@@ -25,7 +35,13 @@ CLASS_AXIS = "StatementClassOfStockAxis"
 SHARES = "EntityCommonStockSharesOutstanding"
 SYMBOL = "TradingSymbol"
 EXCHANGE = "SecurityExchangeName"
-WANTED = frozenset({SHARES, SYMBOL, EXCHANGE})
+TITLE = "Security12bTitle"
+WANTED = frozenset({SHARES, SYMBOL, EXCHANGE, TITLE})
+_TITLE_CLASS = re.compile(r"\bclass\s+([A-Z])\b", re.IGNORECASE)
+_EQUITY = re.compile(r"\b(common|ordinary)\b", re.IGNORECASE)
+_NOT_EQUITY = re.compile(
+    r"\b(notes?|debentures?|bonds?|preferred|depositary|warrants?|units?|rights?)\b", re.IGNORECASE
+)
 
 
 @dataclass(frozen=True)
@@ -116,24 +132,68 @@ def class_facts(document: bytes) -> list[ClassFact]:
     return _merge(raw, contexts)
 
 
+@dataclass
+class _Cover:
+    shares: dict[str | None, tuple[Decimal, date | None]] = field(default_factory=dict)
+    symbols: dict[str | None, str] = field(default_factory=dict)
+    exchanges: dict[str | None, str] = field(default_factory=dict)
+    titles: dict[str, str] = field(default_factory=dict)
+    plain_symbols: list[str] = field(default_factory=list)  # tagged with no dimension at all
+    plain_titles: list[str] = field(default_factory=list)
+
+    def add(self, name: str, context: _Context, text: str) -> None:
+        if name == SHARES:
+            self._add_shares(context, text)
+        elif not text:
+            return
+        elif name == SYMBOL:
+            self.symbols.setdefault(context.member, text)
+            if context.dimensions == 0:
+                self.plain_symbols.append(text)
+        elif name == TITLE:
+            if context.member is None:
+                self.plain_titles.append(text)
+            else:
+                self.titles.setdefault(context.member, text)
+        elif name == EXCHANGE:
+            self.exchanges.setdefault(context.member, text)
+
+    def _add_shares(self, context: _Context, text: str) -> None:
+        try:
+            value = Decimal(text)
+        except InvalidOperation:
+            return
+        known = self.shares.get(context.member)
+        if known is None or (context.on or date.min) > (known[1] or date.min):
+            self.shares[context.member] = (value, context.on)
+
+    def place_untagged_symbols(self) -> None:
+        classes = [m for m in self.shares if m is not None]
+        if len(set(self.plain_symbols)) == 1 and not any(m in self.symbols for m in classes):
+            owner = _titled_class(self.plain_titles, classes)
+            if owner is not None:
+                self.symbols[owner] = self.plain_symbols[0]
+        if not classes and None in self.shares and None not in self.symbols:
+            common = {
+                symbol
+                for member, symbol in self.symbols.items()
+                if member is not None
+                and member not in self.shares
+                and _is_common(self.titles.get(member))
+            }
+            if len(common) == 1:
+                self.symbols[None] = common.pop()
+
+
 def _merge(raw: list[tuple[str, str, str]], contexts: dict[str, _Context]) -> list[ClassFact]:
-    shares: dict[str | None, tuple[Decimal, date | None]] = {}
-    symbols: dict[str | None, str] = {}
-    exchanges: dict[str | None, str] = {}
+    cover = _Cover()
     for name, context_id, text in raw:
         context = contexts.get(context_id, _Context(member=None, on=None))
-        if name == SHARES:
-            try:
-                value = Decimal(text)
-            except InvalidOperation:
-                continue
-            known = shares.get(context.member)
-            if known is None or (context.on or date.min) > (known[1] or date.min):
-                shares[context.member] = (value, context.on)
-        elif name == SYMBOL and text:
-            symbols.setdefault(context.member, text)
-        elif name == EXCHANGE and text:
-            exchanges.setdefault(context.member, text)
+        if context.member is None and context.dimensions > 0 and name != SHARES:
+            continue  # tagged on another axis (listed notes): not a class, not the company
+        cover.add(name, context, text)
+    cover.place_untagged_symbols()
+    shares, symbols, exchanges = cover.shares, cover.symbols, cover.exchanges
     members = sorted(
         set(shares) | set(symbols) | set(exchanges), key=lambda m: (m is not None, m or "")
     )
@@ -190,3 +250,26 @@ def class_durations(document: bytes, concept: str, member: str | None) -> list[D
             (context.start, context.on), DurationValue(context.start, context.on, value)
         )
     return sorted(found.values(), key=lambda v: (v.end, v.start))
+
+
+def _titled_class(titles: list[str], classes: list[str]) -> str | None:
+    """The class an undimensioned ticker belongs to: the one its title names by letter, else the
+    only class there is. None when that is not unique."""
+    letters = {m.group(1).upper() for t in titles for m in _TITLE_CLASS.finditer(t)}
+    if len(letters) == 1:
+        letter = letters.pop()
+        named = [c for c in classes if re.search(rf"Class{letter}(?![a-z0-9])", _stem(c))]
+        return named[0] if len(named) == 1 else None
+    if not letters and len(classes) == 1:
+        return classes[0]
+    return None
+
+
+def _stem(member: str) -> str:
+    """`us-gaap:CommonClassAMember` → `CommonClassA`."""
+    local = member.rsplit(":", 1)[-1]
+    return local[: -len("Member")] if local.endswith("Member") else local
+
+
+def _is_common(title: str | None) -> bool:
+    return title is not None and bool(_EQUITY.search(title)) and not _NOT_EQUITY.search(title)
