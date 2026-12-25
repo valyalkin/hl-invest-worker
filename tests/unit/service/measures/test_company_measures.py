@@ -456,3 +456,22 @@ def test_a_listed_class_without_a_close_that_day_makes_it_partial() -> None:
 
     assert measure.market_cap_partial
     assert measure.missing_classes == ("us-gaap:CapitalClassCMember",)
+
+
+def test_a_cover_page_symbol_matches_its_listing_ignoring_punctuation() -> None:
+    """Brown-Forman files `BFA`/`BFB`; the listings are `BF-A`/`BF-B`."""
+    counts = (
+        class_count("us-gaap:CommonClassAMember", "BFA", 168_480_849),
+        class_count("us-gaap:NonvotingCommonStockMember", "BFB", 290_383_416),
+    )
+
+    measure = compute_company_measure(
+        multi(counts),
+        T,
+        Decimal("30.00"),
+        RULES,
+        {"BF-A": Decimal("31.00"), "BF-B": Decimal("30.00")},
+    )
+
+    assert not measure.market_cap_partial
+    assert measure.market_cap == Decimal("13934408799.00")  # 168,480,849 x 31 + 290,383,416 x 30

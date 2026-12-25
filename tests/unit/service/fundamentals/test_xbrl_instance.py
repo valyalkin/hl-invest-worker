@@ -192,3 +192,136 @@ def test_visa_recorded_filing_has_class_a_listed_and_four_unlisted_classes() -> 
         ("v:CommonClassB3Member", None),
     ]
     assert {f.as_of for f in facts} == {date(2026, 10, 29)}
+
+
+def _debt_context(context_id: str, member: str) -> bytes:
+    return (
+        f'<xbrli:context id="{context_id}"><xbrli:entity>'
+        '<xbrli:identifier scheme="http://www.sec.gov/CIK">0000014693</xbrli:identifier>'
+        '<xbrli:segment><xbrldi:explicitMember dimension="us-gaap:LongtermDebtTypeAxis">'
+        f"{member}</xbrldi:explicitMember></xbrli:segment></xbrli:entity><xbrli:period>"
+        "<xbrli:startDate>2025-09-01</xbrli:startDate><xbrli:endDate>2026-08-31</xbrli:endDate>"
+        "</xbrli:period></xbrli:context>\n"
+    ).encode()
+
+
+def _one_listed_class(title: str, *, extra: bytes = b"") -> bytes:
+    """Accenture's FY2026 cover page: the ticker and title carry no class member."""
+    return (
+        HEAD
+        + context("d", member=None)
+        + context("iA", member="us-gaap:CommonClassAMember", instant="2026-10-10")
+        + context("iX", member="acn:CommonClassXMember", instant="2026-10-10")
+        + extra
+        + fact("Security12bTitle", "d", title)
+        + fact("TradingSymbol", "d", "ACN")
+        + fact("EntityCommonStockSharesOutstanding", "iA", "668722814")
+        + fact("EntityCommonStockSharesOutstanding", "iX", "300673")
+        + TAIL
+    )
+
+
+def _symbols(document: bytes) -> dict[str | None, str | None]:
+    return {f.member: f.trading_symbol for f in class_facts(document) if f.shares is not None}
+
+
+def test_an_unlabelled_ticker_goes_to_the_class_its_title_names() -> None:
+    document = _one_listed_class("Class A ordinary shares, par value $0.0000225 per share")
+
+    assert _symbols(document) == {
+        "acn:CommonClassXMember": None,
+        "us-gaap:CommonClassAMember": "ACN",
+    }
+
+
+def test_an_unlabelled_ticker_whose_title_names_no_class_present_stays_unassigned() -> None:
+    document = _one_listed_class("Class B common stock")
+
+    assert set(_symbols(document).values()) == {None}
+
+
+def test_an_unlabelled_ticker_without_a_class_letter_goes_to_an_only_class() -> None:
+    document = (
+        HEAD
+        + context("d", member=None)
+        + context("i", member="us-gaap:CommonStockMember", instant="2026-02-01")
+        + fact("Security12bTitle", "d", "Common Stock")
+        + fact("TradingSymbol", "d", "XYZ")
+        + fact("EntityCommonStockSharesOutstanding", "i", "1000")
+        + TAIL
+    )
+
+    assert _symbols(document) == {"us-gaap:CommonStockMember": "XYZ"}
+
+
+def test_a_listed_note_on_another_axis_is_not_taken_for_the_class_ticker() -> None:
+    note = _debt_context("n", "bfb:NotesDue2028Member")
+    document = (
+        HEAD
+        + context("iA", member="us-gaap:CommonClassAMember", instant="2026-06-01")
+        + context("iB", member="us-gaap:CommonClassBMember", instant="2026-06-01")
+        + note
+        + fact("Security12bTitle", "n", "2.600% Notes due 2028 Class A")
+        + fact("TradingSymbol", "n", "BF28")
+        + fact("EntityCommonStockSharesOutstanding", "iA", "168480849")
+        + fact("EntityCommonStockSharesOutstanding", "iB", "290383416")
+        + TAIL
+    )
+
+    assert set(_symbols(document).values()) == {None}
+
+
+def test_a_labelled_class_ticker_is_never_overridden() -> None:
+    document = (
+        HEAD
+        + context("d", member=None)
+        + context("cA", member="us-gaap:CommonClassAMember")
+        + context("iA", member="us-gaap:CommonClassAMember", instant="2026-02-01")
+        + context("iB", member="us-gaap:CommonClassBMember", instant="2026-02-01")
+        + fact("TradingSymbol", "cA", "AAA")
+        + fact("Security12bTitle", "d", "Class B common stock")
+        + fact("TradingSymbol", "d", "BBB")
+        + fact("EntityCommonStockSharesOutstanding", "iA", "10")
+        + fact("EntityCommonStockSharesOutstanding", "iB", "20")
+        + TAIL
+    )
+
+    assert _symbols(document) == {
+        "us-gaap:CommonClassAMember": "AAA",
+        "us-gaap:CommonClassBMember": None,
+    }
+
+
+def test_a_company_wide_count_takes_the_ticker_titled_common_stock() -> None:
+    """American Financial's FY2025 cover page: one count, tickers for its stock and debentures."""
+    document = (
+        HEAD
+        + context("i", member=None, instant="2026-02-13")
+        + context("cS", member="us-gaap:CommonStockMember")
+        + context("cB", member="afg:SubordinatedDebenturesDueInMarch2059Member")
+        + fact("Security12bTitle", "cS", "Common Stock")
+        + fact("TradingSymbol", "cS", "AFG")
+        + fact("Security12bTitle", "cB", "5.875% Subordinated Debentures due March 30, 2059")
+        + fact("TradingSymbol", "cB", "AFGB")
+        + fact("EntityCommonStockSharesOutstanding", "i", "83298833")
+        + TAIL
+    )
+
+    assert _symbols(document) == {None: "AFG"}
+
+
+def test_a_company_wide_count_with_two_common_tickers_stays_unassigned() -> None:
+    document = (
+        HEAD
+        + context("i", member=None, instant="2016-02-13")
+        + context("cA", member="us-gaap:CommonClassAMember")
+        + context("cB", member="us-gaap:CommonClassBMember")
+        + fact("Security12bTitle", "cA", "Class A Common Stock")
+        + fact("TradingSymbol", "cA", "BRK.A")
+        + fact("Security12bTitle", "cB", "Class B Common Stock")
+        + fact("TradingSymbol", "cB", "BRK.B")
+        + fact("EntityCommonStockSharesOutstanding", "i", "1643000")
+        + TAIL
+    )
+
+    assert _symbols(document) == {None: None}

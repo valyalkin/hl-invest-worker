@@ -7,9 +7,10 @@ FR-008, FR-008a). Pure.
   close; an unlisted class through its conversion rule (shares x ratio x the listed class's
   close); a class with neither is left out and the value is partial, naming the class. A class
   row without a trading symbol (pre-2019 cover pages) takes its member's ticker from any filing
-  that names it: identity only, no later value is used. Before the first per-class count: no
-  market cap, never the company-wide total priced as one class (Berkshire's total is in class A
-  equivalents; T111 finding).
+  that names it: identity only, no later value is used. A cover-page symbol matches a listing
+  ignoring punctuation (Brown-Forman files `BFB` for the listing `BF-B`).
+  Before the first per-class count: no market cap, never the company-wide total priced as one
+  class (Berkshire's total is in class A equivalents; T111 finding).
 - enterprise value = market cap + total debt - cash, from the latest annual facts filed on or
   before the day. Banks and insurers: NOT_MEANINGFUL. Any missing input: UNAVAILABLE with the
   reason, never computed as if it were zero. Leases, preferred equity and minority interests are
@@ -102,6 +103,18 @@ def _member_symbols(counts: Sequence[ClassCount]) -> dict[str, str]:
     return symbols
 
 
+def _key(ticker: str) -> str:
+    return "".join(ch for ch in ticker.upper() if ch.isalnum())
+
+
+def _listed(ticker: str | None, closes: Mapping[str, Decimal]) -> str | None:
+    """The live listing a cover-page symbol names: exact, else the one equal without punctuation."""
+    if ticker is None or ticker in closes:
+        return ticker
+    same = [k for k in closes if _key(k) == _key(ticker)]
+    return same[0] if len(same) == 1 else ticker
+
+
 def _by_class(
     inputs: CompanyInputs, day: date, close: Decimal, closes: Mapping[str, Decimal]
 ) -> _Cap:
@@ -120,6 +133,7 @@ def _by_class(
             rule = _conversion(inputs, count.member, day)
             if rule is not None:
                 ticker, ratio = rule.converts_to, Fraction(rule.ratio)
+        ticker = _listed(ticker, closes)
         if ticker is None and count.member is None and not several_listed:
             price: Decimal | None = close  # a cover page without class members: the primary
             splits: Sequence[Split] = inputs.splits
