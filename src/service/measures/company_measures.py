@@ -11,7 +11,11 @@ FR-008, FR-008a). Pure.
   other class without a price is left out and the value is partial, naming the class. A class
   row without a trading symbol (pre-2019 cover pages) takes its member's ticker from any filing
   that names it: identity only, no later value is used. A cover-page symbol matches a listing
-  ignoring punctuation (Brown-Forman files `BFB` for the listing `BF-B`).
+  ignoring punctuation (Brown-Forman files `BFB` for the listing `BF-B`). A cover page that still
+  carries a ticker the listing has changed from (EchoStar files `SATS` for `ECHO`, 1.4.0): when
+  exactly one class's cover ticker names no live listing and exactly one live listing is matched
+  by no class, they are the same security. A live listing named in the rules as not a share class
+  (Meta's `METAM`, 1.4.0) takes no part in the matching.
   Before the first per-class count: no market cap, never the company-wide total priced as one
   class (Berkshire's total is in class A equivalents; T111 finding).
 - enterprise value = market cap + total debt - cash, from the latest annual facts filed on or
@@ -66,6 +70,28 @@ class CompanyInputs(BaseModel):
     conversions: Sequence[ClassConversion] = ()
     # Members never counted one for one at the primary close (rule unlisted_class_exclusions).
     exclusions: Sequence[str] = ()
+    # Live listings that are not one of the share classes (rule non_class_listings, 1.4.0).
+    non_class_tickers: Sequence[str] = ()
+
+
+_Resolved = tuple[ClassCount, str | None, Fraction, bool]
+
+
+def _renamed(resolved: list[_Resolved], closes: Mapping[str, Decimal]) -> list[_Resolved]:
+    """Pair the one cover ticker that names no live listing with the one live listing no class
+    names: the cover page still carries the listing's old ticker."""
+    matched = {ticker for _, ticker, _, _ in resolved if ticker in closes}
+    unmatched = [
+        i
+        for i, (_, ticker, _, cover) in enumerate(resolved)
+        if cover and ticker is not None and ticker not in closes
+    ]
+    free = [ticker for ticker in closes if ticker not in matched]
+    if len(unmatched) != 1 or len(free) != 1:
+        return resolved
+    i = unmatched[0]
+    count, _, ratio, cover = resolved[i]
+    return [*resolved[:i], (count, free[0], ratio, cover), *resolved[i + 1 :]]
 
 
 @dataclass(frozen=True)
@@ -143,17 +169,20 @@ def _by_class(
     if not counts:
         return _Cap(value=None, as_of=None, accessions=())
     symbols = _member_symbols(inputs.class_counts)
+    closes = {k: v for k, v in closes.items() if k not in inputs.non_class_tickers}
     several_listed = len(closes) > 1
-    resolved: list[tuple[ClassCount, str | None, Fraction]] = []
+    resolved: list[_Resolved] = []
     for count in counts:
         ticker = count.trading_symbol or (symbols.get(count.member) if count.member else None)
+        cover = ticker is not None
         ratio = Fraction(1)
         if ticker is None and count.member is not None:
             rule = _conversion(inputs, count.member, day)
             if rule is not None:
                 ticker, ratio = rule.converts_to, Fraction(rule.ratio)
-        resolved.append((count, _listed(ticker, closes), ratio))
-    matched = {ticker for _, ticker, _ in resolved if ticker in closes}
+        resolved.append((count, _listed(ticker, closes), ratio, cover))
+    resolved = _renamed(resolved, closes)
+    matched = {ticker for _, ticker, _, _ in resolved if ticker in closes}
     # An unmatched class cannot be a live listing when every live listing is matched already,
     # or when there is only one (then it may be that one, valued at its own close anyway).
     can_assume = assume_unlisted and (not several_listed or matched >= set(closes))
@@ -161,7 +190,7 @@ def _by_class(
     used: list[ClassCount] = []
     missing: list[str] = []
     assumed: list[str] = []
-    for count, ticker, ratio in resolved:
+    for count, ticker, ratio, _ in resolved:
         if ticker is None and count.member is None and not several_listed:
             price: Decimal | None = close  # a cover page without class members: the primary
             splits: Sequence[Split] = inputs.splits

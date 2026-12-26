@@ -68,8 +68,8 @@ def with_change(path: str, value: object) -> dict[str, object]:
 def test_the_repository_file_is_valid() -> None:
     rules = load_market_rules(PROJECT_ROOT / "rules")
 
-    assert rules.version == "1.3.0"
-    assert rules.versioned_name == "market-rules@1.3.0"
+    assert rules.version == "1.4.0"
+    assert rules.versioned_name == "market-rules@1.4.0"
     assert rules.history_start == date(2007, 1, 1)
     assert rules.drawdown_window_days == 364
     assert rules.adtv_window_trading_days == 63
