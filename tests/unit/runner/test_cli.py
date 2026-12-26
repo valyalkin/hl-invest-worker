@@ -122,7 +122,16 @@ async def test_an_unknown_job_exits_2_before_any_connection(
     assert "Unknown job" in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("argv", [[], ["run"], ["walk", "heartbeat"]])
+@pytest.mark.parametrize(
+    "argv",
+    [
+        [],
+        ["run"],
+        ["walk", "heartbeat"],
+        ["recalculate-company-measures"],
+        ["recalculate-company-measures", "--cik", "META"],
+    ],
+)
 async def test_bad_arguments_exit_2(argv: list[str]) -> None:
     assert await cli.main(argv, load_settings=make_settings, build_dependencies=never_build) == 2
 
