@@ -97,7 +97,7 @@ async def test_the_first_load_stores_history_splits_measures_and_the_calendar(
         ).all()
     # 1 call for the reference calendar, then eod + splits + div for each of the 4 listings.
     assert (run.rule_set_version, run.provider_calls, run.outcome_detail) == (
-        "market-rules@1.2.0",
+        "market-rules@1.3.0",
         13,
         None,
     )

@@ -104,6 +104,14 @@ class ClassConversion(_Frozen):
         return value
 
 
+class ClassExclusion(_Frozen):
+    """An unlisted class never counted one for one at the primary close (R-210, 1.3.0)."""
+
+    cik: PositiveInt
+    member: str = Field(min_length=1, max_length=96)
+    reason: str = Field(min_length=1)
+
+
 class MarketRules(_Frozen):
     version: str
     history_start: date
@@ -120,6 +128,10 @@ class MarketRules(_Frozen):
     fx_currencies: list[str] = Field(min_length=1)
     checks: list[BarCheck] = Field(min_length=1)
     class_conversions: list[ClassConversion] = Field(default_factory=list)
+    # 1.3.0: an unlisted common class without a conversion rule counts one for one at the
+    # primary close, named in assumed_classes, unless excluded.
+    unlisted_common_default: bool = False
+    unlisted_class_exclusions: list[ClassExclusion] = Field(default_factory=list)
 
     @field_validator("version")
     @classmethod

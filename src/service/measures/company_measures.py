@@ -5,7 +5,10 @@ FR-008, FR-008a). Pure.
   cents. No share count filed by the day: no market cap.
 - several classes (US2): the sum over the latest filing's classes of class shares x that class's
   close; an unlisted class through its conversion rule (shares x ratio x the listed class's
-  close); a class with neither is left out and the value is partial, naming the class. A class
+  close). An unlisted common class with neither (market-rules 1.3.0) counts one for one at the
+  primary close and is named as assumed, when it cannot be one of the live listings (one live
+  listing, or every live listing matched to another class by ticker) and is not excluded. Any
+  other class without a price is left out and the value is partial, naming the class. A class
   row without a trading symbol (pre-2019 cover pages) takes its member's ticker from any filing
   that names it: identity only, no later value is used. A cover-page symbol matches a listing
   ignoring punctuation (Brown-Forman files `BFB` for the listing `BF-B`).
@@ -17,6 +20,7 @@ FR-008, FR-008a). Pure.
   not added in this feature.
 """
 
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
@@ -60,6 +64,8 @@ class CompanyInputs(BaseModel):
     class_counts: Sequence[ClassCount] = ()
     class_splits: Mapping[str, Sequence[Split]] = {}
     conversions: Sequence[ClassConversion] = ()
+    # Members never counted one for one at the primary close (rule unlisted_class_exclusions).
+    exclusions: Sequence[str] = ()
 
 
 @dataclass(frozen=True)
@@ -69,6 +75,16 @@ class _Cap:
     accessions: tuple[str, ...]
     partial: bool = False
     missing: tuple[str, ...] = ()
+    assumed: tuple[str, ...] = ()
+
+
+_COMMON = re.compile(r"common|ordinary", re.IGNORECASE)
+_NOT_COMMON = re.compile(r"preferred", re.IGNORECASE)
+
+
+def _common_member(member: str) -> bool:
+    local = member.rsplit(":", 1)[-1]
+    return bool(_COMMON.search(local)) and not _NOT_COMMON.search(local)
 
 
 def latest_annual(facts: Sequence[StoredValue], day: date) -> StoredValue | None:
@@ -116,16 +132,19 @@ def _listed(ticker: str | None, closes: Mapping[str, Decimal]) -> str | None:
 
 
 def _by_class(
-    inputs: CompanyInputs, day: date, close: Decimal, closes: Mapping[str, Decimal]
+    inputs: CompanyInputs,
+    day: date,
+    close: Decimal,
+    closes: Mapping[str, Decimal],
+    *,
+    assume_unlisted: bool,
 ) -> _Cap:
     counts = latest_class_counts(inputs.class_counts, day)
     if not counts:
         return _Cap(value=None, as_of=None, accessions=())
     symbols = _member_symbols(inputs.class_counts)
     several_listed = len(closes) > 1
-    total = Fraction(0)
-    used: list[ClassCount] = []
-    missing: list[str] = []
+    resolved: list[tuple[ClassCount, str | None, Fraction]] = []
     for count in counts:
         ticker = count.trading_symbol or (symbols.get(count.member) if count.member else None)
         ratio = Fraction(1)
@@ -133,10 +152,28 @@ def _by_class(
             rule = _conversion(inputs, count.member, day)
             if rule is not None:
                 ticker, ratio = rule.converts_to, Fraction(rule.ratio)
-        ticker = _listed(ticker, closes)
+        resolved.append((count, _listed(ticker, closes), ratio))
+    matched = {ticker for _, ticker, _ in resolved if ticker in closes}
+    # An unmatched class cannot be a live listing when every live listing is matched already,
+    # or when there is only one (then it may be that one, valued at its own close anyway).
+    can_assume = assume_unlisted and (not several_listed or matched >= set(closes))
+    total = Fraction(0)
+    used: list[ClassCount] = []
+    missing: list[str] = []
+    assumed: list[str] = []
+    for count, ticker, ratio in resolved:
         if ticker is None and count.member is None and not several_listed:
             price: Decimal | None = close  # a cover page without class members: the primary
             splits: Sequence[Split] = inputs.splits
+        elif (
+            ticker is None
+            and count.member is not None
+            and can_assume
+            and _common_member(count.member)
+            and count.member not in inputs.exclusions
+        ):
+            price, splits = close, inputs.splits  # one for one at the primary close (1.3.0)
+            assumed.append(count.member)
         else:
             price = closes.get(ticker) if ticker is not None else None
             splits = inputs.class_splits.get(ticker, ()) if ticker is not None else ()
@@ -153,6 +190,7 @@ def _by_class(
         accessions=(used[0].accession,),
         partial=bool(missing),
         missing=tuple(missing),
+        assumed=tuple(assumed),
     )
 
 
@@ -166,7 +204,7 @@ def compute_company_measure(
     """`close` is the primary listing's; `closes` every live class's close that day, by ticker
     (several classes only)."""
     cap = (
-        _by_class(inputs, day, close, closes or {})
+        _by_class(inputs, day, close, closes or {}, assume_unlisted=rules.unlisted_common_default)
         if inputs.class_counts
         else _single(inputs, day, close, partial=False)
     )
@@ -193,6 +231,7 @@ def compute_company_measure(
         market_cap=market_cap,
         market_cap_partial=cap.partial,
         missing_classes=cap.missing,
+        assumed_classes=cap.assumed,
         shares_as_of=cap.as_of,
         shares_accessions=cap.accessions,
         enterprise_value=enterprise_value,

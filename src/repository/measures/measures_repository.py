@@ -94,6 +94,7 @@ class MeasuresRepository:
             row.model_dump(mode="python")
             | {
                 "missing_classes": list(row.missing_classes),
+                "assumed_classes": list(row.assumed_classes),
                 "shares_accessions": list(row.shares_accessions),
                 "computed_at": computed_at,
             }
@@ -116,6 +117,7 @@ class MeasuresRepository:
             "high_window_kind": listing.high_window_kind,
             "market_cap": company.market_cap,
             "market_cap_partial": company.market_cap_partial,
+            "market_cap_assumed": bool(company.assumed_classes),
             "enterprise_value": company.enterprise_value,
             "ev_status": company.ev_status,
             "ev_reason": company.ev_reason,

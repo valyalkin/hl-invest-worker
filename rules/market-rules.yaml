@@ -1,6 +1,6 @@
 # How prices become measures (003 contracts/rule-files.md, research R-203, R-207..R-210, R-215).
 # Every content change needs a version bump and a new rules/VERSIONS.lock line.
-version: "1.2.0"
+version: "1.3.0"
 # History loaded per listing on first load (FR-002); confirmed available on the operator's plan
 # (Phase 0 check 2026-12-21: KO, AAPL, JPM from 2007-01-03).
 history_start: "2007-01-01"
@@ -35,6 +35,18 @@ checks:
   # After split adjustment. A one-day spike only (1.2.0): a move beyond the limit fails when the
   # next close returns to within the limit of the previous one; a lasting move is real.
   - { name: max_daily_move, limit: "0.5" }
+# An unlisted common class with no conversion rule below counts one for one at the primary
+# listing's close, named in assumed_classes (1.3.0, R-210, clarify 2026-12-26): the market
+# convention for founder and supervoting classes. Only when the class cannot be one of the live
+# listings. A preferred class is never assumed; list a class in unlisted_class_exclusions where
+# one for one is known to be wrong (it is then left out and the value is partial).
+unlisted_common_default: true
+unlisted_class_exclusions:
+  - { cik: 1403161, member: "us-gaap:CommonClassBMember", reason: "Visa: converts at a stated rate (about 1.6 for B, 4 for C), not one for one; before the first rate below it is left out" }
+  - { cik: 1403161, member: "us-gaap:CommonClassCMember", reason: "Visa: converts at a stated rate (about 1.6 for B, 4 for C), not one for one; before the first rate below it is left out" }
+  - { cik: 1403161, member: "v:CommonClassB1Member", reason: "Visa: converts at a stated rate (about 1.6 for B, 4 for C), not one for one; before the first rate below it is left out" }
+  - { cik: 1403161, member: "v:CommonClassB2Member", reason: "Visa: converts at a stated rate (about 1.6 for B, 4 for C), not one for one; before the first rate below it is left out" }
+  - { cik: 1403161, member: "v:CommonClassB3Member", reason: "Visa: converts at a stated rate (about 1.6 for B, 4 for C), not one for one; before the first rate below it is left out" }
 # Unlisted class -> listed class, for market capitalisation (R-210). Visa's rates (1.1.0, task
 # T081) come from each 10-K since FY2019 (the first per-class counts read), valid from the day
 # the filing made them known. A rate unchanged from the year before is not repeated.

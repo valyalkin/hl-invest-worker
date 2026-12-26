@@ -66,6 +66,8 @@ class CompanyMeasure(BaseModel):
     market_cap_partial: bool = False
     # XBRL class members left out of a partial market cap.
     missing_classes: tuple[str, ...] = ()
+    # Unlisted common classes counted one for one at the primary close (R-210, 1.3.0).
+    assumed_classes: tuple[str, ...] = ()
     # The oldest share-count date used, and the filings it came from.
     shares_as_of: date | None
     shares_accessions: tuple[str, ...] = ()

@@ -35,6 +35,7 @@ class _Classes:
     splits: dict[str, Sequence[Split]] = field(default_factory=dict)
     closes: dict[date, dict[str, Decimal]] = field(default_factory=dict)
     conversions: list[ClassConversion] = field(default_factory=list)
+    exclusions: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -124,6 +125,7 @@ class MeasureRunner:
                 class_counts=classes.counts,
                 class_splits=classes.splits,
                 conversions=classes.conversions,
+                exclusions=classes.exclusions,
             )
             rows = [
                 compute_company_measure(
@@ -155,4 +157,7 @@ class MeasureRunner:
             splits={ticker: split_map.get(listing_id, []) for listing_id, ticker in live},
             closes=closes,
             conversions=[c for c in self._rules.class_conversions if c.cik == company.cik],
+            exclusions=[
+                e.member for e in self._rules.unlisted_class_exclusions if e.cik == company.cik
+            ],
         )
