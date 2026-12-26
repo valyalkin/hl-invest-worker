@@ -2,12 +2,14 @@
 
 Per date: the bulk day (100 calls) -> a trading day only with at least `min_bulk_rows` rows ->
 for a new date, its bulk splits and dividends (100 each) -> bars of listings whose history is
-loaded, matched by provider symbol, checked, inserted or corrected -> the trading day.
+loaded, matched by provider symbol, checked, inserted or corrected (a volume-only change
+settles in place) -> the last `RECHECK_DAYS` of those listings checked again, since the move
+check looks one bar ahead (R-207) -> the trading day.
 """
 
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from uuid import UUID
 
 from client.eodhd.eodhd_client import EodhdClient
@@ -18,6 +20,11 @@ from service.prices.bar_writer import WriteResult, write_bars
 from service.prices.calendar import is_trading_day
 from service.prices.conversions import provider_code, to_dividend, to_price_bar, to_split
 from service.prices.prices_types import UnitOfWorkFactory
+from service.prices.recheck import recheck_bars
+
+# Calendar days before a bulk day whose bars are checked again: covers the previous trading day
+# across a long weekend.
+RECHECK_DAYS = timedelta(days=10)
 
 
 @dataclass
@@ -80,7 +87,10 @@ class BulkLoader:
                 checked,
                 {(listing_id, day): bar for listing_id, bar in stored.items()},
                 received_at,
+                settle_volume=True,
             )
+            rechecked = await recheck_bars(uow, ids, self._rules, day - RECHECK_DAYS)
+            result.bars.rechecked = len(rechecked)
             await uow.trading_days.add([day], received_at)
             await uow.commit()
         return result

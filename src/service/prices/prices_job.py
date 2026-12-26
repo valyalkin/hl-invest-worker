@@ -162,6 +162,8 @@ class PricesJob:
                     "barsRejected": bars.rejected,
                     "barsWritten": bars.inserted,
                     "barsCorrected": bars.corrected,
+                    "barsVolumeSettled": bars.volume_settled,
+                    "listingsRechecked": bars.rechecked,
                     "listingsBackfilled": len(backfilled),
                     "listingMeasures": measures.listing_rows,
                     "companyMeasures": measures.company_rows,

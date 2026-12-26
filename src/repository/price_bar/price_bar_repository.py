@@ -129,6 +129,51 @@ class PriceBarRepository:
             )
         return corrected
 
+    async def settle_volume(self, stored: PriceBar, volume: int, received_at: datetime) -> None:
+        """Updates a recent bar's volume in place, without a revision: the provider is still
+        settling that day's volume (R-206)."""
+        b = PriceBarEntity
+        async with translate_connection_errors():
+            await self._session.execute(
+                update(b)
+                .where(
+                    b.listing_id == stored.listing_id,
+                    b.trade_date == stored.trade_date,
+                    b.revision == stored.revision,
+                )
+                .values(volume=volume, received_at=received_at)
+            )
+
+    async def set_checks(self, changes: Iterable[PriceBar]) -> None:
+        """Stores each bar's re-run check result (`check_failed` only): a check result is
+        derived from the bar's values, so changing it is no correction (R-207)."""
+        b = PriceBarEntity
+        for bar in changes:
+            async with translate_connection_errors():
+                await self._session.execute(
+                    update(b)
+                    .where(b.listing_id == bar.listing_id, b.trade_date == bar.trade_date)
+                    .values(check_failed=bar.check_failed)
+                )
+
+    async def histories(
+        self, listing_ids: Collection[UUID], start: date | None = None
+    ) -> dict[UUID, list[PriceBar]]:
+        """The stored bars of these listings from `start` (all when None), oldest first."""
+        if not listing_ids:
+            return {}
+        b = PriceBarEntity
+        query = select(b).where(b.listing_id.in_(listing_ids))
+        if start is not None:
+            query = query.where(b.trade_date >= start)
+        query = query.order_by(b.listing_id, b.trade_date)
+        result: dict[UUID, list[PriceBar]] = {}
+        async with translate_connection_errors():
+            rows = (await self._session.scalars(query)).all()
+        for row in rows:
+            result.setdefault(row.listing_id, []).append(_to_model(row))
+        return result
+
     async def first_dates(self, listing_ids: Collection[UUID]) -> dict[UUID, date]:
         """Each listing's first stored bar date."""
         if not listing_ids:

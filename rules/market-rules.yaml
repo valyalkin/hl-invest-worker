@@ -1,6 +1,6 @@
 # How prices become measures (003 contracts/rule-files.md, research R-203, R-207..R-210, R-215).
 # Every content change needs a version bump and a new rules/VERSIONS.lock line.
-version: "1.1.0"
+version: "1.2.0"
 # History loaded per listing on first load (FR-002); confirmed available on the operator's plan
 # (Phase 0 check 2026-12-21: KO, AAPL, JPM from 2007-01-03).
 history_start: "2007-01-01"
@@ -16,7 +16,8 @@ drawdown_window_days: 364
 adtv_window_trading_days: 63
 # ...shown once at least this many bars exist.
 adtv_min_bars: 21
-# Trailing trading days re-read each day to catch provider corrections (R-206).
+# Trailing trading days re-read each day to catch provider corrections (R-206). A change of
+# volume alone in them settles in place, without a revision (1.2.0).
 correction_window_days: 5
 # Missed days fetched by bulk download; beyond this, listings reload per listing (R-204).
 bulk_catch_up_max_days: 20
@@ -31,7 +32,8 @@ checks:
   - { name: high_low_order }
   - { name: close_in_range, tolerance: "0.005" }
   - { name: volume_non_negative }
-  # After split adjustment.
+  # After split adjustment. A one-day spike only (1.2.0): a move beyond the limit fails when the
+  # next close returns to within the limit of the previous one; a lasting move is real.
   - { name: max_daily_move, limit: "0.5" }
 # Unlisted class -> listed class, for market capitalisation (R-210). Visa's rates (1.1.0, task
 # T081) come from each 10-K since FY2019 (the first per-class counts read), valid from the day
