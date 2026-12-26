@@ -42,13 +42,23 @@ def test_any_changed_price_is_a_correction(field: str) -> None:
     assert compare(stored, incoming) is BarChange.CORRECTED
 
 
-def test_a_changed_volume_is_a_correction() -> None:
+def test_a_changed_volume_alone_is_volume_only() -> None:
     before, _ = correction_pair()
     stored = to_bar(before)
 
     assert compare(stored, stored.model_copy(update={"volume": stored.volume + 1})) is (
-        BarChange.CORRECTED
+        BarChange.VOLUME_ONLY
     )
+
+
+def test_a_changed_price_and_volume_is_a_correction() -> None:
+    before, _ = correction_pair()
+    stored = to_bar(before)
+    incoming = stored.model_copy(
+        update={"volume": stored.volume + 1, "close": stored.close + Decimal("0.01")}
+    )
+
+    assert compare(stored, incoming) is BarChange.CORRECTED
 
 
 def test_a_different_check_result_alone_is_no_correction() -> None:

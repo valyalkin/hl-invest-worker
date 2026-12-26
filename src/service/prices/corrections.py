@@ -1,4 +1,5 @@
-"""Is an incoming bar new, unchanged, or a provider correction? (research R-206, FR-006). Pure."""
+"""Is an incoming bar new, unchanged, a settling volume or a correction? (research R-206,
+FR-006). Pure."""
 
 from enum import StrEnum
 
@@ -8,10 +9,14 @@ from model.domain.price_bar import PriceBar
 class BarChange(StrEnum):
     NEW = "NEW"
     UNCHANGED = "UNCHANGED"
+    # Only the volume differs: the provider settles a recent day's volume for a few days after
+    # the close. The daily bulk updates it in place; anywhere else it is a correction.
+    VOLUME_ONLY = "VOLUME_ONLY"
     CORRECTED = "CORRECTED"
 
 
-FIELDS = ("open", "high", "low", "close", "volume", "currency")
+PRICE_FIELDS = ("open", "high", "low", "close", "currency")
+FIELDS = (*PRICE_FIELDS, "volume")
 
 
 def compare(stored: PriceBar | None, incoming: PriceBar) -> BarChange:
@@ -19,6 +24,8 @@ def compare(stored: PriceBar | None, incoming: PriceBar) -> BarChange:
     not part of the comparison, since it is derived from the values."""
     if stored is None:
         return BarChange.NEW
-    if all(getattr(stored, name) == getattr(incoming, name) for name in FIELDS):
-        return BarChange.UNCHANGED
-    return BarChange.CORRECTED
+    if any(getattr(stored, name) != getattr(incoming, name) for name in PRICE_FIELDS):
+        return BarChange.CORRECTED
+    if stored.volume != incoming.volume:
+        return BarChange.VOLUME_ONLY
+    return BarChange.UNCHANGED

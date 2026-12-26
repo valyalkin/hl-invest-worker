@@ -92,7 +92,7 @@ def test_market_cap_is_shares_times_close() -> None:
     assert row.shares_as_of == date(2026, 1, 20)
     assert row.shares_accessions == ("0001-26-000001",)
     assert not row.market_cap_partial
-    assert row.rules_version == "market-rules@1.1.0"
+    assert row.rules_version == "market-rules@1.2.0"
 
 
 def test_a_4_for_1_split_after_the_count_date_multiplies_the_shares_by_4() -> None:
