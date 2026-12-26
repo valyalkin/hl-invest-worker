@@ -112,6 +112,21 @@ class ClassExclusion(_Frozen):
     reason: str = Field(min_length=1)
 
 
+class NonClassListing(_Frozen):
+    """A live listing of the company that is not one of its share classes (R-210, 1.4.0)."""
+
+    cik: PositiveInt
+    ticker: str
+    reason: str = Field(min_length=1)
+
+    @field_validator("ticker")
+    @classmethod
+    def _ticker(cls, value: str) -> str:
+        if not TICKER.match(value):
+            raise ValueError(f"ticker must be an upper-case ticker, got {value!r}")
+        return value
+
+
 class MarketRules(_Frozen):
     version: str
     history_start: date
@@ -132,6 +147,8 @@ class MarketRules(_Frozen):
     # primary close, named in assumed_classes, unless excluded.
     unlisted_common_default: bool = False
     unlisted_class_exclusions: list[ClassExclusion] = Field(default_factory=list)
+    # 1.4.0: live listings left out of a company's class matching.
+    non_class_listings: list[NonClassListing] = Field(default_factory=list)
 
     @field_validator("version")
     @classmethod
