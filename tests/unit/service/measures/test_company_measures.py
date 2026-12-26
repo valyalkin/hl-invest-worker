@@ -23,6 +23,7 @@ from service.measures.share_counts import (
 )
 
 RULES = load_market_rules(PROJECT_ROOT / "rules")
+NO_DEFAULT = RULES.model_copy(update={"unlisted_common_default": False})
 COMPANY = UUID("00000000-0000-0000-0000-00000000c001")
 LISTING = UUID("00000000-0000-0000-0000-0000000000a1")
 T = date(2026, 12, 18)
@@ -92,7 +93,7 @@ def test_market_cap_is_shares_times_close() -> None:
     assert row.shares_as_of == date(2026, 1, 20)
     assert row.shares_accessions == ("0001-26-000001",)
     assert not row.market_cap_partial
-    assert row.rules_version == "market-rules@1.2.0"
+    assert row.rules_version == "market-rules@1.3.0"
 
 
 def test_a_4_for_1_split_after_the_count_date_multiplies_the_shares_by_4() -> None:
@@ -340,12 +341,12 @@ def test_berkshire_values_each_class_at_its_own_close() -> None:
     assert not measure.market_cap_partial
 
 
-def test_an_unlisted_class_without_a_rule_is_left_out_and_named() -> None:
+def test_without_the_default_an_unlisted_class_without_a_rule_is_left_out_and_named() -> None:
     measure = compute_company_measure(
         multi(ALPHABET_CLASSES),
         T,
         GOOGL_CLOSE,
-        RULES,
+        NO_DEFAULT,
         {"GOOGL": GOOGL_CLOSE, "GOOG": GOOG_CLOSE},
     )
 
@@ -475,3 +476,100 @@ def test_a_cover_page_symbol_matches_its_listing_ignoring_punctuation() -> None:
 
     assert not measure.market_cap_partial
     assert measure.market_cap == Decimal("13934408799.00")  # 168,480,849 x 31 + 290,383,416 x 30
+
+
+HSY_CLOSE = Decimal("174.74")
+HERSHEY = (
+    class_count("us-gaap:CommonStockMember", "HSY", 148_000_000),
+    class_count("us-gaap:CommonClassBMember", None, 60_600_000),
+)
+
+
+def test_the_rules_count_an_unlisted_common_class_at_the_listed_price() -> None:
+    assert RULES.unlisted_common_default
+
+
+def test_an_unlisted_common_class_counts_one_for_one_at_the_primary_close() -> None:
+    measure = compute_company_measure(multi(HERSHEY), T, HSY_CLOSE, RULES, {"HSY": HSY_CLOSE})
+
+    # (148,000,000 + 60,600,000) x 174.74
+    assert measure.market_cap == Decimal("36450764000.00")
+    assert not measure.market_cap_partial
+    assert measure.assumed_classes == ("us-gaap:CommonClassBMember",)
+
+
+def test_a_conversion_rule_wins_over_the_default() -> None:
+    measure = compute_company_measure(
+        multi(ALPHABET_CLASSES, (GOOGLE_B_TO_A,)),
+        T,
+        GOOGL_CLOSE,
+        RULES,
+        {"GOOGL": GOOGL_CLOSE, "GOOG": GOOG_CLOSE},
+    )
+
+    assert measure.assumed_classes == ()
+
+
+def test_with_one_listing_and_no_class_matched_every_common_class_is_assumed() -> None:
+    """Dick's: an unlettered "Common Stock" ticker beside class A and class B."""
+    counts = (
+        class_count("us-gaap:CommonClassAMember", None, 60_000_000),
+        class_count("us-gaap:CommonClassBMember", None, 20_000_000),
+    )
+
+    measure = compute_company_measure(
+        multi(counts), T, Decimal("200.00"), RULES, {"DKS": Decimal("200.00")}
+    )
+
+    assert measure.market_cap == Decimal("16000000000.00")
+    assert measure.assumed_classes == ("us-gaap:CommonClassAMember", "us-gaap:CommonClassBMember")
+
+
+def test_an_unmatched_class_is_not_assumed_while_a_live_listing_is_unmatched() -> None:
+    """With BRK-A unmatched, its count could be BRK-A's: pricing it at BRK-B would be wrong."""
+    counts = (
+        class_count("us-gaap:CommonClassAMember", None, 552_000),
+        class_count("us-gaap:CommonClassBMember", "BRK-B", 1_313_000_000),
+    )
+
+    measure = compute_company_measure(
+        multi(counts),
+        T,
+        Decimal("480.10"),
+        RULES,
+        {"BRK-A": Decimal("720000.00"), "BRK-B": Decimal("480.10")},
+    )
+
+    assert measure.market_cap_partial
+    assert measure.missing_classes == ("us-gaap:CommonClassAMember",)
+    assert measure.assumed_classes == ()
+
+
+def test_an_excluded_class_is_left_out() -> None:
+    inputs = multi(HERSHEY).model_copy(update={"exclusions": ("us-gaap:CommonClassBMember",)})
+
+    measure = compute_company_measure(inputs, T, HSY_CLOSE, RULES, {"HSY": HSY_CLOSE})
+
+    assert measure.market_cap_partial
+    assert measure.missing_classes == ("us-gaap:CommonClassBMember",)
+    assert measure.assumed_classes == ()
+
+
+def test_a_preferred_class_is_never_assumed() -> None:
+    counts = (
+        class_count("bsm:CommonUnitsMember", "BSM", 200_000_000),
+        class_count("bsm:CumulativeConvertiblePreferredUnitsMember", None, 5_000_000),
+    )
+
+    measure = compute_company_measure(
+        multi(counts), T, Decimal("15.00"), RULES, {"BSM": Decimal("15.00")}
+    )
+
+    assert measure.market_cap_partial
+    assert measure.missing_classes == ("bsm:CumulativeConvertiblePreferredUnitsMember",)
+
+
+def test_visas_classes_are_excluded_from_the_default() -> None:
+    visa = {e.member for e in RULES.unlisted_class_exclusions if e.cik == 1403161}
+
+    assert {"us-gaap:CommonClassBMember", "us-gaap:CommonClassCMember"} <= visa
