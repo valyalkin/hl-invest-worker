@@ -177,7 +177,7 @@ def test_since_limits_the_rows_but_not_the_window() -> None:
 
 
 def test_the_rows_carry_the_rules_version() -> None:
-    assert measures(flat(["100"] * 3))[END].rules_version == "market-rules@1.3.0"
+    assert measures(flat(["100"] * 3))[END].rules_version == "market-rules@1.4.0"
 
 
 @pytest.mark.parametrize(

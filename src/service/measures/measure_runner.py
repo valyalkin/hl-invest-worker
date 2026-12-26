@@ -36,6 +36,7 @@ class _Classes:
     closes: dict[date, dict[str, Decimal]] = field(default_factory=dict)
     conversions: list[ClassConversion] = field(default_factory=list)
     exclusions: list[str] = field(default_factory=list)
+    non_class_tickers: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -126,6 +127,7 @@ class MeasureRunner:
                 class_splits=classes.splits,
                 conversions=classes.conversions,
                 exclusions=classes.exclusions,
+                non_class_tickers=classes.non_class_tickers,
             )
             rows = [
                 compute_company_measure(
@@ -159,5 +161,8 @@ class MeasureRunner:
             conversions=[c for c in self._rules.class_conversions if c.cik == company.cik],
             exclusions=[
                 e.member for e in self._rules.unlisted_class_exclusions if e.cik == company.cik
+            ],
+            non_class_tickers=[
+                n.ticker for n in self._rules.non_class_listings if n.cik == company.cik
             ],
         )

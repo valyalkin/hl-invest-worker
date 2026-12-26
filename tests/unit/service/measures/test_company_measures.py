@@ -93,7 +93,7 @@ def test_market_cap_is_shares_times_close() -> None:
     assert row.shares_as_of == date(2026, 1, 20)
     assert row.shares_accessions == ("0001-26-000001",)
     assert not row.market_cap_partial
-    assert row.rules_version == "market-rules@1.3.0"
+    assert row.rules_version == "market-rules@1.4.0"
 
 
 def test_a_4_for_1_split_after_the_count_date_multiplies_the_shares_by_4() -> None:
@@ -573,3 +573,100 @@ def test_visas_classes_are_excluded_from_the_default() -> None:
     visa = {e.member for e in RULES.unlisted_class_exclusions if e.cik == 1403161}
 
     assert {"us-gaap:CommonClassBMember", "us-gaap:CommonClassCMember"} <= visa
+
+
+def test_an_old_cover_ticker_is_paired_with_the_one_unmatched_listing() -> None:
+    """EchoStar's cover page still files `SATS` for class A; the listing is `ECHO`."""
+    counts = (
+        class_count("us-gaap:CommonClassAMember", "SATS", 157_527_391),
+        class_count("us-gaap:CommonClassBMember", None, 131_348_468),
+    )
+
+    measure = compute_company_measure(
+        multi(counts), T, Decimal("50.00"), RULES, {"ECHO": Decimal("50.00")}
+    )
+
+    assert not measure.market_cap_partial
+    assert measure.market_cap == Decimal("14443792950.00")  # (157,527,391 + 131,348,468) x 50
+    assert measure.assumed_classes == ("us-gaap:CommonClassBMember",)
+
+
+def test_an_old_cover_ticker_pairs_with_a_listing_beside_matched_classes() -> None:
+    counts = (
+        class_count("us-gaap:CommonClassAMember", "OLDA", 1_000),
+        class_count("us-gaap:CommonClassBMember", "XB", 2_000),
+    )
+
+    measure = compute_company_measure(
+        multi(counts), T, Decimal("10.00"), RULES, {"XA": Decimal("10.00"), "XB": Decimal("4.00")}
+    )
+
+    assert not measure.market_cap_partial
+    assert measure.market_cap == Decimal("18000.00")  # 1,000 x 10 + 2,000 x 4
+
+
+def test_two_unmatched_cover_tickers_are_not_guessed() -> None:
+    """Liberty's old tracking classes: several cover tickers name no live listing."""
+    counts = (
+        class_count("us-gaap:CommonClassAMember", "FWONA", 1_000),
+        class_count("lmca:BravesCommonClassMember", "BATRA", 500),
+        class_count("lmca:SiriusCommonClassMember", "LSXMA", 700),
+    )
+
+    measure = compute_company_measure(
+        multi(counts),
+        T,
+        Decimal("10.00"),
+        RULES,
+        {"FWONA": Decimal("10.00"), "FWONK": Decimal("9.00")},
+    )
+
+    assert measure.market_cap_partial
+    assert set(measure.missing_classes) == {
+        "lmca:BravesCommonClassMember",
+        "lmca:SiriusCommonClassMember",
+    }
+
+
+def test_a_cover_ticker_without_a_close_is_not_paired_with_a_matched_listing() -> None:
+    """Moog: `MOG-B` has no close that day; `MOG-A` is already class A's."""
+    counts = (
+        class_count("us-gaap:CommonClassAMember", "MOG-A", 28_000_000),
+        class_count("us-gaap:CommonClassBMember", "MOG-B", 3_000_000),
+    )
+
+    measure = compute_company_measure(
+        multi(counts), T, Decimal("200.00"), RULES, {"MOG-A": Decimal("200.00")}
+    )
+
+    assert measure.market_cap_partial
+    assert measure.missing_classes == ("us-gaap:CommonClassBMember",)
+
+
+META_COUNTS = (
+    class_count("us-gaap:CommonClassAMember", "META", 2_187_177_748),
+    class_count("us-gaap:CommonClassBMember", None, 342_377_716),
+)
+META_CLOSES = {"META": Decimal("660.00"), "METAM": Decimal("57.72")}
+
+
+def test_a_listing_that_is_not_a_class_is_left_out_of_the_matching() -> None:
+    inputs = multi(META_COUNTS).model_copy(update={"non_class_tickers": ("METAM",)})
+
+    measure = compute_company_measure(inputs, T, Decimal("660.00"), RULES, META_CLOSES)
+
+    assert not measure.market_cap_partial
+    # (2,187,177,748 + 342,377,716) x 660
+    assert measure.market_cap == Decimal("1669506606240.00")
+    assert measure.assumed_classes == ("us-gaap:CommonClassBMember",)
+
+
+def test_without_the_rule_metas_second_listing_keeps_class_b_out() -> None:
+    measure = compute_company_measure(multi(META_COUNTS), T, Decimal("660.00"), RULES, META_CLOSES)
+
+    assert measure.market_cap_partial
+    assert measure.missing_classes == ("us-gaap:CommonClassBMember",)
+
+
+def test_the_rules_name_metam_as_not_a_meta_share_class() -> None:
+    assert {(n.cik, n.ticker) for n in RULES.non_class_listings} >= {(1326801, "METAM")}
