@@ -254,14 +254,21 @@ def class_durations(document: bytes, concept: str, member: str | None) -> list[D
 
 def _titled_class(titles: list[str], classes: list[str]) -> str | None:
     """The class an undimensioned ticker belongs to: the one its title names by letter, else the
-    only class there is. None when that is not unique."""
+    only class there is, else, for a title like "Common Stock" with no letter, the one class
+    tagged plain common stock (Regeneron's listed stock beside its unlisted class A). None when
+    that is not unique."""
     letters = {m.group(1).upper() for t in titles for m in _TITLE_CLASS.finditer(t)}
     if len(letters) == 1:
         letter = letters.pop()
         named = [c for c in classes if re.search(rf"Class{letter}(?![a-z0-9])", _stem(c))]
         return named[0] if len(named) == 1 else None
-    if not letters and len(classes) == 1:
+    if letters:
+        return None
+    if len(classes) == 1:
         return classes[0]
+    if titles and all(_is_common(t) for t in titles):
+        plain = [c for c in classes if _stem(c) == "CommonStock"]
+        return plain[0] if len(plain) == 1 else None
     return None
 
 

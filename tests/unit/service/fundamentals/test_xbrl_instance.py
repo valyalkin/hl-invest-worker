@@ -254,6 +254,52 @@ def test_an_unlabelled_ticker_without_a_class_letter_goes_to_an_only_class() -> 
     assert _symbols(document) == {"us-gaap:CommonStockMember": "XYZ"}
 
 
+OTHER_A = "us-gaap:CommonClassAMember"
+
+
+def _common_beside_class(title: str, other: str) -> bytes:
+    """Regeneron's FY2025 cover page: one untagged ticker, a plain common class and another."""
+    return (
+        HEAD
+        + context("d", member=None)
+        + context("iS", member="us-gaap:CommonStockMember", instant="2026-02-01")
+        + context("iO", member=other, instant="2026-02-01")
+        + fact("Security12bTitle", "d", title)
+        + fact("TradingSymbol", "d", "REGN")
+        + fact("EntityCommonStockSharesOutstanding", "iS", "100000000")
+        + fact("EntityCommonStockSharesOutstanding", "iO", "1800000")
+        + TAIL
+    )
+
+
+def test_an_unlabelled_common_ticker_goes_to_the_plain_common_class() -> None:
+    document = _common_beside_class("Common Stock, par value $.001 per share", OTHER_A)
+
+    assert _symbols(document) == {"us-gaap:CommonStockMember": "REGN", OTHER_A: None}
+
+
+def test_an_unlabelled_ticker_titled_otherwise_is_not_given_to_plain_common() -> None:
+    document = _common_beside_class("Depositary shares", OTHER_A)
+
+    assert set(_symbols(document).values()) == {None}
+
+
+def test_an_unlabelled_common_ticker_beside_two_lettered_classes_stays_unassigned() -> None:
+    document = (
+        HEAD
+        + context("d", member=None)
+        + context("iA", member="us-gaap:CommonClassAMember", instant="2026-02-01")
+        + context("iB", member="us-gaap:CommonClassBMember", instant="2026-02-01")
+        + fact("Security12bTitle", "d", "Common Stock")
+        + fact("TradingSymbol", "d", "DKS")
+        + fact("EntityCommonStockSharesOutstanding", "iA", "60000000")
+        + fact("EntityCommonStockSharesOutstanding", "iB", "20000000")
+        + TAIL
+    )
+
+    assert set(_symbols(document).values()) == {None}
+
+
 def test_a_listed_note_on_another_axis_is_not_taken_for_the_class_ticker() -> None:
     note = _debt_context("n", "bfb:NotesDue2028Member")
     document = (
