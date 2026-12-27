@@ -1,19 +1,23 @@
 """Daily measures (research R-209, R-210). `listing_market_measures` and
-`company_market_measures` are insert only and never recomputed (R-206);
-`company_market_latest` is upserted, one row per company. The service commits."""
+`company_market_measures` are insert only and never recomputed by a job (R-206);
+`company_market_latest` is upserted, one row per company. The one exception is
+`recalculate-company-measures`, run by hand after a rules fix: it deletes a company's rows so
+the measures are written again (`delete_company`). The service commits."""
 
 from collections.abc import Collection, Sequence
 from datetime import date, datetime
 from decimal import Decimal
 from uuid import UUID
 
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from model.domain.market_measure import CompanyMeasure, HighWindowKind, ListingMeasure
+from model.domain.recalculation import LatestCap
 from repository.database.batching import batches
 from repository.database.errors import translate_connection_errors
+from repository.listing.listing_entity import ListingEntity
 from repository.measures.measures_entity import (
     CompanyLatestEntity,
     CompanyMeasureEntity,
@@ -131,6 +135,51 @@ class MeasuresRepository:
         )
         async with translate_connection_errors():
             await self._session.execute(statement)
+
+    async def latest_caps(self, company_ids: Collection[UUID]) -> dict[UUID, LatestCap]:
+        """The latest market cap of each company that has one, with its primary ticker."""
+        if not company_ids:
+            return {}
+        latest, listing = CompanyLatestEntity, ListingEntity
+        query = (
+            select(
+                latest.company_id,
+                listing.ticker,
+                latest.trade_date,
+                latest.market_cap,
+                latest.market_cap_partial,
+                latest.market_cap_assumed,
+            )
+            .join(listing, listing.id == latest.primary_listing_id)
+            .where(latest.company_id.in_(company_ids))
+        )
+        async with translate_connection_errors():
+            rows = (await self._session.execute(query)).all()
+        return {
+            row[0]: LatestCap(
+                ticker=row[1],
+                trade_date=row[2],
+                market_cap=row[3],
+                partial=row[4],
+                assumed=row[5],
+            )
+            for row in rows
+        }
+
+    async def delete_company(self, company_id: UUID) -> int:
+        """Deletes a company's daily measures and its latest row; returns the daily rows
+        deleted. Listing measures are kept: they depend on prices only."""
+        async with translate_connection_errors():
+            result = await self._session.execute(
+                delete(CompanyMeasureEntity)
+                .where(CompanyMeasureEntity.company_id == company_id)
+                .returning(CompanyMeasureEntity.trade_date)
+            )
+            deleted = len(result.all())
+            await self._session.execute(
+                delete(CompanyLatestEntity).where(CompanyLatestEntity.company_id == company_id)
+            )
+        return deleted
 
     async def _insert(
         self,
