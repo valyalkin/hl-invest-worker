@@ -154,7 +154,9 @@ async def test_fundamentals_refresh_writes_only_its_tables_and_never_rewrites_fa
     assert tables <= {"jobs", "job_runs", "fact_definitions"} | owned | read_only, tables
     assert written <= {"job_runs"} | owned, written
     assert {"filings", "financial_facts", "job_runs"} <= written
-    append_only = re.compile(r"^\s*(UPDATE|DELETE)\b.*\b(filings|financial_facts|fact_exclusions)\b", re.I | re.S)
+    append_only = re.compile(
+        r"^\s*(UPDATE|DELETE)\b.*\b(filings|financial_facts|fact_exclusions)\b", re.I | re.S
+    )
     assert not [s for s in statements if append_only.match(s)]
     company_updates = [s for s in statements if re.match(r"^\s*UPDATE\s+companies\b", s, re.I)]
     # The load stamps, and (003 R-212) the class whose splits apply to the share facts.
