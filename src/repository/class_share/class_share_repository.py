@@ -5,7 +5,7 @@ from collections.abc import Sequence
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -38,6 +38,30 @@ class ClassShareRepository:
             )
             for row in rows
         ]
+
+    async def latest_cover_symbols(self) -> dict[UUID, frozenset[str]]:
+        """Each company's class tickers on its latest read cover page (latest filing date)."""
+        e = ClassShareCountEntity
+        latest = (
+            select(e.company_id, func.max(e.filed_on).label("filed_on"))
+            .group_by(e.company_id)
+            .subquery()
+        )
+        query = (
+            select(e.company_id, e.trading_symbol)
+            .join(
+                latest,
+                (latest.c.company_id == e.company_id) & (latest.c.filed_on == e.filed_on),
+            )
+            .where(e.trading_symbol.is_not(None))
+        )
+        async with translate_connection_errors():
+            rows = (await self._session.execute(query)).all()
+        symbols: dict[UUID, set[str]] = {}
+        for company_id, symbol in rows:
+            if symbol:
+                symbols.setdefault(company_id, set()).add(symbol)
+        return {company_id: frozenset(found) for company_id, found in symbols.items()}
 
     async def read_accessions(self, company_id: UUID) -> set[str]:
         e = ClassShareCountEntity

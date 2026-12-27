@@ -89,7 +89,11 @@ async def test_universe_refresh_touches_only_the_universe_tables(settings: Setti
         "universe_run_changes",
     }
     # 003: read for market cap, traded value and last bar dates; never written by this job.
+    # The one write to them: removing a listing that is not a share class (T117), with its prices
+    # and measures; the fixtures have none, so this run never deletes.
     market = {"price_bars", "listing_market_measures", "company_market_latest", "trading_days"}
+    # T117: the latest cover page's class tickers tell a note from a share class.
+    market |= {"class_share_counts"}
     tables = {match.lower() for statement in statements for match in TABLE.findall(statement)}
     written = {
         table.lower()

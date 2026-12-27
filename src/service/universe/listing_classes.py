@@ -10,6 +10,11 @@ repository writes it.
   last bar date. Missing from only one is a lag or a halt, never a delisting.
 - A company none of whose tickers the provider lists keeps (or gets) its first SEC ticker as a
   listing without a provider symbol ("not in price provider").
+- With the company's latest 10-K cover page read (`cover_symbols`, 003 T117): an SEC ticker that
+  is not a share class on it is a note, unit or right sharing the CIK (Alphabet's GOOGM, Duke's
+  DUKB), whatever the provider calls it. It gets no listing, and a live one is removed with its
+  prices. Only when every class ticker on the cover page is in the SEC file: a cover page still
+  carrying an old ticker says nothing about the new one.
 """
 
 from collections.abc import Mapping, Sequence
@@ -69,7 +74,15 @@ class DelistListing:
     on: date
 
 
-type ListingChange = AddListing | ChangeListing | DelistListing
+@dataclass(frozen=True)
+class RemoveListing:
+    """Not a share class (a note or unit): removed with its prices and measures."""
+
+    listing_id: UUID
+    ticker: str
+
+
+type ListingChange = AddListing | ChangeListing | DelistListing | RemoveListing
 
 
 @dataclass(frozen=True)
@@ -79,6 +92,17 @@ class ListingPlan:
     live: tuple[str, ...] = ()
     not_in_provider: tuple[str, ...] = field(default=())
     symbol_pending: tuple[str, ...] = field(default=())
+
+
+def non_class_tickers(sec: Sequence[SecTicker], cover_symbols: frozenset[str] | None) -> set[str]:
+    """The SEC tickers that are not a share class on the latest cover page, or none when that
+    cannot be told (no cover page read, or one naming a ticker the SEC no longer lists)."""
+    if not cover_symbols:
+        return set()
+    tickers = {t.ticker for t in sec}
+    if not cover_symbols <= tickers:
+        return set()
+    return tickers - cover_symbols
 
 
 def provider_symbol(ticker: str) -> str:
@@ -130,13 +154,25 @@ def plan_listings(
     provider_types: Mapping[str, str],
     current: Sequence[CurrentListing],
     today: date,
+    *,
+    cover_symbols: frozenset[str] | None = None,
 ) -> ListingPlan:
-    """`provider_types` maps each code in the provider's symbol list to its `Type`."""
+    """`provider_types` maps each code in the provider's symbol list to its `Type`;
+    `cover_symbols` the class tickers on the company's latest 10-K cover page, when read."""
 
     def is_common(ticker: str) -> bool:
         return provider_types.get(ticker) in rules.listings.security_types
 
     plan = _Plan()
+    not_classes = non_class_tickers(sec, cover_symbols)
+    if not_classes:
+        sec = [t for t in sec if t.ticker not in not_classes]
+        plan.changes.extend(
+            RemoveListing(listing.id, listing.ticker)
+            for listing in current
+            if listing.ticker in not_classes
+        )
+        current = [listing for listing in current if listing.ticker not in not_classes]
     by_ticker = {t.ticker: t for t in sec}
     held = {listing.ticker for listing in current}
     vanished = [listing for listing in current if listing.ticker not in by_ticker]

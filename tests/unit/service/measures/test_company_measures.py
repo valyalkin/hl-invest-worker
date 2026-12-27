@@ -93,7 +93,7 @@ def test_market_cap_is_shares_times_close() -> None:
     assert row.shares_as_of == date(2026, 1, 20)
     assert row.shares_accessions == ("0001-26-000001",)
     assert not row.market_cap_partial
-    assert row.rules_version == "market-rules@1.4.0"
+    assert row.rules_version == "market-rules@1.5.0"
 
 
 def test_a_4_for_1_split_after_the_count_date_multiplies_the_shares_by_4() -> None:
@@ -670,3 +670,46 @@ def test_without_the_rule_metas_second_listing_keeps_class_b_out() -> None:
 
 def test_the_rules_name_metam_as_not_a_meta_share_class() -> None:
     assert {(n.cik, n.ticker) for n in RULES.non_class_listings} >= {(1326801, "METAM")}
+
+
+DEBT_2011 = fact(
+    "total_debt",
+    "2940210000",
+    end=date(2011, 12, 31),
+    filed=date(2012, 2, 29),
+    fiscal_year=2011,
+    accession="0001-12-000001",
+)
+CASH_2011 = fact(
+    "cash",
+    "40631000",
+    end=date(2011, 12, 31),
+    filed=date(2012, 2, 29),
+    fiscal_year=2011,
+    accession="0001-12-000001",
+)
+MIXED_YEARS = RULES.model_copy(update={"ev_same_fiscal_year": False})
+
+
+def test_debt_older_than_the_cash_is_not_reported_never_mixed() -> None:
+    """Digital Realty: its debt line ends in fiscal 2011, its cash goes on to 2025 (T117)."""
+    row = compute_company_measure(inputs(debt=[DEBT_2011]), T, Decimal("100"), RULES)
+
+    assert (row.ev_status, row.ev_reason) == (EvStatus.UNAVAILABLE, EvReason.NO_TOTAL_DEBT)
+    assert row.enterprise_value is None
+    assert (row.debt_fiscal_year, row.cash_fiscal_year) == (2011, 2025)
+
+
+def test_cash_older_than_the_debt_is_not_reported() -> None:
+    row = compute_company_measure(inputs(cash=[CASH_2011]), T, Decimal("100"), RULES)
+
+    assert (row.ev_status, row.ev_reason) == (EvStatus.UNAVAILABLE, EvReason.NO_CASH)
+
+
+def test_before_1_5_0_debt_and_cash_of_different_years_were_mixed() -> None:
+    row = compute_company_measure(inputs(debt=[DEBT_2011]), T, Decimal("100"), MIXED_YEARS)
+
+    assert row.ev_status is EvStatus.VALUE
+    assert row.enterprise_value == Decimal("100000000.00") + Decimal("2940210000") - Decimal(
+        "5000000"
+    )
