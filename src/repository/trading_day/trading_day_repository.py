@@ -3,7 +3,7 @@
 from collections.abc import Iterable
 from datetime import date, datetime
 
-from sqlalchemy import Date, DateTime, String, select
+from sqlalchemy import Date, DateTime, String, func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import Mapped, mapped_column
@@ -37,6 +37,14 @@ class TradingDayRepository:
         )
         async with translate_connection_errors():
             return list((await self._session.scalars(query)).all())
+
+    async def latest_before(self, day: date) -> date | None:
+        """The last stored trading day before `day`: the bulk day a run on `day` can read."""
+        query = select(func.max(TradingDayEntity.trade_date)).where(
+            TradingDayEntity.market == MARKET, TradingDayEntity.trade_date < day
+        )
+        async with translate_connection_errors():
+            return await self._session.scalar(query)
 
     async def add(self, days: Iterable[date], retrieved_at: datetime) -> int:
         values = [

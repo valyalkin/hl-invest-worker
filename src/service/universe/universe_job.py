@@ -140,6 +140,8 @@ class _Snapshot:
     run_id: UUID | None
     # Class tickers on each company's latest read 10-K cover page (non-class tickers, T117).
     cover_symbols: dict[UUID, frozenset[str]] = field(default_factory=dict)
+    # The bulk day the run reads closes from: the last trading day before the run's day.
+    bulk_day: date | None = None
 
 
 @dataclass
@@ -294,6 +296,7 @@ class UniverseJob:
             market_caps = await uow.measures.latest_market_caps(today)
             run_id = await uow.job_runs.running_id(JOB)
             cover_symbols = await uow.class_shares.latest_cover_symbols()
+            last_trading_day = await uow.trading_days.latest_before(today)
         return _Snapshot(
             dict(rows_by_cik),
             listed,
@@ -305,6 +308,7 @@ class UniverseJob:
             market_caps,
             run_id,
             cover_symbols,
+            bulk_day=last_trading_day,
         )
 
     async def _latest_shares(self, today: date, listed: set[int]) -> dict[int, Decimal]:
@@ -341,7 +345,7 @@ class UniverseJob:
             symbols = await client.symbol_list()
             provider.types = {row.code: row.type for row in symbols}
             if snapshot.shares:
-                bars = await client.bulk_day(today - timedelta(days=1))
+                bars = await client.bulk_day(snapshot.bulk_day or previous_weekday(today))
                 provider.closes = {bar.code: bar.close for bar in bars}
         except BudgetReached as exc:
             log.warning("universe_budget_reached", extra={"fields": {"reason": exc.safe_message}})
@@ -825,3 +829,10 @@ def _outcome(current: Company | None, company: Company, *, listing_changed: bool
     if listing_changed or company != current:
         return Outcome.CHANGED
     return Outcome.UNCHANGED
+
+
+def previous_weekday(day: date) -> date:
+    """Before the calendar has days (a first run): the weekday before `day`. From a Sunday or a
+    Monday that is Friday, never a weekend day the bulk file has nothing for."""
+    back = {0: 3, 6: 2}.get(day.weekday(), 1)
+    return day - timedelta(days=back)
