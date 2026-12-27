@@ -29,7 +29,14 @@ from uuid import UUID
 
 from client.edgar.edgar_client import recent_frame_quarters
 from client.edgar.errors import EdgarUnavailable
-from client.edgar.payloads import CompanyFacts, Frame, Submissions, TickerRow, TickersFile
+from client.edgar.payloads import (
+    CompanyFacts,
+    FilingIndex,
+    Frame,
+    Submissions,
+    TickerRow,
+    TickersFile,
+)
 from client.eodhd.call_budget import BudgetReached, CallBudget, allowed_from
 from client.eodhd.eodhd_client import EodhdClient
 from client.eodhd.errors import EodhdUnavailable, NoProviderKey
@@ -44,6 +51,7 @@ from model.rules.universe_rules import Mic, SizeMeasure, UniverseRules
 from repository.database.unit_of_work import UnitOfWork
 from service.job_run.task_group import run_all
 from service.universe.classification import classify
+from service.universe.cover_estimate import cover_estimates
 from service.universe.liquidity import Liquidity, LiquidityPrior, liquidity, most_traded
 from service.universe.listing_classes import (
     AddListing,
@@ -51,6 +59,7 @@ from service.universe.listing_classes import (
     CurrentListing,
     DelistListing,
     ListingPlan,
+    RemoveListing,
     plan_listings,
     sec_tickers,
 )
@@ -92,6 +101,8 @@ class Edgar(Protocol):
     async def shares_outstanding_frame(self, year: int, quarter: int) -> Frame | None: ...
     async def submissions(self, cik: int) -> Submissions | None: ...
     async def companyfacts(self, cik: int) -> CompanyFacts | None: ...
+    async def filing_index(self, cik: int, accession: str) -> FilingIndex | None: ...
+    async def filing_document(self, cik: int, accession: str, name: str) -> bytes | None: ...
     async def aclose(self) -> None: ...
 
 
@@ -127,6 +138,8 @@ class _Snapshot:
     primaries: dict[UUID, Listing]
     market_caps: dict[UUID, tuple[Decimal, date, int]]
     run_id: UUID | None
+    # Class tickers on each company's latest read 10-K cover page (non-class tickers, T117).
+    cover_symbols: dict[UUID, frozenset[str]] = field(default_factory=dict)
 
 
 @dataclass
@@ -139,6 +152,8 @@ class _Provider:
     budget: CallBudget | None = None
     types: dict[str, str] | None = None
     closes: dict[str, Decimal] = field(default_factory=dict)
+    # Newcomers sized from their cover page: shares per class only (cover_estimate, T117).
+    cover_estimates: dict[int, Decimal] = field(default_factory=dict)
     detail: OutcomeDetail | None = None
 
     def stop(self, detail: OutcomeDetail) -> None:
@@ -189,6 +204,9 @@ class UniverseJob:
     async def _run(self, today: date, provider: _Provider) -> RunCounts:
         snapshot = await self._snapshot(today)
         await self._open_provider(provider, snapshot, today)
+        provider.cover_estimates = await cover_estimates(
+            self._edgar, self._cover_targets(snapshot, provider), provider.closes
+        )
         candidates = self._candidates(snapshot, provider)
         outcomes: Counter[Outcome] = Counter()
         refused: list[UniverseChange] = []
@@ -275,6 +293,7 @@ class UniverseJob:
             primaries = await uow.listings.primary_by_company()
             market_caps = await uow.measures.latest_market_caps(today)
             run_id = await uow.job_runs.running_id(JOB)
+            cover_symbols = await uow.class_shares.latest_cover_symbols()
         return _Snapshot(
             dict(rows_by_cik),
             listed,
@@ -285,6 +304,7 @@ class UniverseJob:
             primaries,
             market_caps,
             run_id,
+            cover_symbols,
         )
 
     async def _latest_shares(self, today: date, listed: set[int]) -> dict[int, Decimal]:
@@ -333,7 +353,9 @@ class UniverseJob:
         """A newcomer's market cap: shares outstanding x the close of its first SEC ticker the
         bulk day has (R-214)."""
         shares = snapshot.shares.get(cik)
-        if shares is None or not provider.closes:
+        if shares is None:
+            return provider.cover_estimates.get(cik)
+        if not provider.closes:
             return None
         for ticker in sec_tickers(self._rules, snapshot.rows_by_cik.get(cik, [])):
             close = provider.closes.get(ticker.ticker)
@@ -341,13 +363,31 @@ class UniverseJob:
                 return (shares * close).quantize(CENTS)
         return None
 
+    def _cover_targets(self, snapshot: _Snapshot, provider: _Provider) -> list[int]:
+        """Listed CIKs, not active, without a shares-frame row, with two or more common tickers
+        the provider prices: the companies that report their shares per class only."""
+        if provider.types is None or not provider.closes:
+            return []
+        active = {c.cik for c in snapshot.companies.values() if c.status is CompanyStatus.ACTIVE}
+        common_types = self._rules.listings.security_types
+        targets = []
+        for cik in sorted(snapshot.listed - active - set(snapshot.shares)):
+            priced = [
+                t
+                for t in sec_tickers(self._rules, snapshot.rows_by_cik.get(cik, []))
+                if provider.types.get(t.ticker) in common_types and t.ticker in provider.closes
+            ]
+            if len(priced) >= 2:
+                targets.append(cik)
+        return targets
+
     def _candidates(self, snapshot: _Snapshot, provider: _Provider) -> list[int]:
         admission = self._rules.size.admission_usd
         large = {cik for cik, value in snapshot.floats.items() if value.amount >= admission}
         active = {c.cik for c in snapshot.companies.values() if c.status is CompanyStatus.ACTIVE}
         estimated = {
             cik
-            for cik in snapshot.shares
+            for cik in set(snapshot.shares) | set(provider.cover_estimates)
             if cik not in active
             and (estimate := self._estimate(cik, snapshot, provider)) is not None
             and estimate >= admission
@@ -590,8 +630,10 @@ class UniverseJob:
                     provider.types,
                     [_current(listing) for listing in live],
                     today,
+                    cover_symbols=snapshot.cover_symbols.get(company_id),
                 )
-                await self._apply(uow, company_id, plan, today)
+                primaries = {listing.id for listing in live if listing.is_primary}
+                await self._apply(uow, company_id, plan, today, primaries)
                 switch = await self._primary(
                     uow, company, company_id=company_id, plan=plan, before=live, today=today
                 )
@@ -644,7 +686,12 @@ class UniverseJob:
         return True
 
     async def _apply(
-        self, uow: UnitOfWork, company_id: UUID, plan: ListingPlan, today: date
+        self,
+        uow: UnitOfWork,
+        company_id: UUID,
+        plan: ListingPlan,
+        today: date,
+        primaries: set[UUID],
     ) -> None:
         for change in plan.changes:
             match change:
@@ -665,6 +712,20 @@ class UniverseJob:
                     await uow.listings.set_symbol(listing_id, symbol)
                 case DelistListing(listing_id, on):
                     await uow.listings.delist(listing_id, on)
+                case RemoveListing(listing_id, ticker):
+                    if listing_id in primaries:  # never: a primary is a share class
+                        continue
+                    await uow.listings.remove(listing_id)
+                    log.info(
+                        "listing_removed",
+                        extra={
+                            "fields": {
+                                "companyId": str(company_id),
+                                "ticker": ticker,
+                                "reason": "not a share class on the latest 10-K cover page",
+                            }
+                        },
+                    )
         if plan.not_in_provider or plan.symbol_pending:
             log.info(
                 "listing_provider_issues",

@@ -1,6 +1,6 @@
 # How prices become measures (003 contracts/rule-files.md, research R-203, R-207..R-210, R-215).
 # Every content change needs a version bump and a new rules/VERSIONS.lock line.
-version: "1.4.0"
+version: "1.5.0"
 # History loaded per listing on first load (FR-002); confirmed available on the operator's plan
 # (Phase 0 check 2026-12-21: KO, AAPL, JPM from 2007-01-03).
 history_start: "2007-01-01"
@@ -128,3 +128,7 @@ class_conversions:
     ratio: "1.4773"
     valid_from: 2026-11-05
     source: "Visa FY2026 10-K 0001403161-26-000134, us-gaap:CommonStockConversionRate as of fiscal year end; valid from its filing date"
+# 1.5.0 (T117): enterprise value only from total debt and cash of the same fiscal year. When
+# one stopped being reported (Digital Realty's debt line ends in fiscal 2011), EV is
+# "not reported" rather than a mix of years.
+ev_same_fiscal_year: true
