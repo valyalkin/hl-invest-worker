@@ -413,3 +413,42 @@ def test_total_debt_does_not_add_the_current_portion_to_a_fallback_total() -> No
     mapping = map_company(facts(concepts), RULES)
     assert current(mapping, "current_debt", 2024).value == dec(35)
     assert current(mapping, "total_debt", 2024).value == dec(455)  # 435 + 20, not + 35
+
+
+def test_senior_notes_are_a_long_term_debt_fallback_when_no_debt_line_is_reported() -> None:
+    """Digital Realty and VeriSign report SeniorNotes after LongTermDebt stops (1.4.0, T117)."""
+    concepts = _debt({"us-gaap:SeniorNotes": [row("2024-12-31", 1790)]})
+
+    mapping = map_company(facts(concepts), RULES)
+
+    debt = current(mapping, "long_term_debt", 2024)
+    assert (debt.value, debt.is_fallback) == (dec(1790), True)
+    assert current(mapping, "total_debt", 2024).value == dec(1790)
+
+
+def test_long_term_debt_wins_over_senior_notes() -> None:
+    concepts = _debt(
+        {
+            "us-gaap:LongTermDebt": [row("2024-12-31", 2000)],
+            "us-gaap:SeniorNotes": [row("2024-12-31", 1790)],
+        }
+    )
+
+    debt = current(map_company(facts(concepts), RULES), "long_term_debt", 2024)
+
+    assert debt.value == dec(2000)
+
+
+def test_non_current_notes_and_loans_add_the_current_portion() -> None:
+    """Teva: LongTermNotesAndLoans is the non-current part (1.4.0)."""
+    concepts = _debt(
+        {
+            "us-gaap:LongTermNotesAndLoans": [row("2024-12-31", 16000)],
+            "us-gaap:LongTermDebtCurrent": [row("2024-12-31", 1760)],
+        }
+    )
+
+    mapping = map_company(facts(concepts), RULES)
+
+    assert current(mapping, "long_term_debt", 2024).is_fallback is False
+    assert current(mapping, "total_debt", 2024).value == dec(17760)

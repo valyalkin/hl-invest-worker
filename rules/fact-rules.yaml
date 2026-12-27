@@ -3,7 +3,7 @@
 # Keys and meanings: docs/metrics.md; every key here has a fact_definitions row (R__fact_definitions).
 # Concepts are tried in order per company series (R-109 "one line per series"). Any change needs a
 # version bump and a new rules/VERSIONS.lock line.
-version: 1.3.0
+version: 1.4.0
 
 annual_forms: ["10-K", "10-K/A", "10-KT", "10-KT/A"]
 annual_duration_days: [350, 380]     # 52/53-week years included; shorter periods are quarters
@@ -166,11 +166,19 @@ facts:
   long_term_debt:                       # non-current only (R-109)
     period: instant
     unit: MONEY
-    concepts: [us-gaap:LongTermDebtNoncurrent, us-gaap:LongTermDebtAndCapitalLeaseObligations]
+    concepts:
+      - us-gaap:LongTermDebtNoncurrent
+      - us-gaap:LongTermDebtAndCapitalLeaseObligations
+      - us-gaap:LongTermNotesAndLoans   # 1.4.0, non-current (Teva from 2012)
+      - us-gaap:LongTermNotesPayable    # 1.4.0, non-current
     derive: {minus: [us-gaap:LongTermDebt, us-gaap:LongTermDebtCurrent]}   # only when no concept above
     fallback_concepts:                  # cannot be split: the total, marked F
       - us-gaap:LongTermDebt
       - us-gaap:LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities   # 1.2.0, e.g. JPMorgan from 2013
+      # 1.4.0 (003 T117): filers whose LongTermDebt line stopped, so total debt went stale.
+      - us-gaap:DebtLongtermAndShorttermCombinedAmount
+      - us-gaap:SeniorNotes             # Digital Realty, VeriSign
+      - us-gaap:NotesPayable            # Realty Income
     checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
   current_debt:                         # current portion of long-term debt
     period: instant
