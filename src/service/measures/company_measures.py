@@ -19,7 +19,8 @@ FR-008, FR-008a). Pure.
   Before the first per-class count: no market cap, never the company-wide total priced as one
   class (Berkshire's total is in class A equivalents; T111 finding).
 - enterprise value = market cap + total debt - cash, from the latest annual facts filed on or
-  before the day. Banks and insurers: NOT_MEANINGFUL. Any missing input: UNAVAILABLE with the
+  before the day, both of the same fiscal year (market-rules 1.5.0). Banks and insurers:
+  NOT_MEANINGFUL. Any missing input: UNAVAILABLE with the
   reason, never computed as if it were zero. Leases, preferred equity and minority interests are
   not added in this feature.
 """
@@ -241,7 +242,9 @@ def compute_company_measure(
     debt = latest_annual(inputs.total_debt, day)
     cash = latest_annual(inputs.cash, day)
 
-    status, reason = _ev_status(inputs.scorecard, market_cap, debt, cash)
+    status, reason = _ev_status(
+        inputs.scorecard, market_cap, debt, cash, same_year=rules.ev_same_fiscal_year
+    )
     enterprise_value = None
     if (
         status is EvStatus.VALUE
@@ -279,6 +282,8 @@ def _ev_status(
     market_cap: Decimal | None,
     debt: StoredValue | None,
     cash: StoredValue | None,
+    *,
+    same_year: bool,
 ) -> tuple[EvStatus, EvReason | None]:
     if scorecard in NOT_MEANINGFUL:
         return EvStatus.NOT_MEANINGFUL, NOT_MEANINGFUL[scorecard]
@@ -288,4 +293,18 @@ def _ev_status(
         return EvStatus.UNAVAILABLE, EvReason.NO_TOTAL_DEBT
     if cash is None:
         return EvStatus.UNAVAILABLE, EvReason.NO_CASH
+    stale = _older_of(debt, cash) if same_year else None
+    if stale is not None:
+        return EvStatus.UNAVAILABLE, stale
     return EvStatus.VALUE, None
+
+
+def _older_of(debt: StoredValue, cash: StoredValue) -> EvReason | None:
+    """A debt line that stopped years ago (Digital Realty: fiscal 2011 beside 2025 cash) is not
+    this year's debt: the older of the two is "not reported" (market-rules 1.5.0)."""
+    debt_year, cash_year = debt.period.fiscal_year, cash.period.fiscal_year
+    if debt_year < cash_year:
+        return EvReason.NO_TOTAL_DEBT
+    if cash_year < debt_year:
+        return EvReason.NO_CASH
+    return None

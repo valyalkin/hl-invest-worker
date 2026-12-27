@@ -10,6 +10,8 @@ from service.universe.listing_classes import (
     ChangeListing,
     CurrentListing,
     DelistListing,
+    RemoveListing,
+    non_class_tickers,
     plan_listings,
     sec_tickers,
 )
@@ -237,3 +239,48 @@ def test_duplicate_and_off_exchange_rows_are_ignored() -> None:
     sec = rows(1, ("ACME", "NYSE"), ("ACME", "Nasdaq"), ("ACMX", "OTC"), ("ACME-WT", "NYSE"))
 
     assert [(t.ticker, t.exchange_mic) for t in sec_tickers(RULES, sec)] == [("ACME", "XNYS")]
+
+
+# EODHD calls Alphabet's Nasdaq-listed notes "Common Stock" too (T117, 2026-12-27).
+NOTES_AS_COMMON = PROVIDER | {"GOOGM": COMMON, "GOOGN": COMMON}
+ALPHABET_COVER = frozenset({"GOOGL", "GOOG"})
+
+
+def test_tickers_not_on_the_cover_page_are_not_share_classes() -> None:
+    sec = sec_tickers(RULES, ALPHABET)
+
+    assert non_class_tickers(sec, ALPHABET_COVER) == {"GOOGM", "GOOGN"}
+    assert non_class_tickers(sec, None) == set()
+    # A cover page naming a ticker the SEC no longer lists (a rename) tells nothing.
+    assert non_class_tickers(sec, frozenset({"GOOGL", "GOOG", "OLD"})) == set()
+
+
+def test_notes_the_provider_calls_common_are_removed_and_never_added() -> None:
+    googl, goog, googm = (
+        held("GOOGL", symbol="GOOGL.US"),
+        held("GOOG", sec_order=1, symbol="GOOG.US"),
+        held("GOOGM", sec_order=2, symbol="GOOGM.US"),
+    )
+
+    plan = plan_listings(
+        RULES,
+        sec_tickers(RULES, ALPHABET),
+        NOTES_AS_COMMON,
+        [googl, goog, googm],
+        TODAY,
+        cover_symbols=ALPHABET_COVER,
+    )
+
+    assert plan.changes == (RemoveListing(googm.id, "GOOGM"),)
+    assert plan.live == ("GOOGL", "GOOG")
+
+
+def test_without_a_cover_page_every_common_ticker_is_a_listing() -> None:
+    plan = plan_listings(RULES, sec_tickers(RULES, ALPHABET), NOTES_AS_COMMON, [], TODAY)
+
+    assert [c.ticker for c in plan.changes if isinstance(c, AddListing)] == [
+        "GOOGL",
+        "GOOG",
+        "GOOGM",
+        "GOOGN",
+    ]

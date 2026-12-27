@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import Literal, cast
 from uuid import UUID, uuid4
 
-from sqlalchemy import func, select, update
+from sqlalchemy import func, select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from model.domain.listing import Listing, LiveListing, PrimaryTicker
@@ -22,6 +22,17 @@ from repository.measures.measures_entity import ListingMeasureEntity
 from repository.price_bar.price_bar_entity import PriceBarEntity
 
 CURRENCY = "USD"
+# Tables holding a listing's own data, children first (none cascades).
+_LISTING_DATA = (
+    ("price_bar_revisions", "listing_id"),
+    ("price_bars", "listing_id"),
+    ("corporate_actions", "listing_id"),
+    ("listing_market_measures", "listing_id"),
+    ("price_coverage", "listing_id"),
+    ("listing_ticker_history", "listing_id"),
+    ("listing_primary_changes", "previous_listing_id"),
+    ("listing_primary_changes", "new_listing_id"),
+)
 SEC_FIRST_LISTED = "SEC_FIRST_LISTED"
 COMMON_STOCK = "COMMON_STOCK"
 
@@ -252,6 +263,24 @@ class ListingRepository:
                     exchange_mic=primary.exchange_mic,
                     sec_order=primary.sec_order,
                 )
+            )
+
+    async def remove(self, listing_id: UUID) -> None:
+        """Deletes a listing that is not a share class (a note or unit) and everything stored for
+        it. A primary is never touched: company measures point at primaries only."""
+        async with translate_connection_errors():
+            primary = await self._session.scalar(
+                select(ListingEntity.is_primary).where(ListingEntity.id == listing_id)
+            )
+            if primary is None or primary:
+                return
+            for table, column in _LISTING_DATA:
+                await self._session.execute(
+                    text(f"DELETE FROM {table} WHERE {column} = :id"),  # noqa: S608 - fixed names
+                    {"id": listing_id},
+                )
+            await self._session.execute(
+                text("DELETE FROM listings WHERE id = :id AND NOT is_primary"), {"id": listing_id}
             )
 
     async def delist(self, listing_id: UUID, today: date) -> None:

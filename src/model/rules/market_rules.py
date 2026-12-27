@@ -149,6 +149,9 @@ class MarketRules(_Frozen):
     unlisted_class_exclusions: list[ClassExclusion] = Field(default_factory=list)
     # 1.4.0: live listings left out of a company's class matching.
     non_class_listings: list[NonClassListing] = Field(default_factory=list)
+    # 1.5.0: enterprise value only from total debt and cash of the same fiscal year; an older
+    # debt (or cash) figure is "not reported" rather than mixed with a newer one.
+    ev_same_fiscal_year: bool = False
 
     @field_validator("version")
     @classmethod
