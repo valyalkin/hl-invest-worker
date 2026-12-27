@@ -3,6 +3,7 @@
 from datetime import date
 from decimal import Decimal
 from enum import StrEnum
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict
 
@@ -71,3 +72,20 @@ class StoredValue(BaseModel):
     accession_number: str
     filed_on: date
     share_class_basis: str | None = None
+    # 003 T117: the row's id, and whether `fact_exclusions` holds it (wrong in scale, never used).
+    fact_id: UUID | None = None
+    excluded: bool = False
+
+
+class ExclusionReason(StrEnum):
+    SCALE = "SCALE"
+
+
+class FactExclusion(BaseModel):
+    """A stored version that is never any period's value (`fact_exclusions`, 003 T117)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    fact_id: UUID
+    reason: ExclusionReason
+    detail: str

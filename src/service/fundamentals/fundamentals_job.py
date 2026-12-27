@@ -43,6 +43,7 @@ from service.fundamentals.fact_mapper import map_company
 from service.fundamentals.gaps import find_gaps
 from service.fundamentals.history import new_rows
 from service.fundamentals.periods import Calendar
+from service.fundamentals.scale_check import scale_exclusions
 from service.job_run.task_group import run_all
 
 log = logging.getLogger(__name__)
@@ -75,6 +76,7 @@ class _Tally:
     class_counts: int = 0
     instances_missing: int = 0
     per_class_rejected: int = 0
+    excluded: int = 0
     changes: Counter[ChangeKind] = field(default_factory=Counter)
     gaps: Counter[GapReason] = field(default_factory=Counter)
 
@@ -150,6 +152,7 @@ class FundamentalsJob:
                     "classCountsInserted": tally.class_counts,
                     "instancesMissing": tally.instances_missing,
                     "perClassRejected": tally.per_class_rejected,
+                    "versionsExcluded": tally.excluded,
                     "rulesVersion": self.rule_set_version,
                 }
             },
@@ -197,6 +200,7 @@ class FundamentalsJob:
             await uow.facts.insert_filings(target.company_id, mapping.filings.values())
             inserted = await uow.facts.insert_facts(target.company_id, rows, self.rule_set_version)
             await uow.facts.replace_gaps(target.company_id, gaps, self.rule_set_version)
+            tally.excluded += await self._exclude(uow, target)
             await uow.coverage.upsert(target.company_id, coverage, self.rule_set_version)
             await uow.companies.set_share_class_basis(
                 target.company_id, self._rules.basis_member(target.cik)
@@ -212,6 +216,20 @@ class FundamentalsJob:
                 await uow.companies.mark_class_facts_loaded(target.company_id)
             await uow.commit()
         _count(tally, rows, gaps, inserted)
+
+    async def _exclude(self, uow: UnitOfWork, target: FactsTarget) -> int:
+        """Records the company's stored versions that are wrong in scale (003 T117)."""
+        check = self._rules.scale_check
+        if check is None:
+            return 0
+        stored = await uow.facts.stored_values(target.company_id)
+        found = scale_exclusions(stored, ratio=check.ratio, neighbour_years=check.neighbour_years)
+        if found:
+            log.info(
+                "fact_versions_excluded",
+                extra={"fields": {"job": JOB, "cik": target.cik, "versions": len(found)}},
+            )
+        return await uow.facts.insert_exclusions(found, self.rule_set_version)
 
     async def _class_facts(
         self,

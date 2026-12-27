@@ -1,4 +1,5 @@
-"""The `filings`, `financial_facts` and `fact_gaps` columns (backend V4); never creates them."""
+"""The `filings`, `financial_facts`, `fact_gaps` (backend V4) and `fact_exclusions` (V10) columns;
+never creates them."""
 
 from datetime import date, datetime
 from decimal import Decimal
@@ -44,6 +45,18 @@ class FinancialFactEntity(Base):
     rules_version: Mapped[str] = mapped_column(String(32))
     change_kind: Mapped[str] = mapped_column(String(16))
     share_class_basis: Mapped[str | None] = mapped_column(String(96))
+
+
+class FactExclusionEntity(Base):
+    """A stored version found wrong in scale: never any period's value (003 T117). Insert only."""
+
+    __tablename__ = "fact_exclusions"
+
+    fact_id: Mapped[UUID] = mapped_column(primary_key=True)
+    reason: Mapped[str] = mapped_column(String(16))
+    detail: Mapped[str] = mapped_column(String(200))
+    rules_version: Mapped[str] = mapped_column(String(32))
+    decided_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
 class FactGapEntity(Base):

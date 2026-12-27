@@ -108,7 +108,8 @@ class MeasureRunner:
             days = await uow.measures.listing_measures(company.primary_listing_id, after=last)
             if not days:
                 return 0
-            facts = await uow.facts.stored_values(company.company_id)
+            # A version wrong in scale is never a value (003 T117).
+            facts = [f for f in await uow.facts.stored_values(company.company_id) if not f.excluded]
             splits = await uow.corporate_actions.splits([company.primary_listing_id])
             classes = (
                 await self._classes(uow, company, last)

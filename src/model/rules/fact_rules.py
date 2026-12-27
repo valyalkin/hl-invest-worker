@@ -149,6 +149,13 @@ class ClassFactRules(_Frozen):
     multi_class_since_year: int = Field(ge=2009, le=2100)
 
 
+class ScaleCheck(_Frozen):
+    """Versions of one period this far apart are a scale error (1.4.0, 003 T117)."""
+
+    ratio: Decimal = Field(ge=10)
+    neighbour_years: int = Field(ge=1, le=10)
+
+
 class PerClassDiluted(_Frozen):
     """A company whose diluted share count is reported per class only (003 R-211): the value of
     [concept] for class [member] (None: the concept without any dimension), in [basis] units."""
@@ -193,6 +200,8 @@ class FactRules(_Frozen):
     optional_facts: list[str] = []
     # 1.3.0: absent means the class-facts step is off.
     class_facts: ClassFactRules | None = None
+    # 1.4.0: absent means versions are never excluded for scale.
+    scale_check: ScaleCheck | None = None
     per_class_diluted: list[PerClassDiluted] = []
     share_class_basis: list[ShareClassBasis] = []
 

@@ -1,22 +1,27 @@
 """Writes one company's filings, fact rows and gaps for `fundamentals-refresh` (research R-110).
 
-`filings` and `financial_facts` are insert-only (`ON CONFLICT DO NOTHING`); this module never
-updates or deletes them. `fact_gaps` is the current set, replaced per company. Times come from
-the database clock; the service commits.
+`filings`, `financial_facts` and `fact_exclusions` are insert-only (`ON CONFLICT DO NOTHING`);
+this module never updates or deletes them. `fact_gaps` is the current set, replaced per company.
+Times come from the database clock; the service commits.
 """
 
 from collections.abc import Iterable, Sequence
 from uuid import UUID, uuid4
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, exists, func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from model.domain.fact import FactRow, Filing, StoredValue
+from model.domain.fact import FactExclusion, FactRow, Filing, StoredValue
 from model.domain.gap import Gap
 from model.domain.period import Period, PeriodKind
 from repository.database.errors import translate_connection_errors
-from repository.fact.fact_entity import FactGapEntity, FilingEntity, FinancialFactEntity
+from repository.fact.fact_entity import (
+    FactExclusionEntity,
+    FactGapEntity,
+    FilingEntity,
+    FinancialFactEntity,
+)
 
 SOURCE = "EDGAR"
 
@@ -26,9 +31,12 @@ class FactRepository:
         self._session = session
 
     async def stored_values(self, company_id: UUID) -> list[StoredValue]:
-        """Every stored row of the company: what the next filing is compared against."""
-        f = FinancialFactEntity
+        """Every stored row of the company: what the next filing is compared against. A row in
+        `fact_exclusions` is returned with `excluded`, so it is never inserted again."""
+        f, x = FinancialFactEntity, FactExclusionEntity
         query = select(
+            f.id,
+            exists().where(x.fact_id == f.id).label("excluded"),
             f.fact_key,
             f.period_kind,
             f.period_start,
@@ -54,9 +62,37 @@ class FactRepository:
                 accession_number=row.accession_number,
                 filed_on=row.filed_on,
                 share_class_basis=row.share_class_basis,
+                fact_id=row.id,
+                excluded=row.excluded,
             )
             for row in rows
         ]
+
+    async def insert_exclusions(
+        self, exclusions: Sequence[FactExclusion], rules_version: str
+    ) -> int:
+        """Records versions found wrong in scale; one already recorded is left as it is."""
+        if not exclusions:
+            return 0
+        values = [
+            {
+                "fact_id": e.fact_id,
+                "reason": e.reason.value,
+                "detail": e.detail,
+                "rules_version": rules_version,
+                "decided_at": func.now(),
+            }
+            for e in exclusions
+        ]
+        statement = (
+            insert(FactExclusionEntity)
+            .values(values)
+            .on_conflict_do_nothing()
+            .returning(FactExclusionEntity.fact_id)
+        )
+        async with translate_connection_errors():
+            written = (await self._session.execute(statement)).all()
+        return len(written)
 
     async def insert_filings(self, company_id: UUID, filings: Iterable[Filing]) -> None:
         values = [

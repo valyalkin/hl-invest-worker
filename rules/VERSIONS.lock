@@ -1,5 +1,5 @@
 # <file> <version> <sha256>: tests/unit/model/rules/test_versions_lock.py enforces a version bump
 # for every content change.
-fact-rules.yaml 1.4.0 a9f495112941db8d4503ca70f68c2bd0e88185aa8ee94e7ebb020e57bc64b8df
+fact-rules.yaml 1.4.0 d82d547800e37c109f9fdd54000db3d701fec5965c7043961ca270852341857b
 universe-rules.yaml 2.0.0 7c829b918418a5eb79db5c8de52a81e654d4ba46f26a230cfea978cb86a14949
 market-rules.yaml 1.4.0 c99ad3aa97aba66737a185bad135ba480732d32b5e2b12cef58b4a87e6fa0a18
