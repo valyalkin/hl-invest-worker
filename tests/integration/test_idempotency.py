@@ -2,6 +2,7 @@
 
 import json
 import logging
+import re
 import shutil
 from pathlib import Path
 from typing import Any
@@ -82,7 +83,11 @@ async def test_new_rules_reload_every_company_but_add_no_rows(
     rules = tmp_path / "rules"
     shutil.copytree(PROJECT_ROOT / "rules", rules)
     path = rules / "fact-rules.yaml"
-    path.write_text(path.read_text().replace("version: 1.3.0", "version: 1.3.1", 1))
+    # A patch bump of whatever the current version is.
+    text = path.read_text()
+    major, minor, patch = re.search(r"^version: (\d+)\.(\d+)\.(\d+)$", text, re.M).groups()  # type: ignore[union-attr]
+    bumped = f"version: {major}.{minor}.{int(patch) + 1}"
+    path.write_text(re.sub(r"^version: .+$", bumped, text, count=1, flags=re.M))
 
     job = fundamentals_job(dependencies, rules_dir=rules)
     assert await run_fundamentals(dependencies, job) is RunOutcome.SUCCEEDED
