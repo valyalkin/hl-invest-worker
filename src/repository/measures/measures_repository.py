@@ -125,6 +125,7 @@ class MeasuresRepository:
             "enterprise_value": company.enterprise_value,
             "ev_status": company.ev_status,
             "ev_reason": company.ev_reason,
+            "debt_reviewed_none": company.debt_reviewed_none,
             "adtv_usd": listing.adtv_usd,
             "updated_at": updated_at,
         }

@@ -73,6 +73,8 @@ class CompanyInputs(BaseModel):
     exclusions: Sequence[str] = ()
     # Live listings that are not one of the share classes (rule non_class_listings, 1.4.0).
     non_class_tickers: Sequence[str] = ()
+    # Reviewed as carrying no debt from this fiscal year (rule debt_free, 1.6.0).
+    debt_free_since: int | None = None
 
 
 _Resolved = tuple[ClassCount, str | None, Fraction, bool]
@@ -241,19 +243,26 @@ def compute_company_measure(
     market_cap = cap.value
     debt = latest_annual(inputs.total_debt, day)
     cash = latest_annual(inputs.cash, day)
+    no_debt = _reviewed_no_debt(inputs.debt_free_since, debt, cash)
 
-    status, reason = _ev_status(
-        inputs.scorecard, market_cap, debt, cash, same_year=rules.ev_same_fiscal_year
+    status, reason = (
+        _ev_status(inputs.scorecard, market_cap, debt, cash, same_year=rules.ev_same_fiscal_year)
+        if not no_debt
+        else _ev_status_no_debt(inputs.scorecard, market_cap)
     )
     enterprise_value = None
+    debt_value: Decimal | None = None if debt is None else debt.value
+    debt_year: int | None = None if debt is None else debt.period.fiscal_year
+    if no_debt and cash is not None:
+        debt_value, debt_year = Decimal(0), cash.period.fiscal_year
     if (
         status is EvStatus.VALUE
         and market_cap is not None
-        and debt is not None
+        and debt_value is not None
         and cash is not None
     ):
         enterprise_value = round_half_even(
-            Fraction(market_cap) + Fraction(debt.value) - Fraction(cash.value), CENT_PLACES
+            Fraction(market_cap) + Fraction(debt_value) - Fraction(cash.value), CENT_PLACES
         )
 
     return CompanyMeasure(
@@ -269,9 +278,10 @@ def compute_company_measure(
         enterprise_value=enterprise_value,
         ev_status=status,
         ev_reason=reason,
-        total_debt=None if debt is None else debt.value,
+        total_debt=debt_value,
         cash=None if cash is None else cash.value,
-        debt_fiscal_year=None if debt is None else debt.period.fiscal_year,
+        debt_fiscal_year=debt_year,
+        debt_reviewed_none=no_debt,
         cash_fiscal_year=None if cash is None else cash.period.fiscal_year,
         rules_version=rules.versioned_name,
     )
@@ -296,6 +306,26 @@ def _ev_status(
     stale = _older_of(debt, cash) if same_year else None
     if stale is not None:
         return EvStatus.UNAVAILABLE, stale
+    return EvStatus.VALUE, None
+
+
+def _reviewed_no_debt(
+    since: int | None, debt: StoredValue | None, cash: StoredValue | None
+) -> bool:
+    """A reviewed debt-free company's cash year without a debt fact counts debt as zero (1.6.0).
+    A debt fact for the cash year, or a later one, always wins."""
+    if since is None or cash is None or cash.period.fiscal_year < since:
+        return False
+    return debt is None or debt.period.fiscal_year < cash.period.fiscal_year
+
+
+def _ev_status_no_debt(
+    scorecard: Scorecard, market_cap: Decimal | None
+) -> tuple[EvStatus, EvReason | None]:
+    if scorecard in NOT_MEANINGFUL:
+        return EvStatus.NOT_MEANINGFUL, NOT_MEANINGFUL[scorecard]
+    if market_cap is None:
+        return EvStatus.UNAVAILABLE, EvReason.NO_MARKET_CAP
     return EvStatus.VALUE, None
 
 

@@ -46,6 +46,7 @@ class CompanyMeasureEntity(Base):
     cash: Mapped[Decimal | None] = mapped_column(Numeric(22, 2))
     debt_fiscal_year: Mapped[int | None] = mapped_column(SmallInteger)
     cash_fiscal_year: Mapped[int | None] = mapped_column(SmallInteger)
+    debt_reviewed_none: Mapped[bool] = mapped_column(Boolean)
     primary_listing_id: Mapped[UUID]
     computed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     rules_version: Mapped[str] = mapped_column(String(32))
@@ -69,5 +70,6 @@ class CompanyLatestEntity(Base):
     enterprise_value: Mapped[Decimal | None] = mapped_column(Numeric(22, 2))
     ev_status: Mapped[str] = mapped_column(String(16))
     ev_reason: Mapped[str | None] = mapped_column(String(32))
+    debt_reviewed_none: Mapped[bool] = mapped_column(Boolean)
     adtv_usd: Mapped[Decimal | None] = mapped_column(Numeric(20, 2))
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

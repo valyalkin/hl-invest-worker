@@ -68,8 +68,8 @@ def with_change(path: str, value: object) -> dict[str, object]:
 def test_the_repository_file_is_valid() -> None:
     rules = load_market_rules(PROJECT_ROOT / "rules")
 
-    assert rules.version == "1.5.0"
-    assert rules.versioned_name == "market-rules@1.5.0"
+    assert rules.version == "1.6.0"
+    assert rules.versioned_name == "market-rules@1.6.0"
     assert rules.history_start == date(2007, 1, 1)
     assert rules.drawdown_window_days == 364
     assert rules.adtv_window_trading_days == 63
@@ -137,3 +137,11 @@ def test_visa_conversion_rates_follow_its_10ks() -> None:
     assert visa[("v:CommonClassB3Member", date(2026, 11, 5))] == Decimal("1.4773")
     assert visa[("us-gaap:CommonClassCMember", date(2019, 11, 14))] == Decimal(4)
     assert {c.converts_to for c in rules.class_conversions if c.cik == 1403161} == {"V"}
+
+
+def test_the_reviewed_debt_free_companies_are_listed_once_each() -> None:
+    rules = load_market_rules(PROJECT_ROOT / "rules")
+
+    ciks = {entry.cik: entry.since_fiscal_year for entry in rules.debt_free}
+    assert ciks[900075] == 2024  # Copart
+    assert len(ciks) == len(rules.debt_free) == 16

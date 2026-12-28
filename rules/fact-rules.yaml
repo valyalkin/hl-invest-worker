@@ -3,7 +3,7 @@
 # Keys and meanings: docs/metrics.md; every key here has a fact_definitions row (R__fact_definitions).
 # Concepts are tried in order per company series (R-109 "one line per series"). Any change needs a
 # version bump and a new rules/VERSIONS.lock line.
-version: 1.4.0
+version: 1.5.0
 
 annual_forms: ["10-K", "10-K/A", "10-KT", "10-KT/A"]
 annual_duration_days: [350, 380]     # 52/53-week years included; shorter periods are quarters
@@ -176,6 +176,8 @@ facts:
       - us-gaap:LongTermDebtAndCapitalLeaseObligations
       - us-gaap:LongTermNotesAndLoans   # 1.4.0, non-current (Teva from 2012)
       - us-gaap:LongTermNotesPayable    # 1.4.0, non-current
+      - us-gaap:ConvertibleDebtNoncurrent     # 1.5.0, non-current (Freshpet, WisdomTree)
+      - us-gaap:OtherLongTermDebtNoncurrent   # 1.5.0, non-current (Viridian)
     derive: {minus: [us-gaap:LongTermDebt, us-gaap:LongTermDebtCurrent]}   # only when no concept above
     fallback_concepts:                  # cannot be split: the total, marked F
       - us-gaap:LongTermDebt
@@ -183,6 +185,11 @@ facts:
       # 1.4.0 (003 T117): filers whose LongTermDebt line stopped, so total debt went stale.
       - us-gaap:DebtLongtermAndShorttermCombinedAmount
       - us-gaap:SeniorNotes             # Digital Realty, VeriSign
+      - us-gaap:SeniorLongTermNotes     # 1.5.0: Equinix, Guidewire, Ligand
+      - us-gaap:ConvertibleDebt         # 1.5.0: IMAX
+      - us-gaap:LongTermLoansPayable    # 1.5.0
+      - us-gaap:SecuredLongTermDebt     # 1.5.0
+      - us-gaap:OtherLongTermDebt       # 1.5.0: Twist
       - us-gaap:NotesPayable            # Realty Income
     checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
   current_debt:                         # current portion of long-term debt
@@ -191,6 +198,8 @@ facts:
     concepts:
       - us-gaap:LongTermDebtCurrent
       - us-gaap:LongTermDebtAndCapitalLeaseObligationsCurrent
+      - us-gaap:ConvertibleNotesPayableCurrent   # 1.5.0: WisdomTree
+      - us-gaap:ConvertibleDebtCurrent           # 1.5.0
     checks: [UNIT_MATCHES, SINGLE_CURRENCY, NON_NEGATIVE, MAGNITUDE]
   short_term_borrowings:
     period: instant

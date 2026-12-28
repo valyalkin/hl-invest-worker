@@ -112,6 +112,14 @@ class ClassExclusion(_Frozen):
     reason: str = Field(min_length=1)
 
 
+class DebtFree(_Frozen):
+    """A company reviewed as carrying no debt from a fiscal year on (1.6.0)."""
+
+    cik: PositiveInt
+    since_fiscal_year: int = Field(ge=1990, le=2100)
+    source: str = Field(min_length=1)
+
+
 class NonClassListing(_Frozen):
     """A live listing of the company that is not one of its share classes (R-210, 1.4.0)."""
 
@@ -152,6 +160,16 @@ class MarketRules(_Frozen):
     # 1.5.0: enterprise value only from total debt and cash of the same fiscal year; an older
     # debt (or cash) figure is "not reported" rather than mixed with a newer one.
     ev_same_fiscal_year: bool = False
+    # 1.6.0: reviewed debt-free companies; a cash year without a total_debt fact counts as zero.
+    debt_free: list[DebtFree] = Field(default_factory=list)
+
+    @field_validator("debt_free")
+    @classmethod
+    def _one_debt_free_per_company(cls, value: list[DebtFree]) -> list[DebtFree]:
+        ciks = [entry.cik for entry in value]
+        if len(ciks) != len(set(ciks)):
+            raise ValueError("debt_free names each company once")
+        return value
 
     @field_validator("version")
     @classmethod

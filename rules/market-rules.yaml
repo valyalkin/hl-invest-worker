@@ -1,6 +1,6 @@
 # How prices become measures (003 contracts/rule-files.md, research R-203, R-207..R-210, R-215).
 # Every content change needs a version bump and a new rules/VERSIONS.lock line.
-version: "1.5.0"
+version: "1.6.0"
 # History loaded per listing on first load (FR-002); confirmed available on the operator's plan
 # (Phase 0 check 2026-12-21: KO, AAPL, JPM from 2007-01-03).
 history_start: "2007-01-01"
@@ -132,3 +132,25 @@ class_conversions:
 # one stopped being reported (Digital Realty's debt line ends in fiscal 2011), EV is
 # "not reported" rather than a mix of years.
 ev_same_fiscal_year: true
+# 1.6.0 (003 T117): companies reviewed as carrying no debt. From `since_fiscal_year`, a year with
+# cash but no total_debt fact counts debt as zero, and the value is marked debt_reviewed_none.
+# Reviewed 2026-12-28 against SEC companyfacts: every 10-K from that fiscal year tags no debt
+# concept beyond finance leases (which total_debt does not count for these companies) and undrawn
+# credit lines. A company that borrows again gets a total_debt fact, which always wins.
+debt_free:
+  - { cik: 69891, since_fiscal_year: 2023, source: "National Beverage: 10-Ks FY2023 onward tag no debt beyond finance leases (companyfacts review 2026-12-28)" }
+  - { cik: 71691, since_fiscal_year: 2019, source: "New York Times: 10-Ks FY2019 onward tag no debt beyond finance leases (companyfacts review 2026-12-28)" }
+  - { cik: 704532, since_fiscal_year: 2014, source: "Onto Innovation: 10-Ks FY2014 onward tag no debt beyond finance leases (companyfacts review 2026-12-28)" }
+  - { cik: 880807, since_fiscal_year: 2024, source: "American Superconductor: 10-Ks FY2024 onward tag no debt beyond finance leases (companyfacts review 2026-12-28)" }
+  - { cik: 900075, since_fiscal_year: 2024, source: "Copart: 10-Ks FY2024 onward tag no debt beyond finance leases (companyfacts review 2026-12-28)" }
+  - { cik: 933974, since_fiscal_year: 2022, source: "Azenta: 10-Ks FY2022 onward tag no debt beyond finance leases (companyfacts review 2026-12-28)" }
+  - { cik: 1022408, since_fiscal_year: 2026, source: "ePlus: 10-Ks FY2026 onward tag no debt beyond finance leases (companyfacts review 2026-12-28)" }
+  - { cik: 1390478, since_fiscal_year: 2019, source: "SELLAS Life Sciences: 10-Ks FY2019 onward tag no debt beyond finance leases (companyfacts review 2026-12-28)" }
+  - { cik: 1408710, since_fiscal_year: 2024, source: "Fabrinet: 10-Ks FY2024 onward tag no debt beyond finance leases (companyfacts review 2026-12-28)" }
+  - { cik: 1434588, since_fiscal_year: 2021, source: "Grand Canyon Education: 10-Ks FY2021 onward tag no debt beyond finance leases (companyfacts review 2026-12-28)" }
+  - { cik: 1474432, since_fiscal_year: 2026, source: "Everpure: 10-Ks FY2026 onward tag no debt beyond finance leases (companyfacts review 2026-12-28)" }
+  - { cik: 1609550, since_fiscal_year: 2023, source: "Inspire Medical Systems: 10-Ks FY2023 onward tag no debt beyond finance leases (companyfacts review 2026-12-28)" }
+  - { cik: 1610250, since_fiscal_year: 2022, source: "Boot Barn: 10-Ks FY2022 onward tag no debt beyond finance leases (companyfacts review 2026-12-28)" }
+  - { cik: 1758009, since_fiscal_year: 2024, source: "Quantum Computing: 10-Ks FY2024 onward tag no debt beyond finance leases (companyfacts review 2026-12-28)" }
+  - { cik: 1823144, since_fiscal_year: 2025, source: "GPGI: 10-Ks FY2025 onward tag no debt beyond finance leases (companyfacts review 2026-12-28)" }
+  - { cik: 1840856, since_fiscal_year: 2025, source: "SoundHound AI: 10-Ks FY2025 onward tag no debt beyond finance leases (companyfacts review 2026-12-28)" }

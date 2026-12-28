@@ -56,6 +56,7 @@ class MeasureRunner:
         self._rules = rules
         self._unit_of_work = unit_of_work
         self._now = now
+        self._debt_free = {entry.cik: entry.since_fiscal_year for entry in rules.debt_free}
 
     async def run(
         self, listing_ids: Collection[UUID], company_ids: Collection[UUID], calendar: Sequence[date]
@@ -129,6 +130,7 @@ class MeasureRunner:
                 conversions=classes.conversions,
                 exclusions=classes.exclusions,
                 non_class_tickers=classes.non_class_tickers,
+                debt_free_since=self._debt_free.get(company.cik),
             )
             rows = [
                 compute_company_measure(
