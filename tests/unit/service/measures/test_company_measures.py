@@ -93,7 +93,7 @@ def test_market_cap_is_shares_times_close() -> None:
     assert row.shares_as_of == date(2026, 1, 20)
     assert row.shares_accessions == ("0001-26-000001",)
     assert not row.market_cap_partial
-    assert row.rules_version == "market-rules@1.5.0"
+    assert row.rules_version == "market-rules@1.6.0"
 
 
 def test_a_4_for_1_split_after_the_count_date_multiplies_the_shares_by_4() -> None:
@@ -713,3 +713,69 @@ def test_before_1_5_0_debt_and_cash_of_different_years_were_mixed() -> None:
     assert row.enterprise_value == Decimal("100000000.00") + Decimal("2940210000") - Decimal(
         "5000000"
     )
+
+
+def debt_free(
+    since: int,
+    *,
+    debt: list[StoredValue] | None = None,
+    cash: list[StoredValue] | None = None,
+    shares: list[StoredValue] | None = None,
+) -> CompanyInputs:
+    return inputs(debt=debt, cash=cash, shares=shares).model_copy(update={"debt_free_since": since})
+
+
+def test_a_reviewed_debt_free_company_counts_a_missing_debt_as_zero() -> None:
+    """Copart: no debt fact from fiscal 2024 on (market-rules 1.6.0)."""
+    row = compute_company_measure(debt_free(2024, debt=[]), T, Decimal("100"), RULES)
+
+    assert row.ev_status is EvStatus.VALUE
+    assert row.enterprise_value == Decimal("100000000.00") - Decimal("5000000")
+    assert (row.total_debt, row.debt_fiscal_year, row.debt_reviewed_none) == (
+        Decimal(0),
+        2025,
+        True,
+    )
+
+
+def test_a_reviewed_debt_free_company_replaces_an_older_debt_year() -> None:
+    row = compute_company_measure(debt_free(2024, debt=[DEBT_2011]), T, Decimal("100"), RULES)
+
+    assert row.ev_status is EvStatus.VALUE
+    assert row.debt_reviewed_none
+    assert row.total_debt == 0
+
+
+def test_a_debt_fact_for_the_cash_year_always_wins() -> None:
+    row = compute_company_measure(debt_free(2024), T, Decimal("100"), RULES)
+
+    assert not row.debt_reviewed_none
+    assert row.total_debt == DEBT_2025.value
+
+
+def test_before_the_reviewed_year_a_missing_debt_stays_unavailable() -> None:
+    row = compute_company_measure(debt_free(2026, debt=[]), T, Decimal("100"), RULES)
+
+    assert (row.ev_status, row.ev_reason) == (EvStatus.UNAVAILABLE, EvReason.NO_TOTAL_DEBT)
+    assert not row.debt_reviewed_none
+
+
+def test_reviewed_debt_free_still_needs_cash_and_a_market_cap() -> None:
+    no_cash = compute_company_measure(debt_free(2024, debt=[], cash=[]), T, Decimal("100"), RULES)
+    no_cap = compute_company_measure(debt_free(2024, debt=[], shares=[]), T, Decimal("100"), RULES)
+
+    assert (no_cash.ev_status, no_cash.ev_reason) == (EvStatus.UNAVAILABLE, EvReason.NO_TOTAL_DEBT)
+    assert (no_cap.ev_status, no_cap.ev_reason) == (EvStatus.UNAVAILABLE, EvReason.NO_MARKET_CAP)
+    assert no_cap.debt_reviewed_none
+    assert no_cap.total_debt == 0
+
+
+def test_a_reviewed_debt_free_bank_is_still_not_meaningful() -> None:
+    row = compute_company_measure(
+        debt_free(2024, debt=[]).model_copy(update={"scorecard": Scorecard.BANK}),
+        T,
+        Decimal("100"),
+        RULES,
+    )
+
+    assert (row.ev_status, row.ev_reason) == (EvStatus.NOT_MEANINGFUL, EvReason.BANK)

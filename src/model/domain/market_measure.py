@@ -77,6 +77,8 @@ class CompanyMeasure(BaseModel):
     total_debt: Decimal | None
     cash: Decimal | None
     debt_fiscal_year: int | None
+    # Debt counted as zero for a company reviewed as debt-free (rule debt_free, 1.6.0).
+    debt_reviewed_none: bool = False
     cash_fiscal_year: int | None
     rules_version: str
 
@@ -87,6 +89,8 @@ class CompanyMeasure(BaseModel):
             raise ValueError("enterprise_value is set exactly when ev_status is VALUE")
         if (self.ev_reason is None) != (self.ev_status is EvStatus.VALUE):
             raise ValueError("ev_reason is set exactly when ev_status is not VALUE")
+        if self.debt_reviewed_none and self.total_debt != 0:
+            raise ValueError("debt_reviewed_none needs total_debt 0")
         if self.missing_classes and not self.market_cap_partial:
             raise ValueError("missing_classes needs market_cap_partial")
         return self

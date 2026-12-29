@@ -452,3 +452,29 @@ def test_non_current_notes_and_loans_add_the_current_portion() -> None:
 
     assert current(mapping, "long_term_debt", 2024).is_fallback is False
     assert current(mapping, "total_debt", 2024).value == dec(17760)
+
+
+def test_senior_long_term_notes_are_a_long_term_debt_fallback() -> None:
+    """Equinix, Guidewire, Ligand tag only SeniorLongTermNotes (fact-rules 1.5.0)."""
+    concepts = _debt({"us-gaap:SeniorLongTermNotes": [row("2024-12-31", 678)]})
+
+    mapping = map_company(facts(concepts), RULES)
+
+    debt = current(mapping, "long_term_debt", 2024)
+    assert (debt.value, debt.is_fallback) == (dec(678), True)
+    assert current(mapping, "total_debt", 2024).value == dec(678)
+
+
+def test_non_current_convertible_debt_adds_its_current_portion() -> None:
+    """WisdomTree: ConvertibleDebtNoncurrent plus ConvertibleNotesPayableCurrent (1.5.0)."""
+    concepts = _debt(
+        {
+            "us-gaap:ConvertibleDebtNoncurrent": [row("2024-12-31", 804)],
+            "us-gaap:ConvertibleNotesPayableCurrent": [row("2024-12-31", 150)],
+        }
+    )
+
+    mapping = map_company(facts(concepts), RULES)
+
+    assert current(mapping, "long_term_debt", 2024).is_fallback is False
+    assert current(mapping, "total_debt", 2024).value == dec(954)
